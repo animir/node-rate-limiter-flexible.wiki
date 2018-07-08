@@ -1,6 +1,6 @@
-## RateLimiterCluster
+# RateLimiterCluster
 
-### Usage
+## Usage
 
 Note: it doesn't work with PM2 yet
 
@@ -61,7 +61,7 @@ This results to unexpected behaviour, because options from the first limiter are
 
 **`keyPrefix` must be unique, if different options required**
 
-### How it works
+## How it works
 
 RateLimiterClusterMaster must be created in master process.
 It receives messages from workers by IPC.
@@ -92,7 +92,7 @@ It takes several milliseconds.
 Worker is protected from loosing requests while it is instantiated. 
 It sets timer for 30 ms and waits `init` from master before processing requests
 
-### Benchmark
+## Benchmark
 
 Endpoint is pure NodeJS endpoint launched in `node:10.5.0-jessie` Docker containers with 4 workers
 
@@ -125,14 +125,16 @@ Statistics        Avg      Stdev        Max
 
 Cluster limiter at least twice faster than RateLimiterRedis.
 
-### Heap snapshots statistic
+## Heap snapshots statistic
 
 Snapshots done during high rate of 5000 req/s
 
-#### Master process
+### Master process
 
 ![Heap snapshot master](https://github.com/animir/node-rate-limiter-flexible/blob/master/img/heap-cluster-master.png)
 
-#### Worker process
+
+
+### Worker process
 
 ![Heap snapshot worker](https://github.com/animir/node-rate-limiter-flexible/blob/master/img/heap-cluster-worker.png)
