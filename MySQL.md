@@ -130,6 +130,6 @@ Statistics        Avg      Stdev        Max
     1xx - 0, 2xx - 24647, 3xx - 0, 4xx - 5357, 5xx - 0
 ```
 
-## Heap snapshot statistic
+## Heap snapshot statistic on high traffic
 
 ![Heap snapshot MySQL](https://github.com/animir/node-rate-limiter-flexible/blob/master/img/heap-mysql.png)
