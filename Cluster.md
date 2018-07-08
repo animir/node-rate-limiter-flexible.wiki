@@ -125,3 +125,14 @@ Statistics        Avg      Stdev        Max
 
 Cluster limiter at least twice faster than RateLimiterRedis.
 
+### Heap snapshots statistic
+
+Snapshots done during high rate of 5000 req/s
+
+#### Master process
+
+![Heap snapshot master](https://github.com/animir/node-rate-limiter-flexible/blob/master/img/heap-cluster-master.png)
+
+#### Worker process
+
+![Heap snapshot worker](https://github.com/animir/node-rate-limiter-flexible/blob/master/img/heap-cluster-worker.png)
