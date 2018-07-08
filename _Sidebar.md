@@ -1,8 +1,11 @@
 **Limiters:**
+* [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory)
 * [Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster)
+* [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo)
 * [MongoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo)
-* [MySQL](https://github.com/animir/node-rate-limiter-flexible/wiki/MySQL)
 * [Postgres](https://github.com/animir/node-rate-limiter-flexible/wiki/PostgreSQL)
+* [MySQL](https://github.com/animir/node-rate-limiter-flexible/wiki/MySQL)
+* [RateLimiterUnion](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterUnion)
 
 **Knowledge base:**
 * [In-memory Block Strategy](https://github.com/animir/node-rate-limiter-flexible/wiki/In-memory-Block-Strategy)
