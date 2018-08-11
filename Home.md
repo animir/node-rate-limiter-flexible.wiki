@@ -5,7 +5,7 @@ Promisified rate limiter and anti-DDoS protector for distributed high traffic no
 **Limiters:**
 * [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory)
 * [Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster)
-* [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo)
+* [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis)
 * [MongoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo)
 * [Postgres](https://github.com/animir/node-rate-limiter-flexible/wiki/PostgreSQL)
 * [MySQL](https://github.com/animir/node-rate-limiter-flexible/wiki/MySQL)
