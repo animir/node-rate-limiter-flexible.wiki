@@ -1,7 +1,53 @@
+# Comparative benchmarks
+
+`bombardier -c 1000 -l -d 30s -r 2000 -t 1s http://127.0.0.1:3000/endpoint`
+
+* 1000 concurrent requests
+* test duration is 30 seconds
+* not more than 2000 req/sec
+* each package tested 5 times, the best results are below
+
+## rate-limiter-flexible
+```text
+Statistics        Avg      Stdev        Max
+  Reqs/sec      1994.75     494.56    7353.12
+  Latency        6.34ms     7.36ms   126.48ms
+  Latency Distribution
+     50%     4.75ms
+     75%     6.54ms
+     90%     9.28ms
+     95%    14.79ms
+     99%    44.96ms
+  HTTP codes:
+    1xx - 0, 2xx - 30000, 3xx - 0, 4xx - 30004, 5xx - 0
+```
+
+## express-limiter https://github.com/ded/express-limiter
+```text
+Statistics        Avg      Stdev        Max
+  Reqs/sec      1994.67     493.40    8298.33
+  Latency        8.33ms     9.54ms   211.85ms
+  Latency Distribution
+     50%     5.75ms
+     75%     8.37ms
+     90%    14.92ms
+     95%    23.09ms
+     99%    58.27ms
+  HTTP codes:
+    1xx - 0, 2xx - 46756, 3xx - 0, 4xx - 13221, 5xx - 0
+```
+
+## Conclusion
+Average latency
+* `rate-limiter-flexible` 6ms
+* `express-limiter`  8ms
+
+`rate-limiter-flexible` slightly faster than `express-limiter`
+
 # Compare fixed window with rolling window
 
 **tl;dr** Fixed window algorithm used in [rate-limiter-flexible](https://github.com/animir/node-rate-limiter-flexible) 
-**14x faster** on high traffic than the fastest Rolling window
+**20x faster** on high traffic than the fastest Rolling window
 
 The same benchmarking setting for all tests:
 
@@ -29,19 +75,16 @@ Key for every request is randomly generated number from 0 to 10
 ## rate-limiter-flexible
 ```text
 Statistics        Avg      Stdev        Max
-  Reqs/sec      1996.58     447.17    8002.31
-  Latency       10.99ms    18.50ms   406.22ms
+  Reqs/sec      1994.75     494.56    7353.12
+  Latency        6.34ms     7.36ms   126.48ms
   Latency Distribution
-     50%     6.39ms
-     75%    10.07ms
-     90%    21.44ms
-     95%    33.62ms
-     99%    74.38ms
+     50%     4.75ms
+     75%     6.54ms
+     90%     9.28ms
+     95%    14.79ms
+     99%    44.96ms
   HTTP codes:
-    1xx - 0, 2xx - 30000, 3xx - 0, 4xx - 29934, 5xx - 0
-    others - 71
-  Errors:
-    the server closed connection before returning the first response byte. Make sure the server returns 'Connection: close' response header before closing the connection - 71
+    1xx - 0, 2xx - 30000, 3xx - 0, 4xx - 30004, 5xx - 0
 ```
 
 ## rolling-rate-limiter
@@ -108,7 +151,7 @@ Statistics        Avg      Stdev        Max
 ## Conclusion
 
 Average latency
-* `rate-limiter-flexible` 11ms
+* `rate-limiter-flexible` 7ms
 * `rolling-rate-limiter`  282ms
 * `ratelimiter`           219ms
 * `redis-rolling-limit`   148ms
