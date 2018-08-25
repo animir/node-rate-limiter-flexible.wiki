@@ -34,6 +34,8 @@ If Key is black, `consume` rejected anytime.
 
 All other methods resolved anytime, if Key is black or white.
 
+Note: `execEvenly` option doesn't work for black or white keys
+
 ## Options
 
 * `limiter` `Required` Any limiter or Union
@@ -46,7 +48,7 @@ All other methods resolved anytime, if Key is black or white.
 
 * `isBlack` Function `(key) => (true || false)`
 
-* `runActionAnyway` `Default: false` Wrapper doesn't run any method if key is Black or White.
+* `runActionAnyway` `Default: false` Wrapper doesn't run any method on limiter if key is Black or White.
 
-    If it is set to `true`, it runs methods on limiter in parallel.
+    If it is set to `true`, it runs methods on limiter, so limiter stores actual number of consumed points, block duration, etc.
     
