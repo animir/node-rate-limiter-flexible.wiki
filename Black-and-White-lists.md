@@ -26,13 +26,13 @@ It wraps any limiter by additional checks if key is Black or White.
 
 Wrapped limiter has the same methods as any other limiter from this package.
 
-Key is White if it is White and Black at the same time.
-
 If Key is white, `consume` resolved no matter how many rps.
 
 If Key is black, `consume` rejected anytime.
 
 All other methods resolved anytime, if Key is black or white.
+
+If key is White and Black at the same time, it is White.
 
 Note: `execEvenly` option doesn't work for black or white keys
 
