@@ -88,7 +88,7 @@ new RateLimiterMongo({
 });
 ```
 
-By `bombardier -c 1000 -l -d 30s -r 2000 -t 5s http://127.0.0.1:3000/pricing`
+By `bombardier -c 1000 -l -d 30s -r 2000 -t 5s http://127.0.0.1:3000`
 
 Test with 1000 concurrent requests with maximum 2000 requests per sec during 30 seconds
 
