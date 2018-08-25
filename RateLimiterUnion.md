@@ -2,6 +2,8 @@
 
 Combine 2 or more rate limiters to act as single
 
+**Note:** `consume` method is implemented only.
+
 Any rate limiters from this `rate-limiter-flexible` can be united
 
 Useful for authorization, which must be protected from password brute force
