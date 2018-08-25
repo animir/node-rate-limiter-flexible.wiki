@@ -50,5 +50,5 @@ Note: `execEvenly` option doesn't work for black or white keys
 
 * `runActionAnyway` `Default: false` Wrapper doesn't run any method on limiter if key is Black or White.
 
-    If it is set to `true`, it runs methods on limiter, so limiter stores actual number of consumed points, block duration, etc.
+    If it is set to `true`, it runs methods on limiter asynchronously, so limiter stores actual number of consumed points, block duration, etc. But key is blacked or whited as usual.
     
