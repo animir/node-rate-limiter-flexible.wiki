@@ -1,0 +1,52 @@
+# RLWrapperBlackAndWhite
+
+It wraps any limiter by additional checks if key is Black or White.
+
+```javascript
+    const limiter = new RateLimiterRedis({
+      storeClient: redisClient,
+      points: 1,
+      duration: 1,
+    });
+
+    const limiterWrapped = new RLWrapperBlackAndWhite({
+      limiter,
+      whiteList: ['127.0.0.1', '8.8.8.8'],
+      blackList: ['13.35.67.49', '13.35.68.50'],
+      isWhite: (ip) => {
+        return /^36.+$/.test(ip);
+      },
+      isBlack: (ip) => {
+        return /^47.+$/.test(ip);
+      },
+      runActionAnyway: false,
+    });  
+    
+```
+
+Wrapped limiter has the same methods as any other limiter from this package.
+
+Key is White if it is White and Black at the same time.
+
+If Key is white, `consume` resolved no matter how many rps.
+
+If Key is black, `consume` rejected anytime.
+
+All other methods resolved anytime, if Key is black or white.
+
+## Options
+
+* `limiter` `Required` Any limiter or Union
+
+* `whiteList` Array of white keys
+
+* `blackList` Array of black keys
+
+* `isWhite` Function `(key) => (true || false)`
+
+* `isBlack` Function `(key) => (true || false)`
+
+* `runActionAnyway` `Default: false` Wrapper doesn't run any method if key is Black or White.
+
+    If it is set to `true`, it runs methods on limiter in parallel.
+    
