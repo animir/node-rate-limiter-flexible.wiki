@@ -7,6 +7,8 @@ It supports both `redis` and `ioredis` clients.
 
 Redis client must be created with offline queue switched off.
 
+[See all options here](https://github.com/animir/node-rate-limiter-flexible#options)
+
 ```javascript
 const redis = require('redis');
 const redisClient = redis.createClient({ enable_offline_queue: false });
@@ -68,6 +70,8 @@ rateLimiterRedis.consume(remoteAddress)
       }
     });
 ```
+
+[See all options here](https://github.com/animir/node-rate-limiter-flexible#options)
 
 ## RateLimiterRedis benchmark
 
