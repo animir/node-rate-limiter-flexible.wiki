@@ -58,6 +58,7 @@ const mongoConn = MongoClient.connect(
 
 const opts = {
   storeClient: mongoConn,
+  dbName: 'somedb',
   points: 10, // Number of points
   duration: 1, // Per second(s)
 };
