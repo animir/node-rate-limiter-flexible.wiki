@@ -19,11 +19,12 @@ const mongoOpts = {
   reconnectInterval: 100, // Reconnect every 100ms
 };
 
-mongoose.connect('mongodb://127.0.0.1:27017/' + RateLimiterMongo.getDbName())
+const dbName = 'somedb';
+mongoose.connect(`mongodb://127.0.0.1:27017/${dbName}`)
   .catch((err) => {});
 const mongoConn = mongoose.connection;
 // Or
-const mongoConn = mongoose.createConnection('mongodb://127.0.0.1:27017/' + RateLimiterMongo.getDbName(), mongoOpts);
+const mongoConn = mongoose.createConnection(`mongodb://127.0.0.1:27017/${dbName}`, mongoOpts);
 
 const opts = {
   storeClient: mongoConn,
