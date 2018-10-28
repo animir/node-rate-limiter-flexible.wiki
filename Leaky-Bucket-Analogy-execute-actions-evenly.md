@@ -1,4 +1,4 @@
-# Leaky Bucket Analogy - execute actions evenly
+# Leaky Bucket Analogy execute actions evenly
 
 Every rate limiter from this package has `execEvenly` option, which has the same purpose as Leaky Bucket, except `execEvenly` doesn't implement constant leak rate. This makes impossible to set exact maximum requests per period of time as some actions can go to the next duration. It is fare to say, the maximum number of requests per period of time is x2 (double) of what is set with `duration` and `points` options.
 
