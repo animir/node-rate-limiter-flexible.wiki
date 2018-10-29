@@ -4,7 +4,7 @@ Every rate limiter from this package has `execEvenly` option, which has the same
 
 If `execEvenly` set to `true`, it evenly delays action but consumes points immediately. It makes kind of FIFO queue using `setTimeout` function. And this works for distributed environment too.
 
-Action is delayed by formula: `Milliseconds before points reset` / ( `Remaining Points in current duration` + 2 ) with `execEvenlyMinDelayMs` = `duration in milliseconds` / `points` between actions. If delay is less than `execEvenlyMinDelayMs`, delay is `consumed points in current duration` * `execEvenlyMinDelayMs`. This formula results to dynamic burst rate as it aims to divide spare time evenly before points reset.
+Action is delayed by formula: `Milliseconds before points reset` / ( `Remaining Points in current duration` + 2 ) with `execEvenlyMinDelayMs` = `duration in milliseconds` / `points` between actions. If delay is less than `execEvenlyMinDelayMs`, delay is `consumed points in current duration` * `execEvenlyMinDelayMs`. This formula results to dynamic leak rate as it aims to divide spare time evenly before points reset.
 
 Executing actions evenly relies to fixed window rate limiting, therefore, if the first action in duration is done and then all other actions done in 1ms before points are reset, there is no spare time to divide between them, this is where `execEvenlyMinDelayMs` takes an action. See example below.
 
