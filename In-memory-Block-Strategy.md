@@ -6,14 +6,13 @@ Redis is quite fast. It can process over 100k requests per second.
 However, performance still depends on amount of requests per second.
 
 We don't want latency to become 3, 5 or more seconds.
-Any limiter store limiter like Redis or Mongo provides in-memory block strategy to avoid too many requests to Store during DDoS attack.
+Any limiter storage like Redis or Mongo provides in-memory block strategy to avoid too many requests to Storage during DDoS attack.
 
 It can be activated with setup `inmemoryBlockOnConsumed` and `inmemoryBlockDuration` options.
-If some actions consume `inmemoryBlockOnConsumed` points, RateLimiterRedis starts using **current process memory** for them
-All blocked actions with certain key don't request Redis anymore until block expires.
+If some actions consume `inmemoryBlockOnConsumed` points, a limiter starts using **current process memory** for blocking keys.
+All blocked actions with certain key don't request storage until block expires.
 
-Note for distributed apps: DDoS requests still can go to Store if not all NodeJS workers blocked appropriate keys.
-Anyway, it allows to avoid over load of Store
+Note for distributed apps: if one NodeJS worker blocks some key in memory, it doesn't mean it is blocked on others. As traffic goes between servers by Round Robin, randomly or any other way, all workers block key from malicious requests soon.
 
 In-memory Block strategy algorithm developed with specificity rate limiter in mind:
 * it doesn't use `setTimeout` to expire blocked keys, so doesn't overload Event Loop
