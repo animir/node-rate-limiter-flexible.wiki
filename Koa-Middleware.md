@@ -2,8 +2,8 @@
 
 ```
 const rateLimiter = new RateLimiterMemory({
-  points: 5,
-  duration: 1,
+  points: 5, // 5 requests for ctx.ip
+  duration: 1, // per second
 });
 
 app.use(async (ctx, next) => {
