@@ -2,8 +2,8 @@
 
 ```
 const rateLimiter = new RateLimiterMemory({
-  points: 5,
-  duration: 1,
+  points: 5, // 5 requests
+  duration: 1, // per second
 });
 
 const rateLimiterMiddleware = (req, res, next) => {
