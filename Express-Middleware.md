@@ -2,7 +2,7 @@
 
 ```
 const rateLimiter = new RateLimiterMemory({
-  points: 5, // 5 requests
+  points: 5, // 5 requests for req.connection.remoteAddress
   duration: 1, // per second
 });
 
