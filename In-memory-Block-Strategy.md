@@ -117,5 +117,5 @@ Statistics        Avg      Stdev        Max
 
 ## Conclusion
 
-* Latency is smaller with In-memory Block Strategy
+* In-memory Block Strategy decreased average latency by 30%
 * Number of requests to Redis less on 59k roughly
