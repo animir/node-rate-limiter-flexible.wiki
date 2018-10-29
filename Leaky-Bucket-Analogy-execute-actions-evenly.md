@@ -6,7 +6,7 @@ If `execEvenly` set to `true`, it evenly delays action but consumes points immed
 
 Action is delayed by formula: `Milliseconds before points reset` / ( `Remaining Points in current duration` + 2 ) with `execEvenlyMinDelayMs` = `duration in milliseconds` / `points` between actions. If delay is less than `execEvenlyMinDelayMs`, delay is `consumed points in current duration` * `execEvenlyMinDelayMs`. This formula results to dynamic leak rate as it aims to divide spare time evenly before points reset.
 
-Executing actions evenly relies to fixed window rate limiting, therefore, if the first action in duration is done and then all other actions done in 1ms before points are reset, there is no spare time to divide between them, this is where `execEvenlyMinDelayMs` takes an action. See example below.
+Executing actions evenly relies to fixed window rate limiting, therefore, if the first action in duration is done and then all other actions done in the last ms, there is no spare time to divide between them, this is where `execEvenlyMinDelayMs` takes an action. See example below.
 
 ```
 const { RateLimiterRedis } = require('rate-limiter-flexible');
