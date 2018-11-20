@@ -2,6 +2,8 @@
 
 ## Usage
 
+Note: [for PM2 apps read about RateLimitCluster here](https://github.com/animir/node-rate-limiter-flexible/wiki/PM2-cluster)
+
 RateLimiterCluster performs limiting using IPC. 
 Each request is sent to master process, which handles all the limits, then master send results back to worker.
 [See all options here](https://github.com/animir/node-rate-limiter-flexible#options)
