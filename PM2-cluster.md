@@ -13,7 +13,7 @@ module.exports = {
     {
       name: "app-master",
       script: "./app-master.js",
-      instances: "1",
+      instances: 1,
       autorestart: true,
     }, {
       name: "app-worker",
