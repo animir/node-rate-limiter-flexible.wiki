@@ -16,7 +16,7 @@ const redisClient = redis.createClient({ enable_offline_queue: false });
 const Redis = require('ioredis');
 const redisClient = new Redis({ enableOfflineQueue: false });
 
-const { RateLimiterRedis, RateLimiterMemory } = require('rate-limiter-flexible');
+const { RateLimiterRedis } = require('rate-limiter-flexible');
 
 // It is recommended to process Redis errors and setup some reconnection strategy
 redisClient.on('error', (err) => {
@@ -33,10 +33,6 @@ const opts = {
   execEvenly: false, // Do not delay actions evenly
   blockDuration: 0, // Do not block if consumed more than points
   keyPrefix: 'rlflx', // must be unique for limiters with different purpose
-  
-  // Store limiters specific
-  inmemoryBlockOnConsumed: 10, // If 10 points consumed in current duration
-  inmemoryBlockDuration: 30, // block for 30 seconds in current process memory
 };
 
 const rateLimiterRedis = new RateLimiterRedis(opts);
@@ -44,13 +40,6 @@ const rateLimiterRedis = new RateLimiterRedis(opts);
 rateLimiterRedis.consume(remoteAddress)
     .then((rateLimiterRes) => {
       // ... Some app logic here ...
-      
-      // Depending on results it allows to fine
-      rateLimiterRedis.penalty(remoteAddress, 3)
-        .then((rateLimiterRes) => {});
-      // or rise number of points for current duration
-      rateLimiterRedis.reward(remoteAddress, 2)
-        .then((rateLimiterRes) => {});
     })
     .catch((rejRes) => {
       if (rejRes instanceof Error) {
