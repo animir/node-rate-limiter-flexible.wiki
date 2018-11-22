@@ -2,7 +2,7 @@
 
 ## Usage
 
-Application launched with [PM2](https://pm2.io/doc/en/runtime/overview/) takes control over IPC. It requires to use PM2 messages bus to send and receive between master and forks. It also requires to configure application as master process it is PM2 itself and it can not be used to store limits.
+Application launched with [PM2](https://pm2.io/doc/en/runtime/overview/) takes control over IPC. It requires to use PM2 messages bus to send and receive between master and forks. It also requires to configure application as master process is PM2 itself and it can not be used to store limits.
 
 ### Configure application 
 
