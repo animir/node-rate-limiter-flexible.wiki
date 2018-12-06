@@ -45,10 +45,14 @@ Note: `execEvenly` option doesn't work for black or white keys
 * `blackList` Array of black keys
 
 * `isWhite` Function `(key) => (true || false)` Mask can be set as regexp. 
-    Not necessary, if you have set all keys in `whiteList` array.
+    It works in conjunction with `whiteList` array. 
 
-* `isBlack` Function `(key) => (true || false)` Mask can be set as regexp. 
-    Not necessary, if you have set all keys in `blackList` array.
+    Not necessary, if you have set all required keys in `whiteList` array.
+
+* `isBlack` Function `(key) => (true || false)` Mask can be set as regexp.
+    It works in conjunction with `blackList` array.
+
+    Not necessary, if you have set all required keys in `blackList` array.
 
 * `runActionAnyway` `Default: false` Wrapper doesn't run any method on limiter if key is Black or White.
 
