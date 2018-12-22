@@ -11,6 +11,7 @@ Promisified rate limiter and anti-DDoS protector for distributed high traffic no
 * [Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster)
 * [PM2 Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/PM2-cluster)
 * [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis)
+* [Memcached](https://github.com/animir/node-rate-limiter-flexible/wiki/Memcache)
 * [MongoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo)
 * [Postgres](https://github.com/animir/node-rate-limiter-flexible/wiki/PostgreSQL)
 * [MySQL](https://github.com/animir/node-rate-limiter-flexible/wiki/MySQL)
