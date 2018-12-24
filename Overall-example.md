@@ -104,7 +104,7 @@ const rateLimiterRedis = new RateLimiterRedis({
 const rateLimiterRedisReports = new RateLimiterRedis({
   keyPrefix: 'rlreports',
   storeClient: redisClient,
-  points: 10, // Only 5 points for reports per user
+  points: 10, // Only 10 points for reports per user
   duration: 60, // Per 60 seconds
 });
 
