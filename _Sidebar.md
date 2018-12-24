@@ -21,3 +21,4 @@
 * [In-memory Block Strategy](https://github.com/animir/node-rate-limiter-flexible/wiki/In-memory-Block-Strategy)
 * [Insurance Strategy](https://github.com/animir/node-rate-limiter-flexible/wiki/Insurance-Strategy)
 * [Comparative benchmarks](https://github.com/animir/node-rate-limiter-flexible/wiki/Comparative-benchmarks)
+* [Usage example](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example)
