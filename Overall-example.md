@@ -2,7 +2,13 @@
 
 All examples are written for ExpressJS and Redis store, but the same idea can be applied to any Koa, Hapi or custom NodeJS application with any limiter from this package.
 
-## Create simple rate limiter and consume points on entry point
+* [Create rate limiter](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#create-simple-rate-limiter-and-consume-points-on-entry-point)
+* [Different limits for authorized users](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#authorized-and-not-authorized-users)
+* [Different limits for different parts of application](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#different-limits-for-different-parts-of-application)
+* [Apply in-memory Block Strategy](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#apply-in-memory-block-strategy-for-better-protection)
+* [Setup Insurance Strategy](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#apply-in-memory-block-strategy-for-better-protection)
+
+## Create rate limiter and consume points on every request
 
 Any store limiter like Mongo, MySQL, etc can be used for distributed environment as well.
 
