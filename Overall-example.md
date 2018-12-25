@@ -81,7 +81,7 @@ app.post('/login', (req, res) => {
   ])
     .then(resAll => {
       const [getPointsBruteRes] = resAll;
-      // If key is not set or consumed more than allowed by brute force limiter
+      // If consumed more than allowed by brute force limiter
       if (getPointsBruteRes !== null && getPointsBruteRes.remainingPoints <= 0) {
         const secs = Math.round(getPointsBruteRes.msBeforeNext / 1000) || 1;
         res.set('Retry-After', String(secs));
