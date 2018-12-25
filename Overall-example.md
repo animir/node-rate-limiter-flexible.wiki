@@ -81,6 +81,7 @@ app.post('/login', (req, res) => {
   ])
     .then(resAll => {
       const [getPointsBruteRes] = resAll;
+
       // If consumed more than allowed by brute force limiter
       if (getPointsBruteRes !== null && getPointsBruteRes.remainingPoints <= 0) {
         const secs = Math.round(getPointsBruteRes.msBeforeNext / 1000) || 1;
@@ -89,6 +90,7 @@ app.post('/login', (req, res) => {
       } else {
         const user = login(req.body.email, req.body.password);
         if (!user.isLoggedIn) {
+
           // Consume from brute limiter on wrong attempt
           rateLimiterBrute.consume(req.connection.remoteAddress)
             .then((rlBruteRes) => {
@@ -96,6 +98,7 @@ app.post('/login', (req, res) => {
               res.end('email or password is wrong');
             })
             .catch(() => {
+
               // Some Redis error, if `insuranceLimiter` is not set
               res.status(500);
             })
@@ -105,6 +108,7 @@ app.post('/login', (req, res) => {
       }
     })
     .catch(rej => {
+
       // Two reasons to get here:
       // 1. Consumed more than 2 points per second
       // 2. Any Redis error, if it is not covered by `insuranceLimiter`
