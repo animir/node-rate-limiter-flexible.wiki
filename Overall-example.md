@@ -3,6 +3,7 @@
 All examples are written for ExpressJS and Redis store, but the same idea can be applied to any Koa, Hapi or custom NodeJS application with any limiter from this package.
 
 * [Create rate limiter](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#create-simple-rate-limiter-and-consume-points-on-entry-point)
+* [Login endpoint protection](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#login-endpoint-protection)
 * [Different limits for authorized users](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#authorized-and-not-authorized-users)
 * [Different limits for different parts of application](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#different-limits-for-different-parts-of-application)
 * [Apply in-memory Block Strategy](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#apply-in-memory-block-strategy-for-better-protection)
@@ -43,6 +44,78 @@ Rate limiter consumes 1 point by IP for every request to an application. This li
 Memory limiter can be used if application is launched as single process.
 
 Cluster limiter is available for application launched on single server.
+
+## Login endpoint protection
+
+It should be rate limited against hundreds requests per second and brute force attacks.
+
+Create two separate limiters for that, consume points on every request from the first and consume points on wrong login attempt from the second.
+
+Check amount of consumed points before every login request processing.
+
+```
+const Redis = require('ioredis');
+const redisClient = new Redis({ enableOfflineQueue: false });
+
+const rateLimiter = new RateLimiterRedis({
+  redis: redisClient,
+  points: 2,
+  duration: 1,
+});
+
+const maxWrongAttemptsPerMinute = 5;
+
+const rateLimiterBrute = new RateLimiterRedis({
+  redis: redisClient,
+  keyPrefix: 'rl_login_brute',
+  points: maxWrongAttemptsPerMinute,
+  duration: 60,
+  blockDuration: 60 * 10, // Block for 10 minutes, if 5 wrong attempts per minute
+});
+
+app.post('/login', (req, res) => {
+  // Check if key is blocked on brute force limiter and consume 1 point from another limiter
+  Promise.all([
+    rateLimiterBrute.get(req.connection.remoteAddress),
+    rateLimiter.consume(req.connection.remoteAddress)
+  ])
+    .then(resAll => {
+      const [getPointsBruteRes] = resAll;
+      // If key is not set or consumed more than allowed by brute force limiter
+      if (getPointsBruteRes !== null && getPointsBruteRes.remainingPoints <= 0) {
+        const secs = Math.round(getPointsBruteRes.msBeforeNext / 1000) || 1;
+        res.set('Retry-After', String(secs));
+        res.status(429).send('Too Many Requests');
+      } else {
+        const user = login(req.body.email, req.body.password);
+        if (!user.isLoggedIn) {
+          // Consume from brute limiter on wrong attempt
+          rateLimiterBrute.consume(req.connection.remoteAddress)
+            .then((rlBruteRes) => {
+              console.log(rlBruteRes);
+              res.end('email or password is wrong');
+            })
+            .catch(() => {
+              // Some Redis error, if `insuranceLimiter` is not set
+              res.status(500);
+            })
+        } else {
+          res.end('authorized');
+        }
+      }
+    })
+    .catch(rej => {
+      // Two reasons to get here:
+      // 1. Consumed more than 2 points per second
+      // 2. Any Redis error, if it is not covered by `insuranceLimiter`
+      if (rej instanceof Error) {
+        res.status(500);
+      } else {
+        res.status(429).send('Too Many Requests');
+      }
+    });
+});
+```
 
 ## Authorized and not authorized users
 
@@ -135,6 +208,8 @@ const rateLimiterMiddleware = (req, res, next) => {
 }
 app.use(rateLimiterMiddleware);
 ```
+
+Different limiters can be set on per endpoint level as well. It is all up to requirements.
 
 ## Apply in-memory Block Strategy for better protection
 
