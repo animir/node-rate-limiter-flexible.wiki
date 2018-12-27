@@ -103,7 +103,7 @@ app.post('/login', (req, res) => {
               res.status(500);
             })
         } else {
-          // Use rateLimiterBrute.reward(req.connection.remoteAddress, 5) to reset points if necessary
+          // Use rateLimiterBrute.reward(req.connection.remoteAddress, getPointsBruteRes.consumedPoints) to reset points if necessary
           res.end('authorized');
         }
       }
