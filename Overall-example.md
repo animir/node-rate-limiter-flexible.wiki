@@ -94,8 +94,7 @@ app.post('/login', (req, res) => {
 
           // Consume from brute limiter on wrong attempt
           rateLimiterBrute.consume(req.connection.remoteAddress)
-            .then((rlBruteRes) => {
-              console.log(rlBruteRes);
+            .then(() => {
               res.end('email or password is wrong');
             })
             .catch(() => {
