@@ -57,14 +57,14 @@ Check amount of consumed points before every login request processing.
 const Redis = require('ioredis');
 const redisClient = new Redis({ enableOfflineQueue: false });
 
+// Maximum 10 requests per second
 const rateLimiter = new RateLimiterRedis({
   redis: redisClient,
-  points: 2,
+  points: 10,
   duration: 1,
 });
 
 const maxWrongAttemptsPerMinute = 5;
-
 const rateLimiterBrute = new RateLimiterRedis({
   redis: redisClient,
   keyPrefix: 'rl_login_brute',
@@ -74,7 +74,8 @@ const rateLimiterBrute = new RateLimiterRedis({
 });
 
 app.post('/login', (req, res) => {
-  // Check if key is blocked on brute force limiter and consume 1 point from another limiter
+  // Check if key is blocked on brute force limiter 
+  // and consume 1 point for every request from another limiter
   Promise.all([
     rateLimiterBrute.get(req.connection.remoteAddress),
     rateLimiter.consume(req.connection.remoteAddress)
@@ -103,6 +104,7 @@ app.post('/login', (req, res) => {
               res.status(500);
             })
         } else {
+          // Optionally points may be reset with rateLimiterBrute.reward(req.connection.remoteAddress, 5) if necessary
           res.end('authorized');
         }
       }
@@ -110,7 +112,7 @@ app.post('/login', (req, res) => {
     .catch(rej => {
 
       // Two reasons to get here:
-      // 1. Consumed more than 2 points per second
+      // 1. Consumed more than 10 points per second
       // 2. Any Redis error, if it is not covered by `insuranceLimiter`
       if (rej instanceof Error) {
         res.status(500);
