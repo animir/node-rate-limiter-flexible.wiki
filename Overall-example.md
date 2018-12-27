@@ -87,7 +87,7 @@ app.post('/login', (req, res) => {
       if (getPointsBruteRes !== null && getPointsBruteRes.remainingPoints <= 0) {
         const secs = Math.round(getPointsBruteRes.msBeforeNext / 1000) || 1;
         res.set('Retry-After', String(secs));
-        res.status(429).send('Too Many Requests');
+        res.status(403).send('Forbidden');
       } else {
         const user = login(req.body.email, req.body.password);
         if (!user.isLoggedIn) {
