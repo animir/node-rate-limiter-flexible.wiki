@@ -282,7 +282,7 @@ const rateLimiterRedis = new RateLimiterRedis({
   storeClient: redisClient,
   points: 300, // Number of points
   duration: 60, // Per 60 seconds,
-  inmemoryBlockOnConsumed: 301, // If userId or IP consume >=450 points per minute
+  inmemoryBlockOnConsumed: 301, // If userId or IP consume >=301 points per minute
   inmemoryBlockDuration: 60, // Block it for a minute in memory, so no requests go to Redis
   insuranceLimiter: rateLimiterMemory,
 });
