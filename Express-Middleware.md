@@ -1,9 +1,22 @@
 # Express Middleware
 
+Create `middleware/rateLimiterRedis.js`
+
 ```
-const rateLimiter = new RateLimiterMemory({
-  points: 5, // 5 requests for req.connection.remoteAddress
-  duration: 1, // per second
+const redis = require('redis');
+const {RateLimiterRedis} = require('rate-limiter-flexible');
+
+const redisClient = redis.createClient({
+  host: 'redis',
+  port: 6379,
+  enable_offline_queue: false,
+});
+
+const rateLimiter = new RateLimiterRedis({
+  redis: redisClient,
+  keyPrefix: 'middleware',
+  points: 10, // 10 requests
+  duration: 1, // per 1 second by IP
 });
 
 const rateLimiterMiddleware = (req, res, next) => {
@@ -11,10 +24,23 @@ const rateLimiterMiddleware = (req, res, next) => {
     .then(() => {
       next();
     })
-    .catch((rejRes) => {
+    .catch(() => {
       res.status(429).send('Too Many Requests');
     });
 };
+
+module.exports = rateLimiterMiddleware;
 ```
 
 [See all options here](https://github.com/animir/node-rate-limiter-flexible#options)
+
+Import created middleware and use it
+```
+const express = require('express');
+const rateLimiterRedisMiddleware = require('./middleware/rateLimiterRedis');
+
+const app = express();
+app.use(rateLimiterRedisMiddleware);
+```
+
+Mongo, Memcache, MySQL or any other limiter from this package can be used with the same approach.
