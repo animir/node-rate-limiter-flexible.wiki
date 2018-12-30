@@ -160,7 +160,7 @@ app.use(rateLimiterMiddleware);
 
 This example not ideally clean, because in some weird cases `userId` may be equal to `remoteAddress`. Make sure this never happens.
 
-It consumes 30 points for every not authorized request or 1 points, if application recognised a user by ID.
+It consumes 30 points for every not authorized request or 1 point, if application recognises a user by ID.
 
 ## Different limits for different parts of application
 
