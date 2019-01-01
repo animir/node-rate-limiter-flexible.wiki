@@ -1,9 +1,20 @@
 # Koa Middleware
 
 ```
-const rateLimiter = new RateLimiterMemory({
-  points: 5, // 5 requests for ctx.ip
-  duration: 1, // per second
+const redis = require('redis');
+const {RateLimiterRedis} = require('rate-limiter-flexible');
+
+const redisClient = redis.createClient({
+  host: 'redis',
+  port: 6379,
+  enable_offline_queue: false,
+});
+
+const rateLimiter = new RateLimiterRedis({
+  redis: redisClient,
+  keyPrefix: 'middleware',
+  points: 10, // 10 requests for ctx.ip
+  duration: 1, // per 1 second
 });
 
 app.use(async (ctx, next) => {
