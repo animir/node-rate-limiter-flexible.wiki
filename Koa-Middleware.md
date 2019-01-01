@@ -28,4 +28,6 @@ app.use(async (ctx, next) => {
 })
 ```
 
+Mongo, Memcached, MySQL, PostgreSQL, Cluster or any other limiter from this package can be used as well.
+
 [See all options here](https://github.com/animir/node-rate-limiter-flexible#options)
