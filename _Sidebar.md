@@ -1,6 +1,7 @@
 **Middlewares**
 * [Express middleware](https://github.com/animir/node-rate-limiter-flexible/wiki/Express-Middleware)
 * [Koa middleware](https://github.com/animir/node-rate-limiter-flexible/wiki/Koa-Middleware)
+* [Hapi plugin](https://github.com/animir/node-rate-limiter-flexible/wiki/Hapi-plugin)
 
 **Limiters:**
 * [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory)
