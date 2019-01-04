@@ -42,5 +42,6 @@ const rateLimiterRedisMiddleware = require('./middleware/rateLimiterRedis');
 const app = express();
 app.use(rateLimiterRedisMiddleware);
 ```
+Middleware with different logic and limiters can be applied to exact route or application part as well.
 
 Mongo, Memcache, MySQL or any other limiter from this package can be used with the same approach.
