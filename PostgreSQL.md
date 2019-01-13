@@ -4,7 +4,7 @@ PostgreSQL >= 9.5
 
 ## Usage
 
-Note: It isn't recommended to use it with more than 200-300 limited actions per second.
+Note: Carefully test performance, if your application limits more than 300 requests per second.
 
 It works with `pg`, `knex` and `sequelize`.
 
@@ -65,7 +65,7 @@ const ready = (err) => {
   }
 };
 
-// if second parameter is not a function or not provided, it may throw unhandled error on creation db or table
+// if second parameter is not a function or not provided, it may throw unhandled error on creation a table
 
 const rateLimiter = new RateLimiterPostgres(opts, ready);
 
