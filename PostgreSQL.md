@@ -4,7 +4,7 @@ PostgreSQL >= 9.5
 
 ## Usage
 
-Note: Carefully test performance, if your application limits more than 300 requests per second.
+Note: Carefully test performance, if your application limits more than 500 requests per second.
 
 It works with `pg`, `knex` and `sequelize`.
 
