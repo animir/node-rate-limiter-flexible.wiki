@@ -30,6 +30,8 @@ If Key is white, `consume` resolved no matter how many rps.
 
 If Key is black, `consume` rejected anytime.
 
+`delete` method isn't affected by this wrapper - any key can be deleted.
+
 All other methods resolved anytime, if Key is black or white.
 
 If key is White and Black at the same time, it is White.
