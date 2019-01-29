@@ -13,7 +13,7 @@ All examples are written for ExpressJS and Redis store, but the same idea can be
 
 Any store limiter like Mongo, MySQL, etc can be used for distributed environment as well.
 
-```
+```javascript
 const express = require('express');
 const Redis = require('ioredis');
 const redisClient = new Redis({ enableOfflineQueue: false });
@@ -47,78 +47,106 @@ Cluster limiter is available for application launched on single server.
 
 ## Login endpoint protection
 
-It should be rate limited against hundreds requests per second and brute force attacks.
+It should be protected against brute force attacks. Additionally, it should be rate limited, if rate limits are not set on reverse-proxy or load balancer. This example describes one possible way to protect against brute-force and does not include global rate limiting.
 
-Create two separate limiters for that, consume points on every request from the first and consume points on wrong login attempt from the second.
+Create 2 limiters. 
+The first counts number of consecutive failed attempts and allows maximum 10 by username and IP pair. 
+The second blocks IP for 1 day on 100 failed attempts per day.
 
-Check amount of consumed points before every login request processing.
-
-```
-const Redis = require('ioredis');
-const redisClient = new Redis({ enableOfflineQueue: false });
-
-// Maximum 10 requests per second
-const rateLimiter = new RateLimiterRedis({
-  redis: redisClient,
-  points: 10,
-  duration: 1,
+```javascript
+const http = require('http');
+const express = require('express');
+const redis = require('redis');
+const { RateLimiterRedis } = require('rate-limiter-flexible');
+const redisClient = redis.createClient({
+  enable_offline_queue: false,
 });
 
-const maxWrongAttemptsPerMinute = 5;
-const rateLimiterBrute = new RateLimiterRedis({
+const maxWrongAttemptsByIPperDay = 100;
+const maxConsecutiveFailsByUsernameAndIP = 10;
+
+const limiterSlowBruteByIP = new RateLimiterRedis({
   redis: redisClient,
-  keyPrefix: 'rl_login_brute',
-  points: maxWrongAttemptsPerMinute,
-  duration: 60,
-  blockDuration: 60 * 10, // Block for 10 minutes, if 5 wrong attempts per minute
+  keyPrefix: 'login_fail_ip_per_day',
+  points: maxWrongAttemptsByIPperDay,
+  duration: 60 * 60 * 24,
+  blockDuration: 60 * 60 * 24, // Block for 1 day, if 100 wrong attempts per day
 });
 
-app.post('/login', (req, res) => {
-  // Check if key is blocked on brute force limiter 
-  // and consume 1 point for every request from another limiter
-  Promise.all([
-    rateLimiterBrute.get(req.connection.remoteAddress),
-    rateLimiter.consume(req.connection.remoteAddress)
-  ])
-    .then(resAll => {
-      const [getPointsBruteRes] = resAll;
+const limiterConsecutiveFailsByUsernameAndIP = new RateLimiterRedis({
+  redis: redisClient,
+  keyPrefix: 'login_fail_consecutive_username_and_ip',
+  points: maxConsecutiveFailsByUsernameAndIP,
+  duration: 60 * 60 * 24 * 90, // Store number for 90 days since first fail
+  blockDuration: 60 * 60 * 24 * 365 * 20, // Block for infinity after consecutive fails
+});
 
-      // If consumed more than allowed by brute force limiter
-      if (getPointsBruteRes !== null && getPointsBruteRes.remainingPoints <= 0) {
-        const secs = Math.round(getPointsBruteRes.msBeforeNext / 1000) || 1;
-        res.set('Retry-After', String(secs));
-        res.status(403).send('Forbidden');
-      } else {
-        const user = login(req.body.email, req.body.password);
-        if (!user.isLoggedIn) {
+const getUsernameIPkey = (username, ip) => `${username}_${ip}`;
 
-          // Consume from brute limiter on wrong attempt
-          rateLimiterBrute.consume(req.connection.remoteAddress)
-            .then(() => {
-              res.end('email or password is wrong');
-            })
-            .catch(() => {
+async function loginRoute(req, res) {
+  const ipAddr = req.connection.remoteAddress;
+  const usernameIPkey = getUsernameIPkey(req.body.email, ipAddr);
 
-              // Some Redis error, if `insuranceLimiter` is not set
-              res.status(500);
-            })
+  const [resUsernameAndIP, resSlowByIP] = await Promise.all([
+    limiterConsecutiveFailsByUsernameAndIP.get(usernameIPkey),
+    limiterSlowBruteByIP.get(ipAddr),
+  ]);
+
+  let retrySecs = 0;
+
+  // Check if IP or Username + IP is already blocked
+  if (resSlowByIP !== null && resSlowByIP.remainingPoints <= 0) {
+    retrySecs = Math.round(resSlowByIP.msBeforeNext / 1000) || 1;
+  } else if (resUsernameAndIP !== null && resUsernameAndIP.remainingPoints <= 0) {
+    retrySecs = Math.round(resUsernameAndIP.msBeforeNext / 1000) || 1;
+  }
+
+  if (retrySecs > 0) {
+    res.set('Retry-After', String(retrySecs));
+    res.status(429).send('Too Many Requests');
+  } else {
+    const user = authorise(req.body.email, req.body.password);
+    if (!user.isLoggedIn) {
+      // Consume 1 point from limiters on wrong attempt and block if limits reached
+      try {
+        const promises = [limiterSlowBruteByIP.consume(ipAddr)];
+        if (user.exists) {
+          // Count failed attempts by Username + IP only for registered users
+          promises.push(limiterConsecutiveFailsByUsernameAndIP.consume(usernameIPkey));
+        }
+
+        await promises;
+
+        res.status(400).end('email or password is wrong');
+      } catch (rlRejected) {
+        if (rlRejected instanceof Error) {
+          throw rlRejected;
         } else {
-          // Use rateLimiterBrute.reward(req.connection.remoteAddress, getPointsBruteRes.consumedPoints) to reset points if necessary
-          res.end('authorized');
+          res.set('Retry-After', String(Math.round(rlRejected.msBeforeNext / 1000)) || 1);
+          res.status(429).send('Too Many Requests');
         }
       }
-    })
-    .catch(rej => {
+    }
 
-      // Two reasons to get here:
-      // 1. Consumed more than 10 points per second
-      // 2. Any Redis error, if it is not covered by `insuranceLimiter`
-      if (rej instanceof Error) {
-        res.status(500);
-      } else {
-        res.status(429).send('Too Many Requests');
+    if (user.isLoggedIn) {
+      if (resUsernameAndIP !== null && resUsernameAndIP.consumedPoints > 0) {
+        // Reset on successful authorisation
+        await limiterConsecutiveFailsByUsernameAndIP.delete(usernameIPkey);
       }
-    });
+
+      res.end('authorized');
+    }
+  }
+}
+
+const app = express();
+
+app.post('/login', async (req, res) => {
+  try {
+    await loginRoute(req, res);
+  } catch (err) {
+    res.status(500).end();
+  }
 });
 ```
 
@@ -126,7 +154,7 @@ app.post('/login', (req, res) => {
 
 Sometimes it is reasonable to make the difference between authorized and not authorized requests. For example, an application must provide public access as well as serve for registered and authorized users with different limits.
 
-```
+```javascript
 const express = require('express');
 const Redis = require('ioredis');
 const redisClient = new Redis({ enableOfflineQueue: false });
@@ -166,7 +194,7 @@ It consumes 30 points for every not authorized request or 1 point, if applicatio
 
 This can be achieved by creating of independent limiters.
 
-```
+```javascript
 const express = require('express');
 const Redis = require('ioredis');
 const redisClient = new Redis({ enableOfflineQueue: false });
@@ -222,7 +250,7 @@ Even if an application is protected with really fast store like Redis to store l
 
 You should setup Block Strategy to protect against that.
 
-```
+```javascript
 const express = require('express');
 const Redis = require('ioredis');
 const redisClient = new Redis({ enableOfflineQueue: false });
@@ -266,7 +294,7 @@ There may be many reasons to take care of cases when limits store like Redis is 
 
 This example demonstrates memory limiter as insurance. Yes, it would work wrong if redis is down and redis limiter has 300 points for all NodeJS processes and then it works in memory with the same 300 points per process not overall. We can level that.
 
-```
+```javascript
 const express = require('express');
 const Redis = require('ioredis');
 const redisClient = new Redis({ enableOfflineQueue: false });
