@@ -150,6 +150,8 @@ app.post('/login', async (req, res) => {
 });
 ```
 
+See more examples of login endpoint protection in ["Brute-force protection Node.js examples" article](https://medium.com/@animirr/brute-force-protection-node-js-examples-cd58e8bd9b8d)
+
 ## Authorized and not authorized users
 
 Sometimes it is reasonable to make the difference between authorized and not authorized requests. For example, an application must provide public access as well as serve for registered and authorized users with different limits.
