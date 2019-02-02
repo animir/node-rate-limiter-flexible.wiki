@@ -150,6 +150,8 @@ app.post('/login', async (req, res) => {
 });
 ```
 
+There should be a way to unblock username+IP pair by a user over email, sms, etc.
+
 See more examples of login endpoint protection in ["Brute-force protection Node.js examples" article](https://medium.com/@animirr/brute-force-protection-node-js-examples-cd58e8bd9b8d)
 
 ## Authorized and not authorized users
