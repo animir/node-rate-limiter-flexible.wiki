@@ -4,6 +4,7 @@ All examples are written for ExpressJS and Redis store, but the same idea can be
 
 * [Create rate limiter](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#create-simple-rate-limiter-and-consume-points-on-entry-point)
 * [Login endpoint protection](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#login-endpoint-protection)
+* [Websocket connection prevent flooding](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#websocket-single-connection-prevent-flooding)
 * [Different limits for authorized users](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#authorized-and-not-authorized-users)
 * [Different limits for different parts of application](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#different-limits-for-different-parts-of-application)
 * [Apply in-memory Block Strategy](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#apply-in-memory-block-strategy-for-better-protection)
@@ -153,6 +154,42 @@ app.post('/login', async (req, res) => {
 There should be a way to unblock username+IP pair by a user over email, sms, etc.
 
 See more examples of login endpoint protection in ["Brute-force protection Node.js examples" article](https://medium.com/@animirr/brute-force-protection-node-js-examples-cd58e8bd9b8d)
+
+## Websocket single connection prevent flooding
+
+```javascript
+const app = require('http').createServer();
+const io = require('socket.io')(app);
+const { RateLimiterMemory } = require('rate-limiter-flexible');
+
+app.listen(3000);
+
+const rateLimiter = new RateLimiterMemory(
+  {
+    points: 5, // 5 points
+    duration: 5, // per second
+  });
+
+io.on('connection', (socket) => {
+  socket.on('bcast', async (data) => {
+    try {
+      await rateLimiter.consume(socket.id); // consume 1 point per event
+      socket.emit('news', { 'data': data });
+      socket.broadcast.emit('news', { 'data': data });
+    } catch(rejRes) {
+      // no available points to consume
+      // emit error or warning message
+      socket.emit('blocked', { 'retry-ms': rejRes.msBeforeNext });
+    }
+  });
+});
+```
+
+If websocket server is launched as `cluster` or `PM2`, you should use [RateLimiterCluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster) or [RateLimiterCluster with PM2](https://github.com/animir/node-rate-limiter-flexible/wiki/PM2-cluster).
+
+Cluster and PM2 limiter is also enough if you use [sticky load balancing](https://socket.io/docs/using-multiple-nodes/). However, if cluster master process is restarted, all counters are reset.
+
+Consider [RateLimiterRedis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis) or any other store limiter for multiple websocket server nodes.
 
 ## Authorized and not authorized users
 
