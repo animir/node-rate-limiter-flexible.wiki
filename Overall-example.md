@@ -157,6 +157,8 @@ See more examples of login endpoint protection in ["Brute-force protection Node.
 
 ## Websocket single connection prevent flooding
 
+The most simple is rate limiting by IP.
+
 ```javascript
 const app = require('http').createServer();
 const io = require('socket.io')(app);
@@ -167,13 +169,13 @@ app.listen(3000);
 const rateLimiter = new RateLimiterMemory(
   {
     points: 5, // 5 points
-    duration: 5, // per second
+    duration: 1, // per second
   });
 
 io.on('connection', (socket) => {
   socket.on('bcast', async (data) => {
     try {
-      await rateLimiter.consume(socket.id); // consume 1 point per event
+      await rateLimiter.consume(socket.handshake.address); // consume 1 point per event from IP
       socket.emit('news', { 'data': data });
       socket.broadcast.emit('news', { 'data': data });
     } catch(rejRes) {
@@ -184,6 +186,8 @@ io.on('connection', (socket) => {
   });
 });
 ```
+
+It may be a problem if there are many users behind one IP address. If there is some login procedure and uniqueUserId, use it to limit on per user basis. Otherwise, you may try to limit by `socket.id` and in the same time limit number of allowed re-connection from the same IP.
 
 If websocket server is launched as `cluster` or `PM2`, you should use [RateLimiterCluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster) or [RateLimiterCluster with PM2](https://github.com/animir/node-rate-limiter-flexible/wiki/PM2-cluster).
 
