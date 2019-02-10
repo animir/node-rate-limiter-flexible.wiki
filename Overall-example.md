@@ -187,7 +187,7 @@ io.on('connection', (socket) => {
 });
 ```
 
-It may be a problem if there are many users behind one IP address. If there is some login procedure and uniqueUserId, use it to limit on per user basis. Otherwise, you may try to limit by `socket.id` and in the same time limit number of allowed re-connection from the same IP.
+It may be issue if there are many users behind one IP address. If there is some login procedure or `uniqueUserId`, use it to limit on per user basis. Otherwise, you may try to limit by `socket.id` and limit number of allowed re-connections from the same IP.
 
 If websocket server is launched as `cluster` or `PM2`, you should use [RateLimiterCluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster) or [RateLimiterCluster with PM2](https://github.com/animir/node-rate-limiter-flexible/wiki/PM2-cluster).
 
