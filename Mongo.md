@@ -116,6 +116,50 @@ Statistics        Avg      Stdev        Max
 
 ![Heap snapshot mongo](https://github.com/animir/node-rate-limiter-flexible/blob/master/img/heap-mongo.png)
 
+# Advanced features
+
+## MongoDB Sharding options
+
+### Range sharding by unique `key` index
+
+MongoDB rate limiter creates index by `key` document attributes by default.
+It may be used for sharding.
+
+Example options:
+```javascript
+  const opts = {
+    mongo: mongoConn,
+    dbName: 'app',
+    tableName: 'users-rate-limit',
+    keyPrefix: '', // no need to prefix to simplify ranges
+    points: 5,
+    duration: 1,
+  };
+```
+
+dbName is set to `app` and `tableName` set to `users-rate-limit` (in case of MongoDB it is collection name)
+
+Prepare sharded collection and index launching next on router:
+```javascript
+sh.addShardTag("shard0000", "OLD")
+sh.addShardTag("shard0001", "NEW")
+
+sh.enableSharding("app")
+sh.shardCollection( "app.users-rate-limit", { key: 1 }, { unique: true })
+```
+
+We've assigned a tag `OLD` and `NEW` to examples shards.
+
+Depending on what is used to identify user: ID, IP address, etc; you should choose correct range options. And ranges should be described with the same values types.
+```javascript
+sh.addTagRange("app.users-rate-limit", { key: MinKey }, { key: 5000 }, "OLD")
+sh.addTagRange("app.users-rate-limit", { key: 5000 }, { key: MaxKey }, "NEW")
+```
+
+Probably, this example doesn't provide a good shard key frequency, may be users with IDs less than 5000 don't use our app anymore. Anyway, you get the idea.
+
+`consume` function should receive `userId` as number now and it should be routed to correct shard by configured range. userId is saved as it is, as we set `keyPrefix` to empty string.
+
 ## MongoDb durability options
 
 MongoDb saves snapshots to disk with fsync and makes journaling by default.
