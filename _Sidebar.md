@@ -9,7 +9,7 @@
 * [PM2 Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/PM2-cluster)
 * [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis)
 * [Memcached](https://github.com/animir/node-rate-limiter-flexible/wiki/Memcache)
-* [MongoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo)
+* [MongoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo) (with [sharding support](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo#mongodb-sharding-options))
 * [Postgres](https://github.com/animir/node-rate-limiter-flexible/wiki/PostgreSQL)
 * [MySQL](https://github.com/animir/node-rate-limiter-flexible/wiki/MySQL)
 * [RateLimiterUnion](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterUnion)
