@@ -20,7 +20,7 @@ It is recommended to provide `ready` callback as the second option of ` new Rate
 to react on errors during creating table(s) for rate limiters. See example below. 
 `ready` callback can be omitted, if process is terminated on unhandled errors.
 
-[See detailed options description here](https://github.com/animir/node-rate-limiter-flexible#options)
+[See detailed options description here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 ```javascript
 const { Pool } = require('pg');
@@ -106,7 +106,7 @@ const rateLimiter = new RateLimiterPostgres({
 }, ready);
 ```
 
-[See detailed options description here](https://github.com/animir/node-rate-limiter-flexible#options)
+[See detailed options description here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 ## Benchmark
 
