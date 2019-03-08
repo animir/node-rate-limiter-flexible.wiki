@@ -2,7 +2,7 @@
 
 ## Usage
 
-[See all options here](https://github.com/animir/node-rate-limiter-flexible#options)
+[See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 ```
   const Memcached = require('memcached');
   const memcached = new Memcached('127.0.0.1:11211');
@@ -33,7 +33,7 @@
       }
     });
 ```
-[See all options here](https://github.com/animir/node-rate-limiter-flexible#options)
+[See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 ## RateLimiterMemcache benchmark
 
