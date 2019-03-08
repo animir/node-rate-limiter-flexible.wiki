@@ -32,7 +32,7 @@ const rateLimiterMiddleware = (req, res, next) => {
 module.exports = rateLimiterMiddleware;
 ```
 
-[See all options here](https://github.com/animir/node-rate-limiter-flexible#options)
+[See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 Import created middleware and use it
 ```
