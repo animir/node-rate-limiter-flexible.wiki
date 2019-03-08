@@ -22,7 +22,7 @@ to react on errors during creating database or table(s) for rate limiters. See e
 
 ## Usage
 
-[See detailed options description here](https://github.com/animir/node-rate-limiter-flexible#options)
+[See detailed options description here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 ```javascript
 const mysql = require('mysql2');
@@ -78,7 +78,7 @@ const rateLimiter = new RateLimiterMySQL({
 }, ready);
 ```
 
-[See detailed options description here](https://github.com/animir/node-rate-limiter-flexible#options)
+[See detailed options description here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 ## Benchmark
 
