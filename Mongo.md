@@ -160,6 +160,48 @@ Probably, this example doesn't provide a good shard key frequency, may be users 
 
 `consume` function should receive `userId` as number now and it should be routed to correct shard by configured range. userId is saved as it is, as we set `keyPrefix` to empty string.
 
+### Range sharding by unique compound index
+
+Example options:
+```javascript
+  const opts = {
+    mongo: mongoConn,
+    dbName: 'app',
+    tableName: 'users-rate-limit',
+    keyPrefix: '', // no need to prefix to simplify ranges
+    points: 5,
+    duration: 1,
+    indexKeyPrefix: {country: 1},
+  };
+```
+With option `indexKeyPrefix` MongoDB creates compound index `{country: 1, key: 1}`. (key is added by default)
+
+Prepare sharded collection and add ranges on router:
+```javascript
+sh.addShardTag("shard0000", "EU")
+sh.addShardTag("shard0001", "AU")
+
+sh.enableSharding("app")
+sh.shardCollection( "app.users-rate-limit", { country: 1, key: 1 }, { unique: true })
+
+sh.addTagRange("app.users-rate-limit", { country: 'Netherlands', key: MinKey }, { country: 'Netherlands', key: MaxKey }, "EU")
+sh.addTagRange("app.users-rate-limit", { country: 'Australia', key: MinKey }, { country: 'Australia', key: MaxKey }, "AU")
+```
+
+Set additional `country` attribute, whenever `consume` or any other function is called from limiter
+```javascript
+try {
+  const key = ipAddress;
+  const country = getCountryByIP(ipAddress);
+  const options = {attrs: { country }};
+  const rlRes = await rlTest.consume(key, 1, options);
+} catch (err) {
+  res.status(429).json(err);
+}
+```
+
+As `country` is a part of unique index now, it always should be set.
+
 ## MongoDb durability options
 
 MongoDb saves snapshots to disk with fsync and makes journaling by default.
