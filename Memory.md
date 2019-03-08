@@ -19,7 +19,7 @@ rateLimiter.consume(key, 2) // Consume 2 points
     
 ```
 
-[See all options here](https://github.com/animir/node-rate-limiter-flexible#options)
+[See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 ## Heap snapshot statistic on high traffic
 
