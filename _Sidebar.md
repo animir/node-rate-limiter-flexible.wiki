@@ -1,3 +1,6 @@
+**Get started**
+* [Options list](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
+
 **Middlewares and plugins**
 * [Express middleware](https://github.com/animir/node-rate-limiter-flexible/wiki/Express-Middleware)
 * [Koa middleware](https://github.com/animir/node-rate-limiter-flexible/wiki/Koa-Middleware)
