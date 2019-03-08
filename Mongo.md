@@ -8,7 +8,7 @@ RateLimiterMongo creates unique collection for each rate limiter `keyPrefix`.
 
 It supports `mongodb` native and `mongoose` packages
 
-[See all options here](https://github.com/animir/node-rate-limiter-flexible#options)
+[See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 ```javascript
 const { RateLimiterMongo } = require('rate-limiter-flexible');
@@ -74,7 +74,7 @@ rateLimiterMongo.consume(remoteAddress, 2) // consume 2 points
   });
 ```
 
-[See all options here](https://github.com/animir/node-rate-limiter-flexible#options)
+[See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 Connection to Mongo takes milliseconds, so any method of rate limiter is rejected with Error, until connection established
 
