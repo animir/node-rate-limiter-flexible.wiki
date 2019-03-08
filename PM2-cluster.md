@@ -57,7 +57,7 @@ rateLimiter.consume(remoteAddress, 2) // consume 2 points
   });
 ```
 
-[See all options here](https://github.com/animir/node-rate-limiter-flexible#options)
+[See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 ### Start pm2 app
 
