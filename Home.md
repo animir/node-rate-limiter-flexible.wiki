@@ -2,6 +2,9 @@ Welcome to the rate-limiter-flexible wiki!
 
 Promisified rate limiter and anti-DDoS protector suitable for distributed high traffic node.js applications
 
+**Get started**
+* [Options list](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
+
 **Middlewares and plugins**
 * [Express middleware](https://github.com/animir/node-rate-limiter-flexible/wiki/Express-Middleware)
 * [Koa middleware](https://github.com/animir/node-rate-limiter-flexible/wiki/Koa-Middleware)
