@@ -1,0 +1,124 @@
+# Options
+
+* #### keyPrefix
+    `Default: 'rlflx'` 
+
+    If you need to create several limiters for different purpose.
+    
+    Set to empty string `''`, if keys should be stored without prefix. 
+
+    Note: for some limiters it should correspond to Storage requirements for tables or collections name,
+     as `keyPrefix` may be used as their name.
+
+* #### points
+    `Default: 4`
+
+    Maximum number of points can be consumed over duration
+
+* #### duration
+    `Default: 1` 
+
+    Number of seconds before consumed points are reset
+
+* #### blockDuration
+    `Default: 0` 
+
+    If positive number and consumed more than points in current duration, 
+block for `blockDuration` seconds. 
+
+    It sets consumed points more than allowed points for `blockDuration` seconds, so actions are rejected.
+
+* #### storeClient
+    `Required for Redis, Memcached, MongoDB, MySQL, PostgreSQL` 
+
+    Have to be `redis`, `ioredis`, `memcached`, `mongodb`, `pg`, `mysql2`, `mysql` or any other related pool or connection.
+
+* #### inmemoryBlockOnConsumed
+    `Default: 0`
+
+    For Redis, Memcached, MongoDB, MySQL, PostgreSQL.
+
+    Against DDoS attacks. Blocked key isn't checked by requesting Redis, MySQL or Mongo.
+In-memory blocking works in **current process memory**. 
+
+* #### inmemoryBlockDuration
+    `Default: 0`
+
+    For Redis, Memcached, MongoDB, MySQL, PostgreSQL.
+
+    Block key for `inmemoryBlockDuration` seconds, if `inmemoryBlockOnConsumed` or more points are consumed 
+
+* #### insuranceLimiter
+    `Default: undefined` 
+    For Redis, Memcached, MongoDB, MySQL, PostgreSQL.
+
+    Instance of RateLimiterAbstract extended object to store limits, 
+when database comes up with any error. 
+
+    All data from `insuranceLimiter` is NOT copied to parent limiter, when error gone
+
+    **Note:** `insuranceLimiter` automatically setup `blockDuration` and `execEvenly` 
+to same values as in parent to avoid unexpected behaviour
+
+## Specific options
+
+* #### storeType
+    `Default: storeClient.constructor.name`
+
+    For MySQL and PostgreSQL.
+
+    It is required only for Knex and have to be set to 'knex'
+
+* #### dbName
+    `Default for MySQL: 'rtlmtrflx'`
+
+    `Default for MongoDB: 'node-rate-limiter-flexible'`
+
+    Database where limits are stored. It is created during creating a limiter.
+    Doesn't work with Mongoose, as mongoose connection is established to exact database.
+
+* #### tableName
+    `Default: equals to 'keyPrefix' option`
+    
+    For MongoDB, MySQL, PostgreSQL. 
+
+    By default, limiter creates a table for each unique `keyPrefix`. 
+`tableName` option sets table/collection name where values should be stored.
+
+* #### clearExpiredByTimeout
+    `Default: true`
+    For MySQL and PostgreSQL.
+
+    Rate limiter deletes data expired more than 1 hour ago every 5 minutes.
+
+* #### execEvenly
+    `Default: false` 
+
+    Delay action to be executed evenly over duration
+    First action in duration is executed without delay.
+    All next allowed actions in current duration are delayed by formula `msBeforeDurationEnd / (remainingPoints + 2)` 
+    with minimum delay of `duration * 1000 / points`
+    It allows to cut off load peaks similar way to Leaky Bucket. [Read detailed Leaky Bucket description](https://github.com/animir/node-rate-limiter-flexible/wiki/Leaky-Bucket-Analogy-execute-actions-evenly)
+
+    Note: it isn't recommended to use it for long duration and few points, 
+    as it may delay action for too long with default `execEvenlyMinDelayMs`.
+
+* #### execEvenlyMinDelayMs
+    `Default: duration * 1000 / points`
+
+    Sets minimum delay in milliseconds, when action is delayed with `execEvenly`  
+
+### Options specific to Mongo
+
+* #### indexKeyPrefix
+    `Default: {}`
+
+    Object which is used to create combined index by `{...indexKeyPrefix, key: 1}` attributes.
+
+### Options specific to Cluster
+
+* #### timeoutMs
+    `Default: 5000` 
+
+    Timeout for communication between worker and master over IPC. 
+    If master doesn't response in time, promise is rejected with Error
