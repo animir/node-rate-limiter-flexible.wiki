@@ -114,7 +114,7 @@ Endpoint is pure NodeJS endpoint launched in `node:10.5.0-jessie` and `postgres:
 
 User key is random number from 0 to 300.
 
-Endpoint is limited by `RateLimiterPostgreSQL` with config:
+Endpoint is limited by `RateLimiterPostgres` with config:
 
 ```javascript
 new RateLimiterPostgres({
