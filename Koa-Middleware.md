@@ -1,6 +1,6 @@
 # Koa Middleware
 
-```
+```javascript
 const redis = require('redis');
 const {RateLimiterRedis} = require('rate-limiter-flexible');
 
