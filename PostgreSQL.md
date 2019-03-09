@@ -16,7 +16,7 @@ All limits are stored in one table if `tableName` option is set.
 
 Limits data, which expired more than an hour ago, are removed every 5 minutes by `setTimeout`.
 
-It is recommended to provide `ready` callback as the second option of ` new RateLimiterMySQL(opts, ready)` 
+It is recommended to provide `ready` callback as the second option of ` new RateLimiterPostgres(opts, ready)` 
 to react on errors during creating table(s) for rate limiters. See example below. 
 `ready` callback can be omitted, if process is terminated on unhandled errors.
 
