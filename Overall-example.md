@@ -79,7 +79,7 @@ const limiterConsecutiveFailsByUsernameAndIP = new RateLimiterRedis({
   keyPrefix: 'login_fail_consecutive_username_and_ip',
   points: maxConsecutiveFailsByUsernameAndIP,
   duration: 60 * 60 * 24 * 90, // Store number for 90 days since first fail
-  blockDuration: 60 * 60 * 24 * 365 * 20, // Block for infinity after consecutive fails
+  blockDuration: 60 * 60, // Block for 1 hour
 });
 
 const getUsernameIPkey = (username, ip) => `${username}_${ip}`;
@@ -150,8 +150,6 @@ app.post('/login', async (req, res) => {
   }
 });
 ```
-
-There should be a way to unblock username+IP pair by a user over email, sms, etc.
 
 See more examples of login endpoint protection in ["Brute-force protection Node.js examples" article](https://medium.com/@animirr/brute-force-protection-node-js-examples-cd58e8bd9b8d)
 
