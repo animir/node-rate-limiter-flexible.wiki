@@ -1,9 +1,10 @@
 Welcome to the rate-limiter-flexible wiki!
 
-Promisified rate limiter and anti-DDoS protector suitable for distributed high traffic node.js applications
+Promisified rate limiter, brute-force and DDoS protection suitable for distributed high traffic node.js applications.
 
 **Get started**
 * [Options list](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
+* [API methods](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods)
 
 **Middlewares and plugins**
 * [Express middleware](https://github.com/animir/node-rate-limiter-flexible/wiki/Express-Middleware)
