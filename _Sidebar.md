@@ -1,5 +1,6 @@
 **Get started**
 * [Options list](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
+* [API methods](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods)
 
 **Middlewares and plugins**
 * [Express middleware](https://github.com/animir/node-rate-limiter-flexible/wiki/Express-Middleware)
