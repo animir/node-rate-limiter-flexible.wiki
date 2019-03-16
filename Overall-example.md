@@ -28,7 +28,7 @@ const rateLimiterRedis = new RateLimiterRedis({
 });
 
 const rateLimiterMiddleware = (req, res, next) => {
-   rateLimiterRedis.consume(req.connection.remoteAddress)
+   rateLimiterRedis.consume(req.ip)
       .then(() => {
           next();
       })
@@ -85,7 +85,7 @@ const limiterConsecutiveFailsByUsernameAndIP = new RateLimiterRedis({
 const getUsernameIPkey = (username, ip) => `${username}_${ip}`;
 
 async function loginRoute(req, res) {
-  const ipAddr = req.connection.remoteAddress;
+  const ipAddr = req.ip;
   const usernameIPkey = getUsernameIPkey(req.body.email, ipAddr);
 
   const [resUsernameAndIP, resSlowByIP] = await Promise.all([
@@ -215,7 +215,7 @@ app.use(someAuthMiddleware);
 
 const rateLimiterMiddleware = (req, res, next) => {
    // req.userId should be set
-   const key = req.userId ? req.userId : req.connection.remoteAddress;
+   const key = req.userId ? req.userId : req.ip;
    const pointsToConsume = req.userId ? 1 : 30;
    rateLimiterRedis.consume(key, pointsToConsume)
       .then(() => {
@@ -261,7 +261,7 @@ const rateLimiterRedisReports = new RateLimiterRedis({
 app.use(someAuthMiddleware);
 
 const rateLimiterMiddleware = (req, res, next) => {
-   const key = req.userId ? req.userId : req.connection.remoteAddress;
+   const key = req.userId ? req.userId : req.ip;
    if (req.path.indexOf('/report') === 0) {
        const pointsToConsume = req.userId ? 1 : 5;
        rateLimiterRedisReports.consume(key, pointsToConsume)
@@ -313,7 +313,7 @@ app.use(someAuthMiddleware);
 
 const rateLimiterMiddleware = (req, res, next) => {
    // req.userId should be set
-   const key = req.userId ? req.userId : req.connection.remoteAddress;
+   const key = req.userId ? req.userId : req.ip;
    const pointsToConsume = req.userId ? 1 : 30;
    rateLimiterRedis.consume(key, pointsToConsume)
       .then(() => {
@@ -363,7 +363,7 @@ app.use(someAuthMiddleware);
 
 const rateLimiterMiddleware = (req, res, next) => {
    // req.userId should be set
-   const key = req.userId ? req.userId : req.connection.remoteAddress;
+   const key = req.userId ? req.userId : req.ip;
    const pointsToConsume = req.userId ? 1 : 30;
    rateLimiterRedis.consume(key, pointsToConsume)
       .then(() => {
