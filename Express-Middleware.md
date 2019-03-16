@@ -20,7 +20,7 @@ const rateLimiter = new RateLimiterRedis({
 });
 
 const rateLimiterMiddleware = (req, res, next) => {
-  rateLimiter.consume(req.connection.remoteAddress)
+  rateLimiter.consume(req.ip)
     .then(() => {
       next();
     })
