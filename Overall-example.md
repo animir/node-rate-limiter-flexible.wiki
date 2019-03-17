@@ -263,6 +263,8 @@ async function loginRoute(req, res) {
 }
 ```
 
+Note, this example may be not a good fit. If a hacker makes attack on user's account by email, real user should have a way to prove, that he is real. Also, see more flexible [example of login protection here](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#login-endpoint-protection).
+
 ## Authorized and not authorized users
 
 Sometimes it is reasonable to make the difference between authorized and not authorized requests. For example, an application must provide public access as well as serve for registered and authorized users with different limits.
