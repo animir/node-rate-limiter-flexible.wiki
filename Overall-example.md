@@ -5,6 +5,7 @@ All examples are written for ExpressJS and Redis store, but the same idea can be
 * [Create rate limiter](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#create-simple-rate-limiter-and-consume-points-on-entry-point)
 * [Login endpoint protection](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#login-endpoint-protection)
 * [Websocket connection prevent flooding](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#websocket-single-connection-prevent-flooding)
+* [Dynamic block duration](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example/_edit#dynamic-block-duration)
 * [Different limits for authorized users](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#authorized-and-not-authorized-users)
 * [Different limits for different parts of application](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#different-limits-for-different-parts-of-application)
 * [Apply in-memory Block Strategy](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#apply-in-memory-block-strategy-for-better-protection)
@@ -192,6 +193,74 @@ If websocket server is launched as `cluster` or `PM2`, you should use [RateLimit
 Cluster and PM2 limiter is also enough if you use [sticky load balancing](https://socket.io/docs/using-multiple-nodes/). However, if cluster master process is restarted, all counters are reset.
 
 Consider [RateLimiterRedis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis) or any other store limiter for multiple websocket server nodes.
+
+## Dynamic block duration
+
+Well known authorisation protection technique is increasing block duration on consecutive failed attempts.
+
+Here is the logic:
+1. consume one point on failed login attempt.
+1. if there are on points to consume, increment a counter N for a user who failed.
+1. block authorisation for the user depending on N.
+
+```javascript
+function getFibonacciBlockDurationMinutes(countConsecutiveOutOfLimits) {
+  if (countConsecutiveOutOfLimits <= 1) {
+    return 1;
+  }
+
+  return getFibonacciBlockDurationMinutes(countConsecutiveOutOfLimits - 1) + getFibonacciBlockDurationMinutes(countConsecutiveOutOfLimits - 2);
+}
+
+async function loginRoute(req, res) {
+  const userId = req.body.email;
+
+  const resById = await loginLimiter.get(userId);
+
+  let retrySecs = 0;
+
+  if (resById !== null && resById.remainingPoints <= 0) {
+    retrySecs = Math.round(resById.msBeforeNext / 1000) || 1;
+  }
+
+  if (retrySecs > 0) {
+    res.set('Retry-After', String(retrySecs));
+    res.status(429).send('Too Many Requests');
+  } else {
+
+    const user = authorise(req.body.email, req.body.password);
+    if (!user.isLoggedIn) {
+      if (user.exists) {
+
+        try {
+          const resConsume = await loginLimiter.consume(userId);
+          if (resConsume.remainingPoints <= 0) {
+            const resPenalty = await limiterConsecutiveOutOfLimits.penalty(userId);
+            await loginLimiter.block(userId, 60 * getFibonacciBlockDurationMinutes(resPenalty.consumedPoints));
+          }
+        } catch (rlRejected) {
+
+          if (rlRejected instanceof Error) {
+            throw rlRejected;
+          } else {
+            res.set('Retry-After', String(Math.round(rlRejected.msBeforeNext / 1000)) || 1);
+            res.status(429).send('Too Many Requests');
+          }
+        }
+      }
+
+      res.status(400).end('email or password is wrong');
+    }
+
+    if (user.isLoggedIn) {
+
+      await limiterConsecutiveOutOfLimits.delete(userId);
+
+      res.end('authorized');
+    }
+  }
+}
+```
 
 ## Authorized and not authorized users
 
