@@ -199,7 +199,7 @@ Consider [RateLimiterRedis](https://github.com/animir/node-rate-limiter-flexible
 Well known authorisation protection technique is increasing block duration on consecutive failed attempts.
 
 Here is the logic:
-1. consume one point on failed login attempt.
+1. maximum 5 fails per 15 minutes. Consume one point on failed login attempt.
 1. if there are on points to consume, increment a counter N for a user who failed.
 1. block authorisation for the user depending on N.
 
