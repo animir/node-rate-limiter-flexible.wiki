@@ -37,6 +37,8 @@ const rateLimiterRedis = new RateLimiterRedis(opts);
 * 9th delayed for 333ms (`1000 / (1 + 2)`). 1 remaining point.
 * 10th delayed for 500ms (`1000 / (0 + 2)`). 0 remaining points.
 
+![Chart start](https://github.com/animir/node-rate-limiter-flexible/blob/master/img/chart-exec-evenly-10r-start.png)
+
 ### 9 actions consume points the last millisecond in current duration
 This demonstrates how `execEvenlyMinDelayMs` affects shaping traffic and some actions may go to the next duration.
 In this example `execEvenlyMinDelayMs` is 100ms as `duration` is 1000ms with 10 `points`.
@@ -49,3 +51,5 @@ All other consume at the last ms and are executed the next duration
 * ...
 * 9th delayed for 900ms (`9 * 100`). 9 consumed points and 1 remaining point.
 * 10th delayed for 1000ms (`10 * 100`). 10 consumed points and 0 remaining points. So the last action in current duration is executed in the end of the next duration.
+
+![Chart end](https://github.com/animir/node-rate-limiter-flexible/blob/master/img/chart-exec-evenly-10r-end.png)
