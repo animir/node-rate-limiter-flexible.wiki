@@ -8,7 +8,7 @@ Action is delayed by formula: `Milliseconds before points reset` / ( `Remaining 
 
 Executing actions evenly relies to fixed window rate limiting, therefore, if the first action in duration is done and then all other actions done in the last ms, there is no spare time to divide between them, this is where `execEvenlyMinDelayMs` takes an action. See example below.
 
-```
+```javascript
 const { RateLimiterRedis } = require('rate-limiter-flexible');
 const Redis = require('ioredis');
 
