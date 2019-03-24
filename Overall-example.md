@@ -152,6 +152,8 @@ app.post('/login', async (req, res) => {
 });
 ```
 
+[Nest.js gist example](https://gist.github.com/animir/dc59b9da82494437f0a6009589e427f6).
+
 See more examples of login endpoint protection in ["Brute-force protection Node.js examples" article](https://medium.com/@animirr/brute-force-protection-node-js-examples-cd58e8bd9b8d)
 
 ## Websocket single connection prevent flooding
