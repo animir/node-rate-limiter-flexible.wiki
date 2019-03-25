@@ -1,6 +1,6 @@
 # How to protect API endpoints
 
-All examples are written for ExpressJS and Redis store, but the same idea can be applied to any Koa, Hapi, Nest, pure NodeJS application, etc with any limiter from this package.
+All examples are written for ExpressJS and Redis store, but the same idea can be applied for all limiters with any Koa, Hapi, Nest, pure NodeJS application, etc.
 
 * [Create rate limiter](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#create-simple-rate-limiter-and-consume-points-on-entry-point)
 * [Login endpoint protection](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#login-endpoint-protection)
