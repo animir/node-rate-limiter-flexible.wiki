@@ -2,7 +2,7 @@
 
 ### Create `plugin/rateLimitRedis.js` script with limiter and options required for your application.
 
-```
+```javascript
 'use strict';
 
 const Boom = require('boom');
@@ -56,7 +56,7 @@ module.exports = {
 `onPreAuth` event is used to rate limit requests for all application routes. Depending on requirements you may use `onPostAuth`, `onPostHandler`, etc (read about request lifecycle [in official hapi docs](https://hapijs.com/api#request-lifecycle))
 
 ### Import created plugin and register it
-```
+```javascript
 'use strict';
 
 const Hapi = require('hapi');
