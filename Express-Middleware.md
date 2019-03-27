@@ -2,7 +2,7 @@
 
 Create `middleware/rateLimiterRedis.js`
 
-```
+```javascript
 const redis = require('redis');
 const {RateLimiterRedis} = require('rate-limiter-flexible');
 
@@ -35,7 +35,7 @@ module.exports = rateLimiterMiddleware;
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 Import created middleware and use it
-```
+```javascript
 const express = require('express');
 const rateLimiterRedisMiddleware = require('./middleware/rateLimiterRedis');
 
