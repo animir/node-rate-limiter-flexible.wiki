@@ -1,3 +1,24 @@
+* [points](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#points)
+* [duration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#duration)
+* [keyPrefix](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#keyprefix)
+* [blockDuration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#blockduration)
+* [storeClient](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#storeclient)
+* [inmemoryBlockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockonconsumed)
+* [inmemoryBlockDuration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockduration)
+* [insuranceLimiter](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#insurancelimiter)
+* [storeType](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#storetype)
+* [dbName](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#dbname)
+* [tableName](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#tablename)
+* [clearExpiredByTimeout](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#clearexpiredbytimeout)
+
+Cut off load picks:
+* [execEvenly](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#execevenly)
+* [execEvenlyMinDelayMs](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#execevenlymindelayms)
+
+Specific:
+* [indexKeyPrefix](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#indexkeyprefix)
+* [timeoutMs](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#timeoutms)
+
 # Options
 
 * #### keyPrefix
