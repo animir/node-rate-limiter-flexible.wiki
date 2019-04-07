@@ -11,6 +11,9 @@ Promisified rate limiter, brute-force and DDoS protection suitable for distribut
 * [Koa middleware](https://github.com/animir/node-rate-limiter-flexible/wiki/Koa-Middleware)
 * [Hapi plugin](https://github.com/animir/node-rate-limiter-flexible/wiki/Hapi-plugin)
 
+**Migration from other packages**
+* [ExpressBrute](https://github.com/animir/node-rate-limiter-flexible/wiki/ExpressBrute-migration)
+
 **Limiters:**
 * [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory)
 * [Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster)
