@@ -34,7 +34,7 @@ app.post('/auth',
 `ExpressBruteFlexible` constructor requires to set a limiter type one from `ExpressBruteFlexible.LIMITER_TYPES.*`.
 The second argument is options.
 
-Options differences:
+Options are the same except:
 1. `storeClient` should be added in case of using any limiter type except MEMORY and CLUSTER.
 2. `dbName` may be set if necessary. It depends on limiter type.
 3. `tableName` may be set if all limits data should be stored in one table.
