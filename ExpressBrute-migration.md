@@ -13,9 +13,10 @@ const redisClient = redis.createClient({
 });
 
 const opts = {
-  freeRetries: 2,
+  freeRetries: 10,
   minWait: 1000,
   maxWait: 10000,
+  lifetime: 30,
   storeClient: redisClient,
 };
 
