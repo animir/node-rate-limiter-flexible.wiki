@@ -25,10 +25,10 @@ const bruteforce = new ExpressBruteFlexible(ExpressBruteFlexible.LIMITER_TYPES.R
 const app = express();
 
 app.post('/auth',
-	bruteforce.prevent, // error 429 if we hit this route too often
-	function (req, res, next) {
-		res.send('Success!');
-	}
+  bruteforce.prevent, // error 429 if we hit this route too often
+  function (req, res, next) {
+    res.send('Success!');
+  }
 );
 ```
 
@@ -55,7 +55,8 @@ const opts = {
   minWait: 1000,
   maxWait: 10000,
   lifetime: 30,
-  refreshTimeoutOnRequest: false, // this is set for ExpressBrute, as ExpressBruteFlexible works only with fixed window
+// the next option is for ExpressBrute, as ExpressBruteFlexible works only with fixed window
+  refreshTimeoutOnRequest: false,
 };
 ```
 
