@@ -1,4 +1,4 @@
-Advantages of migration from ExpressBrute:
+Advantages of migration:
 1. Keep limiting logic with the same options and API.
 2. Use atomic increments to count allowed requests. Get/set approach implemented in `ExpressBrute` may get you into trouble.
 3. Remove unnecessary `long-timeout` and `underscore` dependencies.
