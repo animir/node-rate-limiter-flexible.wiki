@@ -1,5 +1,7 @@
 `rate-limiter-flexible` package provides options and API compatible middleware `ExpressBruteFlexible`, which makes it easy to migrate from non-maintained and vulnerable to race conditions `ExpressBrute` package.
 
+You'll probably remove unnecessary `long-timeout` and `underscore` dependencies, since `rate-limiter-flexible` doesn't need any production dependencies.
+
 `ExpressBruteFlexible` implements the same logic, but with atomic increments instead of get/set, which may get you into trouble in some cases. Note, it works slower on high traffic, as atomic increments cost some performance on store level.
 
 ```javascript
