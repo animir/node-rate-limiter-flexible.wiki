@@ -43,5 +43,6 @@ Options are the same except:
 
 Other notes:
 1. `ExpressBruteFlexible` always works with `refreshTimeoutOnRequest=false` option.
+2. it works only with seconds since `rate-limiter-flexible` duration is in seconds. For example, if `minWait=500` it still `1 second`.
 
 
