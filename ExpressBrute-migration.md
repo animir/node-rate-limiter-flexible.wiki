@@ -94,4 +94,4 @@ Statistics        Avg      Stdev        Max
 ```
 
 #### Conclusion
-Atomic increments slow down requests processing. If your authorization endpoint processes more than 500 requests per second, test `ExpressBruteFlexible` before going to production with it.
+Atomic increments slow down requests processing. If your authorization endpoint processes more than 1000 requests per second, test `ExpressBruteFlexible` before going to production with it.
