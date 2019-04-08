@@ -5,6 +5,8 @@ Advantages of migration:
 2. Use atomic increments to count allowed requests. Get/set approach implemented in `ExpressBrute` may get you into trouble.
 3. Remove unnecessary `long-timeout` and `underscore` dependencies.
 
+Note: there is another way to protect login endpoints described [here](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#login-endpoint-protection). It has much better performance and flexibility as it counts only failed attempts.
+
 ### Redis example
 
 ```javascript
