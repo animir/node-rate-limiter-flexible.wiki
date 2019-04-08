@@ -5,6 +5,8 @@ Advantages of migration:
 2. Use atomic increments to count allowed requests. Get/set approach implemented in `ExpressBrute` may get you into trouble.
 3. Remove unnecessary `long-timeout` and `underscore` dependencies.
 
+### Redis example
+
 ```javascript
 const ExpressBruteFlexible = require('rate-limiter-flexible/lib/ExpressBruteFlexible');
 const redis = require('redis');
