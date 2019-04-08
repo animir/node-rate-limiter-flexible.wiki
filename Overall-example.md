@@ -1,4 +1,4 @@
-# How to protect API endpoints
+# How to protect
 
 All examples are written for ExpressJS and Redis store, but the same idea can be applied for all limiters with any Koa, Hapi, Nest, pure NodeJS application, etc.
 
