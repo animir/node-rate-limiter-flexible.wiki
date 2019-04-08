@@ -1,3 +1,5 @@
+![Migration example](https://github.com/animir/node-rate-limiter-flexible/blob/master/img/express-brute-example.png)
+
 Advantages of migration:
 1. Keep limiting logic with the same options and API.
 2. Use atomic increments to count allowed requests. Get/set approach implemented in `ExpressBrute` may get you into trouble.
