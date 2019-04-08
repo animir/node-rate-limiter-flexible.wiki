@@ -27,7 +27,10 @@ const opts = {
   storeClient: redisClient,
 };
 
-const bruteforce = new ExpressBruteFlexible(ExpressBruteFlexible.LIMITER_TYPES.REDIS, opts);
+const bruteforce = new ExpressBruteFlexible(
+  ExpressBruteFlexible.LIMITER_TYPES.REDIS, 
+  opts
+);
 
 const app = express();
 
