@@ -42,6 +42,8 @@ app.post('/auth',
 );
 ```
 
+## How to migrate your code
+
 `ExpressBruteFlexible` constructor requires to set a limiter type one from `ExpressBruteFlexible.LIMITER_TYPES.*`.
 The second argument is options.
 
