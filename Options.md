@@ -48,22 +48,22 @@ Specific:
 block for `blockDuration` seconds. 
 
 * #### storeClient
-    `Required for Redis, Memcached, MongoDB, MySQL, PostgreSQL` 
+    `Required for Redis, Memcached, MongoDB, MySQL, PostgreSQL, etc` 
 
     Have to be `redis`, `ioredis`, `memcached`, `mongodb`, `pg`, `mysql2`, `mysql` or any other related pool or connection.
 
 * #### inmemoryBlockOnConsumed
     `Default: 0`
 
-    For Redis, Memcached, MongoDB, MySQL, PostgreSQL.
+    For Redis, Memcached, MongoDB, MySQL, PostgreSQL, etc.
 
-    Against DDoS attacks. Blocked key isn't checked by requesting Redis, MySQL or Mongo.
+    Against DDoS attacks. Blocked key isn't checked by requesting Redis, Mongo, any store.
 In-memory blocking works in **current process memory** and for `consume` method only.
 
 * #### inmemoryBlockDuration
     `Default: 0`
 
-    For Redis, Memcached, MongoDB, MySQL, PostgreSQL.
+    For Redis, Memcached, MongoDB, MySQL, PostgreSQL, etc.
 
     Block key for `inmemoryBlockDuration` seconds, if `inmemoryBlockOnConsumed` or more points are consumed. Set it the same as `blockDuration` option for distributed application to have consistent result on all processes.
 
