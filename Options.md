@@ -60,14 +60,14 @@ block for `blockDuration` seconds.
     For Redis, Memcached, MongoDB, MySQL, PostgreSQL.
 
     Against DDoS attacks. Blocked key isn't checked by requesting Redis, MySQL or Mongo.
-In-memory blocking works in **current process memory**. 
+In-memory blocking works in **current process memory** and for `consume` method only.
 
 * #### inmemoryBlockDuration
     `Default: 0`
 
     For Redis, Memcached, MongoDB, MySQL, PostgreSQL.
 
-    Block key for `inmemoryBlockDuration` seconds, if `inmemoryBlockOnConsumed` or more points are consumed 
+    Block key for `inmemoryBlockDuration` seconds, if `inmemoryBlockOnConsumed` or more points are consumed.
 
 * #### insuranceLimiter
     `Default: undefined` 
