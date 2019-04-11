@@ -47,8 +47,6 @@ Specific:
     If positive number and consumed more than points in current duration, 
 block for `blockDuration` seconds. 
 
-    It sets consumed points more than allowed points for `blockDuration` seconds, so actions are rejected.
-
 * #### storeClient
     `Required for Redis, Memcached, MongoDB, MySQL, PostgreSQL` 
 
