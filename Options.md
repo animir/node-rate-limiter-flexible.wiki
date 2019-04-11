@@ -67,7 +67,7 @@ In-memory blocking works in **current process memory** and for `consume` method 
 
     For Redis, Memcached, MongoDB, MySQL, PostgreSQL.
 
-    Block key for `inmemoryBlockDuration` seconds, if `inmemoryBlockOnConsumed` or more points are consumed.
+    Block key for `inmemoryBlockDuration` seconds, if `inmemoryBlockOnConsumed` or more points are consumed. Set it the same as `blockDuration` option for distributed application to have consistent result on all processes.
 
 * #### insuranceLimiter
     `Default: undefined` 
