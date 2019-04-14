@@ -402,7 +402,7 @@ const rateLimiterMiddleware = (req, res, next) => {
 app.use(rateLimiterMiddleware);
 ```
 
-UserId is blocked in a store for 2 minutes with `blockDuration`, when 301 points are consumed. Still we want to avoid massive amount to a store, so we setup `inmemoryBlockOnConsumed` and `inmemoryBlockDuration`.
+UserId is blocked in a store for 2 minutes with `blockDuration`, when 301 points are consumed. Still we want to avoid massive amount of requests to a store, so we setup `inmemoryBlockOnConsumed` and `inmemoryBlockDuration`.
 
 [More details on in-memory Block Strategy here](https://github.com/animir/node-rate-limiter-flexible/wiki/In-memory-Block-Strategy)
 
