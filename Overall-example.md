@@ -53,7 +53,7 @@ It should be protected against brute force attacks. Additionally, it should be r
 
 Create 2 limiters. 
 The first counts number of consecutive failed attempts and allows maximum 10 by username and IP pair. 
-The second blocks IP for 1 day on 100 failed attempts per day.
+The second blocks IP for a day on 100 failed attempts per day.
 
 ```javascript
 const http = require('http');
