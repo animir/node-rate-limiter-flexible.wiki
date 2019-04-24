@@ -52,6 +52,11 @@ Cluster limiter is available for application launched on single server.
 
 Disallow too many wrong password tries. Block user account for some period of time on limit reached.
 
+The idea is simple:
+1. get number of wrong tries and block request if limit reached.
+3. if correct password, reset wrong password tries count.
+4. if wrong password, count = count + 1.
+
 ```javascript
 const http = require('http');
 const express = require('express');
