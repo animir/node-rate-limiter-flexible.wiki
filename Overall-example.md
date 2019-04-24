@@ -3,6 +3,7 @@
 All examples are written for ExpressJS and Redis store, but the same idea can be applied for all limiters with any Koa, Hapi, Nest, pure NodeJS application, etc.
 
 * [Create rate limiter](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#create-simple-rate-limiter-and-consume-points-on-entry-point)
+* [Minimal protection against password brute-force](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#minimal-protection-against-password-brute-force)
 * [Login endpoint protection](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#login-endpoint-protection)
 * [Websocket connection prevent flooding](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#websocket-single-connection-prevent-flooding)
 * [Dynamic block duration](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#dynamic-block-duration)
@@ -46,6 +47,87 @@ Rate limiter consumes 1 point by IP for every request to an application. This li
 Memory limiter can be used if application is launched as single process.
 
 Cluster limiter is available for application launched on single server.
+
+## Minimal protection against password brute-force
+
+Disallow too many wrong password tries. Block user account for some period of time on limit reached.
+
+```javascript
+const http = require('http');
+const express = require('express');
+const redis = require('redis');
+const { RateLimiterRedis } = require('rate-limiter-flexible');
+// You may also use Mongo, Memory or any other limiter type
+
+const redisClient = redis.createClient({
+  enable_offline_queue: false,
+});
+
+const maxConsecutiveFailsByUsername = 5;
+
+const limiterConsecutiveFailsByUsername = new RateLimiterRedis({
+  redis: redisClient,
+  keyPrefix: 'login_fail_consecutive_username',
+  points: maxConsecutiveFailsByUsername,
+  duration: 60 * 60 * 3, // Store number for three hours since first fail
+  blockDuration: 60 * 15, // Block for 15 minutes
+});
+
+async function loginRoute(req, res) {
+  const username = req.body.email;
+  const rlResUsername = await limiterConsecutiveFailsByUsername.get(username);
+
+  if (rlResUsername !== null && rlResUsername.remainingPoints <= 0) {
+    const retrySecs = Math.round(rlResUsername.msBeforeNext / 1000) || 1;
+    res.set('Retry-After', String(retrySecs));
+    res.status(429).send('Too Many Requests');
+  } else {
+    const user = authorise(username, req.body.password);
+
+    if (!user.isLoggedIn) {
+      try {
+        await limiterConsecutiveFailsByUsername.consume(username);
+
+        res.status(400).end('email or password is wrong');
+      } catch (rlRejected) {
+        if (rlRejected instanceof Error) {
+          throw rlRejected;
+        } else {
+          res.set('Retry-After', String(Math.round(rlRejected.msBeforeNext / 1000)) || 1);
+          res.status(429).send('Too Many Requests');
+        }
+      }
+    }
+
+    if (user.isLoggedIn) {
+      if (rlResUsername !== null && rlResUsername.consumedPoints > 0) {
+        // Reset on successful authorisation
+        await limiterConsecutiveFailsByUsername.delete(username);
+      }
+
+      res.end('authorised');
+    }
+  }
+}
+
+const app = express();
+
+app.post('/login', async (req, res) => {
+  try {
+    await loginRoute(req, res);
+  } catch (err) {
+    res.status(500).end();
+  }
+});
+
+```
+
+Note, this approach may be an issue for your users, if somebody knows your service applies it. It can be scheduled to send 5 password tries every 15 minutes and block user account for infinity. It should not be a problem for MVP or early stages of a startup.
+
+If you wish to avoid that possible issue, you may:
+1. Implement trusted device approach additionally. Save some token on the client after successful authorisation and check for exact username before limiting against brute-force.
+2. Apply limiting by IP in short and long period of time like in [this example](https://medium.com/p/cd58e8bd9b8d#2368).
+3. Apply `Login endpoint protection` approach from the below example.
 
 ## Login endpoint protection
 
