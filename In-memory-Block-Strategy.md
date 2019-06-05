@@ -12,7 +12,7 @@ It can be activated with setup `inmemoryBlockOnConsumed` and `inmemoryBlockDurat
 If some actions consume `inmemoryBlockOnConsumed` points, a limiter starts using **current process memory** for blocking keys.
 All blocked actions with certain key don't request storage until block expires.
 
-Note for distributed apps: if one NodeJS worker blocks some key in memory, it doesn't mean it is blocked on others. For example, an endpoint is limited to 50 requests per key per second. It is launched in 4 processes and 2 processes block some key in memory for a minute. This means, 2 processes allows to make requests for the key in a second, and 2 processes still block requests from key by memory data during the next minute.
+Note for distributed apps: if one NodeJS worker blocks some key in memory, it doesn't mean it is blocked on others. Combine it with `blockDuration` option to make it consistent across all processes. For example, an endpoint is limited to 50 requests per key per second. It is launched in 4 processes and 2 processes block some key in memory for a minute. This means, 2 processes allows to make requests for the key in a second, and 2 processes still block requests from key by memory data during the next minute.
 
 In-memory Block strategy algorithm developed with specificity rate limiter in mind:
 * it doesn't use `setTimeout` to expire blocked keys, so doesn't overload Event Loop
