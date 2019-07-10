@@ -204,7 +204,7 @@ async function loginRoute(req, res) {
           promises.push(limiterConsecutiveFailsByUsernameAndIP.consume(usernameIPkey));
         }
 
-        await promises;
+        await Promise.all(promises);
 
         res.status(400).end('email or password is wrong');
       } catch (rlRejected) {
