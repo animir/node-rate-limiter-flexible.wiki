@@ -82,7 +82,7 @@ async function loginRoute(req, res) {
   const username = req.body.email;
   const rlResUsername = await limiterConsecutiveFailsByUsername.get(username);
 
-  if (rlResUsername !== null && rlResUsername.remainingPoints <= 0) {
+  if (rlResUsername !== null && rlResUsername.consumedPoints > maxConsecutiveFailsByUsername) {
     const retrySecs = Math.round(rlResUsername.msBeforeNext / 1000) || 1;
     res.set('Retry-After', String(retrySecs));
     res.status(429).send('Too Many Requests');
@@ -184,9 +184,9 @@ async function loginRoute(req, res) {
   let retrySecs = 0;
 
   // Check if IP or Username + IP is already blocked
-  if (resSlowByIP !== null && resSlowByIP.remainingPoints <= 0) {
+  if (resSlowByIP !== null && resSlowByIP.consumedPoints > maxWrongAttemptsByIPperDay) {
     retrySecs = Math.round(resSlowByIP.msBeforeNext / 1000) || 1;
-  } else if (resUsernameAndIP !== null && resUsernameAndIP.remainingPoints <= 0) {
+  } else if (resUsernameAndIP !== null && resUsernameAndIP.consumedPoints > maxConsecutiveFailsByUsernameAndIP) {
     retrySecs = Math.round(resUsernameAndIP.msBeforeNext / 1000) || 1;
   }
 
