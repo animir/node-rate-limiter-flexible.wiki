@@ -100,4 +100,4 @@ const remainingTokens = await limiter.removeTokens(1);
 callMyRequestSendingFunction(...);
 ```
 
-[Scroll top](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterQueue) to read more.
+[Scroll top](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterQueue#ratelimiterqueue) to read more.
