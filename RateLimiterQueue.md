@@ -96,8 +96,10 @@ const limiterFlexible = new RateLimiterMemory({
   duration: 60 * 60, // hour
 });
 const limiter = new RateLimiterQueue(limiterFlexible);
-const remainingTokens = await limiter.removeTokens(1);
-callMyRequestSendingFunction(...);
+app.get('/', async (req, res) => {
+  const remainingTokens = await limiter.removeTokens(1);
+  callMyRequestSendingFunction(...);
+})
 ```
 
 [Scroll top](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterQueue#ratelimiterqueue) to read more.
