@@ -91,8 +91,8 @@ Should be changed to:
 ```javascript
 const {RateLimiterMemory, RateLimiterQueue} = require('rate-limiter-flexible');
 const limiterFlexible = new RateLimiterMemory({
-  points: 1,
-  duration: 5,
+  points: 150,
+  duration: 60 * 60, // hour
 });
 const limiter = new RateLimiterQueue(limiterFlexible);
 const remainingTokens = await limiter.removeTokens(1);
