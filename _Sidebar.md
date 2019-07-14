@@ -20,6 +20,7 @@
 * [Postgres](https://github.com/animir/node-rate-limiter-flexible/wiki/PostgreSQL)
 * [MySQL](https://github.com/animir/node-rate-limiter-flexible/wiki/MySQL)
 * [RateLimiterUnion](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterUnion)
+* [RateLimiterQueue](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterQueue)
 
 **Wrappers:**
 * [RLWrapperBlackAndWhite](https://github.com/animir/node-rate-limiter-flexible/wiki/Black-and-White-lists) Black and White lists
