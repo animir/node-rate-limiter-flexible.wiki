@@ -99,3 +99,5 @@ const limiter = new RateLimiterQueue(limiterFlexible);
 const remainingTokens = await limiter.removeTokens(1);
 callMyRequestSendingFunction(...);
 ```
+
+[Scroll top](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterQueue) to read more.
