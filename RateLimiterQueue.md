@@ -75,3 +75,26 @@ Advantages in comparison:
 1. Works in multi-server scenario with any store limiter like [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis), [MongoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo) or any other from `rate-limiter-flexible`.
 2. Respects queue order with [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory) and [Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster) limiters.
 3. Works on top of native promises.
+
+Example of migration:
+
+```
+var RateLimiter = require('limiter').RateLimiter;
+var limiter = new RateLimiter(150, 'hour');
+limiter.removeTokens(1, function(err, remainingRequests) {
+  callMyRequestSendingFunction(...);
+});
+```
+
+Should be changed to:
+
+```javascript
+const {RateLimiterMemory, RateLimiterQueue} = require('rate-limiter-flexible');
+const limiterFlexible = new RateLimiterMemory({
+  points: 1,
+  duration: 5,
+});
+const limiter = new RateLimiterQueue(limiterFlexible);
+const remainingTokens = await limiter.removeTokens(1);
+callMyRequestSendingFunction(...);
+```
