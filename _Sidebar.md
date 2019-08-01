@@ -9,6 +9,7 @@
 
 **Migration from other packages**
 * [ExpressBrute](https://github.com/animir/node-rate-limiter-flexible/wiki/ExpressBrute-migration)
+* [limiter](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterQueue#migration-from-limiter)
 
 **Limiters:**
 * [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory)
