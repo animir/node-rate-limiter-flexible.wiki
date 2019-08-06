@@ -56,9 +56,9 @@ rateLimiterRedis.consume(remoteAddress)
 
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
-Redis client should be created with offline queue switched off when: 
-* it is important to keep an order of requests in distributed environment, while there is no connection to Redis. Every node.js process has isolated offline queue, so there is no way to control order of processing those queues.
+Redis client should be created with offline queue switched off when:
 * it should not wait a connection to Redis to process requests, but it should throw an error.
+* it is important to keep an order of requests in distributed environment, while there is no connection to Redis. Every node.js process has isolated offline queue, so there is no way to control order of processing those queues.
 
 ## RateLimiterRedis benchmark
 
