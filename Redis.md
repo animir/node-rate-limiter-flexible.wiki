@@ -5,8 +5,6 @@ Redis >=2.6.12
 ## Usage
 It supports both `redis` and `ioredis` clients.
 
-Redis client must be created with offline queue switched off.
-
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 ```javascript
@@ -57,6 +55,10 @@ rateLimiterRedis.consume(remoteAddress)
 ```
 
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
+
+Redis client should be created with offline queue switched off when: 
+* it is important to keep an order of requests in distributed environment, while there is no connection to Redis. Every node.js process has isolated offline queue, so there is no way to control order of processing those queues.
+* it should not wait a connection to Redis to process requests, but it should throw an error.
 
 ## RateLimiterRedis benchmark
 
