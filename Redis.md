@@ -58,6 +58,7 @@ rateLimiterRedis.consume(remoteAddress)
 
 Redis client should be created with offline queue switched off when:
 * it should not wait a connection to Redis to process requests, but it should throw an error.
+* it may queue too much requests on high traffic and then process them all at once, if Redis is down and then up again.
 * it is important to keep an order of requests in distributed environment, while there is no connection to Redis. Every node.js process has isolated offline queue, so there is no way to control order of processing those queues.
 
 ## RateLimiterRedis benchmark
