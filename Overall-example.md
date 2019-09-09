@@ -290,7 +290,7 @@ Well known authorisation protection technique is increasing block duration on co
 Here is the logic:
 1. maximum 5 fails per 15 minutes. Consume one point on failed login attempt.
 1. if there are no remaining points, increment a counter N for a user who failed.
-1. block authorisation for the user depending on N.
+1. block authorisation for the user during some period of time depending on N.
 1. clear counter N on successful login.
 
 ```javascript
