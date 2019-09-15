@@ -1,5 +1,7 @@
 # RateLimiterQueue
 
+RateLimiterQueue limits number of actions per some period of time and queues others to execute the next period.
+
 Limit number of available tokens per interval with FIFO (`first in, first out`) queue on single server or distributed environment.
 
 It strictly respects queue order with [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory) and [Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster) limiters only. Other limiters respect it too, but do not guarantee: some requests may go out of order because of distributed queue.
