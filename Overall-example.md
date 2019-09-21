@@ -545,3 +545,55 @@ app.use(rateLimiterMiddleware);
 Added insurance `rateLimiterMemory` is used only when Redis can not process request by some reason. Any limiter from this package can be used as insurance limiter. You can have another Redis up and running for a case if the first is down as well.
 
 [More details on Insurance Strategy here](https://github.com/animir/node-rate-limiter-flexible/wiki/Insurance-Strategy)
+
+## Third-party API, crawler, bot rate limiting
+
+[RateLimiterQueue](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterQueue) limits number of requests and queues extra requests.
+
+```javascript
+const {RateLimiterMemory, RateLimiterQueue} = require('rate-limiter-flexible');
+const fetch = require('node-fetch');
+
+const limiterFlexible = new RateLimiterMemory({
+  points: 1,
+  duration: 2,
+});
+
+const limiterQueue = new RateLimiterQueue(limiterFlexible, {
+  maxQueueSize: 100,
+});
+
+for(let i = 0; i < 200; i++) {
+  limiterQueue.removeTokens(1)
+    .then(() => {
+      fetch('https://github.com/animir/node-rate-limiter-flexible')
+        .then(() => {
+          console.log(Date.now())
+        })
+        .catch(err => console.error(err))
+    })
+    .catch(() => {
+      console.log('queue is full')
+    })
+}
+```
+
+In this example, it makes one request per two seconds. `maxQueueSize` is set to 100, so if you run this code, you should see something like:
+
+```
+...
+queue is full
+queue is full
+queue is full
+queue is full
+queue is full
+queue is full
+1569046899363
+1569046901391
+1569046903491
+1569046905192
+...
+```
+
+You can omit `maxQueueSize` option to queue as many requests as possible.
+[Read more on RateLimiterQueue](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterQueue)
