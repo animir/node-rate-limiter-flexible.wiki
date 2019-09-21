@@ -9,7 +9,7 @@ It strictly respects queue order with [Memory](https://github.com/animir/node-ra
 ```javascript
 const http = require('http');
 const express = require('express');
-const {RateLimiterMemory} = require('rate-limiter-flexible');
+const { RateLimiterMemory, RateLimiterQueue } = require('rate-limiter-flexible');
 
 const limiterFlexible = new RateLimiterMemory({
   points: 2,
@@ -58,7 +58,7 @@ const RateLimiterQueueError = require('rate-limiter-flexible/lib/component/RateL
 
 ```javascript
 const Redis = require('ioredis');
-const { RateLimiterRedis } = require('rate-limiter-flexible');
+const { RateLimiterRedis, RateLimiterQueue } = require('rate-limiter-flexible');
 const redisClient = new Redis({ enableOfflineQueue: false });
 const rlRedis = new RateLimiterRedis({
   storeClient: redisClient,
