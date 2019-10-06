@@ -199,10 +199,10 @@ async function loginRoute(req, res) {
     if (!user.isLoggedIn) {
       // Consume 1 point from limiters on wrong attempt and block if limits reached
       try {
-        const promises = [limiterSlowBruteByIP.consume(ipAddr)];
+        const promises = [limiterSlowBruteByIP.penalty(ipAddr)];
         if (user.exists) {
           // Count failed attempts by Username + IP only for registered users
-          promises.push(limiterConsecutiveFailsByUsernameAndIP.consume(usernameIPkey));
+          promises.push(limiterConsecutiveFailsByUsernameAndIP.penalty(usernameIPkey));
         }
 
         await Promise.all(promises);
