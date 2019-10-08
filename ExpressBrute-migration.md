@@ -21,9 +21,9 @@ const redisClient = redis.createClient({
 
 const opts = {
   freeRetries: 10,
-  minWait: 1000,
-  maxWait: 10000,
-  lifetime: 30,
+  minWait: 1000, // 1 second
+  maxWait: 10000, // 10 seconds
+  lifetime: 30, // 30 seconds
   storeClient: redisClient,
 };
 
