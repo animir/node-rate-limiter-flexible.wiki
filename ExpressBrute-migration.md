@@ -7,6 +7,17 @@ Advantages of migration:
 
 Note: there is another way to protect login endpoints described [here](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example#login-endpoint-protection). It has much better performance and flexibility as it counts only failed attempts.
 
+### Options
+
+- `freeRetries` The number of retries the user has before they need to start waiting (default: 2)
+- `minWait` The initial wait time (in milliseconds) after the user runs out of retries (default: 1000 milliseconds)
+- `maxWait` The maximum amount of time (in milliseconds) between requests user needs to wait (default: 15 minutes). The wait for a given request is determined by adding the time the user needed to wait for the previous two requests.
+- `lifetime` The length of time (in seconds since the last request) to remember the number of requests that have been made by an IP. By default, it will be set to `maxWait * the number of attempts before you hit maxWait` to discourage simply waiting for the lifetime to expire before resuming an attack. With default values this is about 6 hours.
+- `failCallback` Gets called with (`req`, `resp`, `next`, `nextValidRequestDate`) when a request is rejected (default: ExpressBruteFlexible.FailForbidden)
+- `attachResetToRequest` Specify whether or not a simplified reset method should be attached at `req.brute.reset`. The simplified method takes only a callback, and resets all `ExpressBrute` middleware that was called on the current request. If multiple instances of `ExpressBrute` have middleware on the same request, only those with `attachResetToRequest` set to true will be reset (default: true)
+- `refreshTimeoutOnRequest` Always `false` for ExpressBruteFlexible.
+- `handleStoreError` Gets called whenever an error occurs with the persistent store from which ExpressBruteFlexible cannot recover. It is passed an object containing the properties `message` (a description of the message), `parent` (the error raised by the session store), and [`key`, `ip`] or [`req`, `res`, `next`] depending on whether or the error occurs during `reset` or in the middleware itself.
+
 ### Redis example
 
 ```javascript
