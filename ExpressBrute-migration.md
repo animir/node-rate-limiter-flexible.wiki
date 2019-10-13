@@ -17,12 +17,14 @@ Note: there is another way to protect login endpoints described [here](https://g
 - `attachResetToRequest` Specify whether or not a simplified reset method should be attached at `req.brute.reset`.(default: true)
 - `refreshTimeoutOnRequest` Always `false` for ExpressBruteFlexible.
 - `handleStoreError` Gets called whenever an error occurs with the persistent store from which ExpressBruteFlexible cannot recover. It is passed an object containing the properties `message` (a description of the message), `parent` (the error raised by the session store), and [`key`, `ip`] or [`req`, `res`, `next`] depending on whether or the error occurs during `reset` or in the middleware itself.
+- `prefix` Useful when several middlewares should have different counters for the same key. (default: '')
 
 ### getMiddleware options
 
 - `key` can be a string or alternatively it can be a `function(req, res, next)` that calls `next`, passing a string as the first parameter.
 - `failCallback` Allows you to override the value of `failCallback` for this middleware.
 - `ignoreIP` Disregard IP address when matching requests if set to `true`. (default: false)
+- `prefix` Useful when several middlewares should have different counters for the same key. (default: '')
 
 ### reset counter
 
