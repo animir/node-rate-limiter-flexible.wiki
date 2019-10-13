@@ -14,9 +14,19 @@ Note: there is another way to protect login endpoints described [here](https://g
 - `maxWait` The maximum amount of time (in milliseconds) between requests user needs to wait (default: 15 minutes). The wait for a given request is determined by adding the time the user needed to wait for the previous two requests.
 - `lifetime` The length of time (in seconds since the last request) to remember the number of requests that have been made by an IP. By default, it will be set to `maxWait * the number of attempts before you hit maxWait` to discourage simply waiting for the lifetime to expire before resuming an attack. With default values this is about 6 hours.
 - `failCallback` Gets called with (`req`, `resp`, `next`, `nextValidRequestDate`) when a request is rejected (default: ExpressBruteFlexible.FailForbidden)
-- `attachResetToRequest` Specify whether or not a simplified reset method should be attached at `req.brute.reset`. The simplified method takes only a callback, and resets all `ExpressBrute` middleware that was called on the current request. If multiple instances of `ExpressBrute` have middleware on the same request, only those with `attachResetToRequest` set to true will be reset (default: true)
+- `attachResetToRequest` Specify whether or not a simplified reset method should be attached at `req.brute.reset`.(default: true)
 - `refreshTimeoutOnRequest` Always `false` for ExpressBruteFlexible.
 - `handleStoreError` Gets called whenever an error occurs with the persistent store from which ExpressBruteFlexible cannot recover. It is passed an object containing the properties `message` (a description of the message), `parent` (the error raised by the session store), and [`key`, `ip`] or [`req`, `res`, `next`] depending on whether or the error occurs during `reset` or in the middleware itself.
+
+### getMiddleware options
+
+- `key` can be a string or alternatively it can be a `function(req, res, next)` that calls `next`, passing a string as the first parameter.
+- `failCallback` Allows you to override the value of `failCallback` for this middleware.
+- `ignoreIP` Disregard IP address when matching requests if set to `true`. (default: false)
+
+### reset counter
+
+`req.brute.reset` can be called for current request, if `attachResetToRequest` is true. Alternatively, `reset(ip, key, callback)` can be called from ExpressBruteFlexible instance. The first argument `ip` should be set to NULL, if `ignoreIp` option is `true`.
 
 ### Redis example
 
