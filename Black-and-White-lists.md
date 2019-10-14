@@ -26,6 +26,8 @@ It wraps any limiter by additional checks if key is Black or White.
 
 Wrapped limiter has the same methods as any other limiter from this package.
 
+Whitelisted/Blacklisted keys are blocked on code level not in store/memory. Think of it as of requests filter.
+
 If Key is white, `consume` resolved no matter how many rps.
 
 If Key is black, `consume` rejected anytime.
