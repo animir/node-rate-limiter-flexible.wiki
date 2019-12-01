@@ -1,6 +1,6 @@
 # API methods
 
-## rateLimiter.consume(key, points = 1)
+## rateLimiter.consume(key, points = 1, options = {})
 
 Returns Promise, which: 
 * **resolved** with `RateLimiterRes` when point(s) is consumed, so action can be done
@@ -12,6 +12,9 @@ Returns Promise, which:
 Arguments:
 * `key` is usually IP address or some unique client id
 * `points` number of points consumed. `default: 1`
+* `options` is object with additional settings:
+
+    - `customDuration` expire in seconds for this operation only overwrites limiter's `duration`. Applied if there is not such key yet and it is going to be just created with `customDuration` expire.
 
 ## rateLimiter.get(key)
 
