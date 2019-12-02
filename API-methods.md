@@ -53,7 +53,7 @@ Returns Promise, which:
 
 ## rateLimiter.block(key, secDuration)
 
-Block `key` for `secDuration` seconds. It force updates expire, if there is already `key`.
+Block `key` by setting consumed points to `points + 1` for `secDuration` seconds. It force updates expire, if there is already `key`.
 
 Returns Promise, which: 
 * **resolved** with `RateLimiterRes`
