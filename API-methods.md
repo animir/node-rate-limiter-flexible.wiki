@@ -53,7 +53,7 @@ Returns Promise, which:
 
 ## rateLimiter.block(key, secDuration)
 
-Block `key` for `secDuration` seconds
+Block `key` for `secDuration` seconds. It force updates expire.
 
 Returns Promise, which: 
 * **resolved** with `RateLimiterRes`
