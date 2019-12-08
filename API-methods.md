@@ -18,7 +18,7 @@ Arguments:
 
 ## rateLimiter.get(key)
 
-Get `RateLimiterRes` in current duration.
+Get `RateLimiterRes` in current duration. It always returns `RateLimiterRes.isFirstInDuration=false`.
 
 Returns Promise, which: 
 * **resolved** with `RateLimiterRes` if key is set
