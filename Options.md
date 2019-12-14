@@ -39,7 +39,9 @@ Specific:
 * #### duration
     `Default: 1` 
 
-    Number of seconds before consumed points are reset
+    Number of seconds before consumed points are reset.
+
+    Keys never expire, if `duration` is 0.
 
 * #### blockDuration
     `Default: 0` 
