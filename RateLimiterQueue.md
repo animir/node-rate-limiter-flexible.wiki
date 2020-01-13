@@ -13,7 +13,7 @@ const { RateLimiterMemory, RateLimiterQueue } = require('rate-limiter-flexible')
 
 const limiterFlexible = new RateLimiterMemory({
   points: 2,
-  duration: 1,
+  duration: 1, // Per one second
 });
 
 const limiter = new RateLimiterQueue(limiterFlexible, {
