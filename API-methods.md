@@ -29,6 +29,17 @@ Returns Promise, which:
 Arguments:
 * `key` is usually IP address or some unique client id
 
+## rateLimiter.set(key, points, secDuration)
+
+Set `points` to `key` for `secDuration` seconds.
+
+Store it forever, if `secDuration` is 0.
+
+Returns Promise, which: 
+* **resolved** with `RateLimiterRes`
+* **rejected** only for database limiters if `insuranceLimiter` isn't setup: when some error happened, where reject reason `rejRes` is Error object
+* **rejected** only for RateLimiterCluster if `insuranceLimiter` isn't setup: when `timeoutMs` exceeded, where reject reason `rejRes` is Error object
+
 ## rateLimiter.penalty(key, points = 1)
 
 Fine `key` by `points` number of points for **one duration**.
