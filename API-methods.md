@@ -1,5 +1,14 @@
 # API methods
 
+* [consume](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterconsumekey-points--1-options--)
+* [get](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimitergetkey)
+* [set](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimitersetkey-points-secduration)
+* [penalty](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterpenaltykey-points--1)
+* [reward](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterrewardkey-points--1)
+* [block](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterblockkey-secduration)
+* [delete](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterdeletekey)
+* [getKey](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimitergetkeykey)
+
 ## rateLimiter.consume(key, points = 1, options = {})
 
 Returns Promise, which: 
