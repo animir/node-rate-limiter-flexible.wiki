@@ -5,6 +5,8 @@ Redis >=2.6.12
 ## Usage
 It supports both `redis` and `ioredis` clients.
 
+**Note:** it uses Lua script for atomic increments since v2.0.0 of `rate-limiter-flexible`
+
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 ```javascript
