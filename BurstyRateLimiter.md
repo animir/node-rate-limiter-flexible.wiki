@@ -14,6 +14,7 @@ const burstyLimiter = new BurstyRateLimiter(
     duration: 1,
   }),
   new RateLimiterMemory({
+    keyPrefix: 'burst',
     points: 5,
     duration: 10,
   })
