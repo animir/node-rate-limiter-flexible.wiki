@@ -35,6 +35,6 @@ srv.listen(3000);
 
 This `burstyLimiter` limits traffic to 2 requests per second with additional allowance of traffic burst up to 5 requests per 10 seconds.
 
-`consume` method of BurstyRateLimiter resolves and rejects with [RateLimiterRes](https://github.com/animir/node-rate-limiter-flexible#ratelimiterres-object) object from the first limiter. It rejects with Error from the second (burst) limiter, if it happens only. `consume` method never exposes the second limiter remaining or consumed points.
+`consume` method of BurstyRateLimiter resolves and rejects with [RateLimiterRes](https://github.com/animir/node-rate-limiter-flexible#ratelimiterres-object) object from the first limiter. It rejects with Error from the second (burst) limiter, if it happens only. `consume` method never exposes the second limiter's msBeforeNext, remaining or consumed points.
 
 All limiters from this package can be used for BurstyRateLimiter creation.
