@@ -16,6 +16,7 @@ Promisified rate limiter, brute-force and DDoS protection suitable for distribut
 * [limiter](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterQueue#migration-from-limiter)
 
 **Limiters:**
+* [BurstyRateLimiter](https://github.com/animir/node-rate-limiter-flexible/wiki/BurstyRateLimiter)
 * [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory)
 * [Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster)
 * [PM2 Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/PM2-cluster)
