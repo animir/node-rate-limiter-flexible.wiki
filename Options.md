@@ -59,8 +59,9 @@ block for `blockDuration` seconds.
 
     For Redis, Memcached, MongoDB, MySQL, PostgreSQL, etc.
 
-    Against DDoS attacks. Blocked key isn't checked by requesting Redis, Mongo, any store.
-In-memory blocking works in **current process memory** and for `consume` method only.
+    Can be used against DDoS attacks. In-memory blocking works in **current process memory** and for `consume` method only.
+
+    It blocks a key in memory for [msBeforeNext](https://github.com/animir/node-rate-limiter-flexible#ratelimiterres-object) milliseconds from last consume result, if `inmemoryBlockDuration` is not set. This helps to avoid extra requests. It is not necessary to increment counter on store, if all points are consumed already.
 
 * #### inmemoryBlockDuration
     `Default: 0`
