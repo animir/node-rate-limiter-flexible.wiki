@@ -91,8 +91,7 @@ const rateLimiter = new RateLimiterRedis(
     redis: redisClient,
     points: 5,
     duration: 1,
-    inmemoryBlockOnConsumed: 10,
-    inmemoryBlockDuration: 30,
+    inmemoryBlockOnConsumed: 5,
   },
 );
 ```
