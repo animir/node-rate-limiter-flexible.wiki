@@ -7,7 +7,7 @@ If some actions consume `inmemoryBlockOnConsumed` points, a limiter starts using
 
 In-memory Block Strategy can be used against DDoS attacks.
 We don't want latency to become 3, 5 or more seconds.
-Any limiter storage like Redis or Mongo provides in-memory block strategy to avoid too many requests to Storage during DDoS attack.
+Any limiter storage like Redis or Mongo provides in-memory block strategy to avoid too many requests to Storage.
 
 Note, block in memory feature slightly postpones the moment of key is unblocked in memory. It depends on latency between your application and your store and overall Event Loop load. This inaccuracy is insignificant, since it usually takes a couple of milliseconds between result from store and block in memory event.
 
