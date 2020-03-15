@@ -99,19 +99,19 @@ const rateLimiter = new RateLimiterRedis(
 Result:
 ```text
 Statistics        Avg      Stdev        Max
-  Reqs/sec      2002.56     773.42   11058.44
-  Latency        5.19ms    10.30ms   149.12ms
+  Reqs/sec      2011.39     390.04    3960.42
+  Latency        1.11ms     0.88ms    23.91ms
   Latency Distribution
-     50%     2.99ms
-     75%     4.08ms
-     90%     5.86ms
-     95%    14.35ms
-     99%    60.55ms
+     50%     0.97ms
+     75%     1.22ms
+     90%     1.48ms
+     95%     1.91ms
+     99%     5.90ms
   HTTP codes:
-    1xx - 0, 2xx - 25, 3xx - 0, 4xx - 59920, 5xx - 0
+    1xx - 0, 2xx - 750, 3xx - 0, 4xx - 59268, 5xx - 0
 ```
 
 ## Conclusion
 
-* In-memory Block Strategy decreased average latency by 30%
+* Seven times faster!
 * Number of requests to Redis less on 59k roughly
