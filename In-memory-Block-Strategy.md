@@ -116,4 +116,4 @@ Statistics        Avg      Stdev        Max
 ## Conclusion
 
 * Seven times faster!
-* Number of requests to Redis less on 59k roughly
+* Less requests to a store (59k less in this case during 30 seconds)
