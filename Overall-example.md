@@ -449,11 +449,9 @@ app.use(rateLimiterMiddleware);
 
 Different limiters can be set on per endpoint level as well. It is all up to requirements.
 
-## Apply in-memory Block Strategy against massive DDoS
+## Apply in-memory Block Strategy to avoid extra requests to store
 
-Even if an application is protected with really fast store like Redis to store limits, there is still a way to brake it by massive amount of requests per second.
-
-You should setup Block Strategy to protect against that.
+There is no need to increment counter on store, if it is already blocked in current duration. It is also helpful agains DDoS attacks.
 
 ```javascript
 const express = require('express');
@@ -466,9 +464,7 @@ const rateLimiterRedis = new RateLimiterRedis({
   storeClient: redisClient,
   points: 300, // Number of points
   duration: 60, // Per 60 seconds,
-  blockDuration: 120, // Block duration in store
-  inmemoryBlockOnConsumed: 301, // If userId or IP consume >300 points per minute
-  inmemoryBlockDuration: 120, // Block it for two minutes in memory, so no requests go to Redis
+  inmemoryBlockOnConsumed: 300, // If userId or IP consume >=300 points per minute
 });
 
 // req.userId should be set by someAuthMiddleware. It is up to you, how to do that
@@ -490,7 +486,7 @@ const rateLimiterMiddleware = (req, res, next) => {
 app.use(rateLimiterMiddleware);
 ```
 
-UserId is blocked in a store for 2 minutes with `blockDuration`, when 301 points are consumed. Still we want to avoid massive amount of requests to a store, so we setup `inmemoryBlockOnConsumed` and `inmemoryBlockDuration`.
+UserId is blocked in memory with [inmemoryBlockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockonconsumed) option, when 300 or more points are consumed. Block expires when points are reset in store.
 
 [More details on in-memory Block Strategy here](https://github.com/animir/node-rate-limiter-flexible/wiki/In-memory-Block-Strategy)
 
