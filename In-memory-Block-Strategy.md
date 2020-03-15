@@ -9,7 +9,7 @@ In-memory Block Strategy can be used against DDoS attacks.
 We don't want latency to become 3, 5 or more seconds.
 Any limiter storage like Redis or Mongo provides in-memory block strategy to avoid too many requests to Storage during DDoS attack.
 
-Note for distributed apps: if one NodeJS worker blocks some key in memory, it doesn't mean it is blocked on others. You can combine it with `blockDuration` option to make it consistent across all processes. For example, an endpoint is limited to 50 requests per key per second. It is launched in 4 processes and 2 processes block some key in memory for a minute. This means, 2 processes allows to make requests for the key in a second, and 2 processes still block requests from key by memory data during the next minute.
+Note, block in memory feature slightly postpones the moment of key is unblocked in memory. It depends on latency between your application and your store and overall Event Loop load. This inaccuracy is insignificant, since it usually takes a couple of milliseconds between result from store and block in memory event.
 
 In-memory Block strategy algorithm developed with specificity rate limiter in mind:
 * it doesn't use `setTimeout` to expire blocked keys, so doesn't overload Event Loop
