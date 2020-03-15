@@ -8,9 +8,8 @@ However, performance still depends on amount of requests per second.
 We don't want latency to become 3, 5 or more seconds.
 Any limiter storage like Redis or Mongo provides in-memory block strategy to avoid too many requests to Storage during DDoS attack.
 
-It can be activated with setup `inmemoryBlockOnConsumed` and `inmemoryBlockDuration` options.
-If some actions consume `inmemoryBlockOnConsumed` points, a limiter starts using **current process memory** for blocking keys.
-All blocked actions with certain key don't request storage until block expires.
+It can be activated with setup [inmemoryBlockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockonconsumed) and [inmemoryBlockDuration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockduration) options.
+If some actions consume `inmemoryBlockOnConsumed` points, a limiter starts using **current process memory** for blocking keys. It works for [consume](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterconsumekey-points--1-options--) method only, all other methods still request store.
 
 Note for distributed apps: if one NodeJS worker blocks some key in memory, it doesn't mean it is blocked on others. Combine it with `blockDuration` option to make it consistent across all processes. For example, an endpoint is limited to 50 requests per key per second. It is launched in 4 processes and 2 processes block some key in memory for a minute. This means, 2 processes allows to make requests for the key in a second, and 2 processes still block requests from key by memory data during the next minute.
 
