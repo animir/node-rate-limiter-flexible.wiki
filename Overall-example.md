@@ -295,6 +295,24 @@ Here is the logic:
 1. clear counter N on successful login.
 
 ```javascript
+const Ioredis = require('ioredis');
+const { RateLimiterRedis } = require('rate-limiter-flexible');
+const redisClient = new Ioredis({});
+
+const loginLimiter = new RateLimiterRedis({
+  storeClient: redisClient,
+  keyPrefix: 'login',
+  points: 5, // 5 attempts
+  duration: 15 * 60, // within 15 minutes
+});
+
+const limiterConsecutiveOutOfLimits = new RateLimiterRedis({
+  storeClient: redisClient,
+  keyPrefix: 'login_consecutive_outoflimits',
+  points: 99999, // doesn't matter much, this is just counter
+  duration: 0, // never expire
+});
+
 function getFibonacciBlockDurationMinutes(countConsecutiveOutOfLimits) {
   if (countConsecutiveOutOfLimits <= 1) {
     return 1;
