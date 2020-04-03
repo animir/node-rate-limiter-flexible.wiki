@@ -88,7 +88,7 @@ async function loginRoute(req, res) {
     res.set('Retry-After', String(retrySecs));
     res.status(429).send('Too Many Requests');
   } else {
-    const user = authorise(username, req.body.password);
+    const user = authorise(username, req.body.password); // should be implemented in your project
 
     if (!user.isLoggedIn) {
       try {
@@ -195,7 +195,7 @@ async function loginRoute(req, res) {
     res.set('Retry-After', String(retrySecs));
     res.status(429).send('Too Many Requests');
   } else {
-    const user = authorise(req.body.email, req.body.password);
+    const user = authorise(req.body.email, req.body.password); // should be implemented in your project
     if (!user.isLoggedIn) {
       // Consume 1 point from limiters on wrong attempt and block if limits reached
       try {
@@ -337,7 +337,7 @@ async function loginRoute(req, res) {
     res.status(429).send('Too Many Requests');
   } else {
 
-    const user = authorise(req.body.email, req.body.password);
+    const user = authorise(req.body.email, req.body.password); // should be implemented in your project
     if (!user.isLoggedIn) {
       if (user.exists) {
 
