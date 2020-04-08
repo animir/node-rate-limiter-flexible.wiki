@@ -2,7 +2,7 @@
 
 RateLimiterQueue limits number of actions per some period of time and queues others to execute the next period.
 
-Limit number of available tokens per interval with FIFO (`first in, first out`) queue on single server or distributed environment.
+Limit number of available tokens per interval with FIFO (`first in, first out`) queue on single server or distributed environment. It doesn't limit concurrency and try to consume as much points as possible, if there are waiting requests.
 
 It strictly respects queue order with [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory) and [Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster) limiters only. Other limiters respect it too, but do not guarantee: some requests may go out of order because of distributed queue.
 
@@ -40,7 +40,7 @@ server.listen(3002, () => {
 });
 ```
 
-There is `RateLimiterMemory` instance created with 2 `points` available per one second `duration` in this example. (points and tokens are the same thing in this case).
+In the above example, there is `RateLimiterMemory` instance created with 2 `points` available per one second `duration`. (points and tokens are the same thing in this case).
 
 `maxQueueSize` option is set to 100. Default value is `4294967295` (2 ^ 32 - 1)
 
