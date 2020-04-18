@@ -6,6 +6,8 @@ Limit number of available tokens per interval with FIFO (`first in, first out`) 
 
 It strictly respects queue order with [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory) and [Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster) limiters only. Other limiters respect it too, but do not guarantee: some requests may go out of order because of distributed queue.
 
+Both `removeTokens(tokens, key)` and `getTokensRemaining(key)` may be called without `key` param to use single RateLimiterQueue instance for all users and actions. `key` can be user ID, IP address or any other string or number.
+
 ```javascript
 const http = require('http');
 const express = require('express');
