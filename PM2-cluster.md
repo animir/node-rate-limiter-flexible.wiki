@@ -4,6 +4,8 @@
 
 Application launched with [PM2](https://pm2.io/doc/en/runtime/overview/) takes control over IPC. It requires to use PM2 messages bus to send and receive between master and forks. It also requires to configure application as master process is PM2 itself and it can not be used to store limits.
 
+Note: maximum duration for PM2 Cluster limiter is 2147483 seconds or about 24 days because of `setTimeout` limitation.
+
 ### Configure application 
 
 Create `app.config.js`
