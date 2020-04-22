@@ -8,6 +8,8 @@ RateLimiterCluster performs limiting using IPC.
 Each request is sent to master process, which handles all the limits, then master send results back to worker.
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
+Note: maximum duration for Cluster limiter is 2147483 seconds or about 24 days because of `setTimeout` limitation.
+
 ```javascript
 const cluster = require('cluster');
 const numCPUs = require('os').cpus().length;
