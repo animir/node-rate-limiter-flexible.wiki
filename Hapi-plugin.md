@@ -20,7 +20,7 @@ internals.redisClient = redis.createClient({
 });
 
 internals.rateLimiter = new RateLimiterRedis({
-  redis: internals.redisClient,
+  storeClient: internals.redisClient,
   keyPrefix: 'hapi-plugin',
   points: 10, // 10 requests
   duration: 1, // per 1 second by IP
