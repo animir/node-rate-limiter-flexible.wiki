@@ -74,8 +74,7 @@ const ready = (err) => {
   }
 };
 
-// if second parameter is not a function or not provided, it may throw unhandled error on creation a table
-
+// if second parameter is not a function or not provided, it may throw unhandled error
 rateLimiter = new RateLimiterPostgres(opts, ready);
 ```
 
