@@ -46,37 +46,37 @@ const opts = {
   blockDuration: 10, // Block for 10 seconds if consumed more than `points`
 };
 
+let rateLimiter
+
 const ready = (err) => {
   if (err) {
    // log or/and process exit 
   } else {
-    // table checked/created
+    rateLimiter.consume(userIdOrIp)
+    .then((rateLimiterRes) => {
+      // There were enough points to consume
+      // ... Some app logic here ...
+    })
+    .catch((rejRes) => {
+      if (rejRes instanceof Error) {
+        // Some Postgres error
+        // Never happen if `insuranceLimiter` set up
+        // Decide what to do with it in other case
+      } else {
+        // Can't consume
+        // If there is no error, rateLimiterRedis promise rejected with number of ms before next request allowed
+        // consumed and remaining points
+        const secs = Math.round(rejRes.msBeforeNext / 1000) || 1;
+        res.set('Retry-After', String(secs));
+        res.status(429).send('Too Many Requests');
+      }
+    });
   }
 };
 
 // if second parameter is not a function or not provided, it may throw unhandled error on creation a table
 
-const rateLimiter = new RateLimiterPostgres(opts, ready);
-
-rateLimiter.consume(userIdOrIp)
-  .then((rateLimiterRes) => {
-    // There were enough points to consume
-    // ... Some app logic here ...
-  })
-  .catch((rejRes) => {
-    if (rejRes instanceof Error) {
-      // Some Postgres error
-      // Never happen if `insuranceLimiter` set up
-      // Decide what to do with it in other case
-    } else {
-      // Can't consume
-      // If there is no error, rateLimiterRedis promise rejected with number of ms before next request allowed
-      // consumed and remaining points
-      const secs = Math.round(rejRes.msBeforeNext / 1000) || 1;
-      res.set('Retry-After', String(secs));
-      res.status(429).send('Too Many Requests');
-    }
-  });
+rateLimiter = new RateLimiterPostgres(opts, ready);
 ```
 
 ### Sequelize and Knex support
