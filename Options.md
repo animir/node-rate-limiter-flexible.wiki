@@ -9,6 +9,7 @@
 * [storeType](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#storetype)
 * [dbName](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#dbname)
 * [tableName](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#tablename)
+* [tableCreated](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#tablecreated)
 * [clearExpiredByTimeout](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#clearexpiredbytimeout)
 
 Cut off load picks:
@@ -106,6 +107,12 @@ to same values as in parent to avoid unexpected behaviour
 
     By default, limiter creates a table for each unique `keyPrefix`. 
 `tableName` option sets table/collection name where values should be stored.
+
+* #### tableCreated
+    `Default: false`
+    For MySQL and PostgreSQL.
+
+    Do not create a table for rate limiter, if `tableCreated=true`. `ready` callback in construct can be safely omitted if table already created.
 
 * #### clearExpiredByTimeout
     `Default: true`
