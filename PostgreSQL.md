@@ -6,12 +6,14 @@ PostgreSQL >= 9.5
 
 It works with `pg`, `knex` and `sequelize`.
 
-It is required to provide `ready` callback as the second option of ` new RateLimiterPostgres(opts, ready)` 
-to handle errors during creating table(s) for rate limiters. See example below. 
+As a table created automatically during limiter creation, it is required to provide `ready` callback as the second option of ` new RateLimiterPostgres(opts, ready)` 
+to handle errors during table creation. Limiter can't work until table is created. See example below. 
 
-If [tableCreated](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#tablecreated) option is true, `ready` callback can be omitted.
+If you want to create a table manually, set [tableCreated](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#tablecreated) option to true. You can find table structure [here](https://github.com/animir/node-rate-limiter-flexible/blob/master/lib/RateLimiterPostgres.js#L148). `ready` callback can be omitted and there is no need to wrap it by async function in this case.
 
 [See detailed options description here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
+
+Here is example of pure Node.js applciation. You can easily adapt it for any framework.
 
 ```javascript
 // createRateLimiter.js file
@@ -34,7 +36,7 @@ module.exports = async (opts) => {
 ```
 
 ```javascript
-const {RateLimiterRes} = require('rate-limiter-flexible')
+const http = require('http')
 const { Pool } = require('pg');
 const createRateLimiter = require('./createRateLimiter')
 
@@ -58,20 +60,27 @@ const opts = {
 
 createRateLimiter(opts)
   .then((rateLimiter) => {
-    rateLimiter.consume(userId)
-      .then((rateLimiterRes) => {
-        // There were enough points to consume
-      })
-      .catch((rejRes) => {
-        if (rejRes instanceof Error) {
-          // Some Postgres error
-          // Never happen if `insuranceLimiter` set up
-        } else {
-          // Can't consume
-          console.log(rejRes instanceof RateLimiterRes)
-        }
-      });
+    const srv = http.createServer((req, res) => {
+      rateLimiter.consume('userId1')
+        .then((rateLimiterRes) => {
+          // There were enough points to consume
+          res.end(rateLimiterRes.toString())
+        })
+        .catch((rejRes) => {
+          if (rejRes instanceof Error) {
+            // Some Postgres error
+            // Never happen if `insuranceLimiter` set up
+            res.writeHead(500)
+          } else {
+            // Can't consume
+            res.writeHead(429);
+          }
+          res.end(rejRes.toString())
+        });
     })
+
+    srv.listen(3002);
+  })
   .catch((err) => {
     console.error(err)
     process.exit()
