@@ -7,7 +7,7 @@ PostgreSQL >= 9.5
 It works with `pg`, `knex` and `sequelize`.
 
 It is required to provide `ready` callback as the second option of ` new RateLimiterPostgres(opts, ready)` 
-to react on errors during creating table(s) for rate limiters. See example below. 
+to handle errors during creating table(s) for rate limiters. See example below. 
 
 If [tableCreated](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#tablecreated) option is true, `ready` callback can be omitted.
 
