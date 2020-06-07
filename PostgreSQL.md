@@ -4,26 +4,39 @@ PostgreSQL >= 9.5
 
 ## Usage
 
-Note: Carefully test performance, if your application limits more than 500 requests per second.
-
 It works with `pg`, `knex` and `sequelize`.
 
-It is recommended to use pool of connections.
-
-By default, RateLimiterPostgres creates separate table by `keyPrefix` for every limiter.
-
-All limits are stored in one table if `tableName` option is set.
-
-Limits data, which expired more than an hour ago, are removed every 5 minutes by `setTimeout`.
-
-It is recommended to provide `ready` callback as the second option of ` new RateLimiterPostgres(opts, ready)` 
+It is required to provide `ready` callback as the second option of ` new RateLimiterPostgres(opts, ready)` 
 to react on errors during creating table(s) for rate limiters. See example below. 
-`ready` callback can be omitted, if process is terminated on unhandled errors.
+
+If [tableCreated](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#tablecreated) option is true, `ready` callback can be omitted.
 
 [See detailed options description here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 ```javascript
+// createRateLimiter.js file
+const {RateLimiterPostgres} = require('rate-limiter-flexible');
+
+module.exports = async (opts) => {
+  return new Promise((resolve, reject) => {
+    let rateLimiter
+    const ready = (err) => {
+      if (err) {
+        reject(err)
+      } else {
+        resolve(rateLimiter)
+      }
+    }
+
+    rateLimiter = new RateLimiterPostgres(opts, ready)
+  })
+}
+```
+
+```javascript
+const {RateLimiterRes} = require('rate-limiter-flexible')
 const { Pool } = require('pg');
+const createRateLimiter = require('./createRateLimiter')
 
 const client = new Pool({
   host: '127.0.0.1',
@@ -34,7 +47,6 @@ const client = new Pool({
 });
 
 const opts = {
-  // Basic options
   storeClient: client,
   points: 5, // Number of points
   duration: 1, // Per second(s)
@@ -42,41 +54,37 @@ const opts = {
   // Custom options
   tableName: 'mytable', // if not provided, keyPrefix used as table name
   keyPrefix: 'myprefix', // must be unique for limiters with different purpose
-
-  blockDuration: 10, // Block for 10 seconds if consumed more than `points`
 };
 
-let rateLimiter
-
-const ready = (err) => {
-  if (err) {
-   // log or/and process exit 
-  } else {
-    rateLimiter.consume(userIdOrIp)
-    .then((rateLimiterRes) => {
-      // There were enough points to consume
-      // ... Some app logic here ...
+createRateLimiter(opts)
+  .then((rateLimiter) => {
+    rateLimiter.consume(userId)
+      .then((rateLimiterRes) => {
+        // There were enough points to consume
+      })
+      .catch((rejRes) => {
+        if (rejRes instanceof Error) {
+          // Some Postgres error
+          // Never happen if `insuranceLimiter` set up
+        } else {
+          // Can't consume
+          console.log(rejRes instanceof RateLimiterRes)
+        }
+      });
     })
-    .catch((rejRes) => {
-      if (rejRes instanceof Error) {
-        // Some Postgres error
-        // Never happen if `insuranceLimiter` set up
-        // Decide what to do with it in other case
-      } else {
-        // Can't consume
-        // If there is no error, rateLimiterRedis promise rejected with number of ms before next request allowed
-        // consumed and remaining points
-        const secs = Math.round(rejRes.msBeforeNext / 1000) || 1;
-        res.set('Retry-After', String(secs));
-        res.status(429).send('Too Many Requests');
-      }
-    });
-  }
-};
-
-// if second parameter is not a function or not provided, it may throw unhandled error
-rateLimiter = new RateLimiterPostgres(opts, ready);
+  .catch((err) => {
+    console.error(err)
+    process.exit()
+  })
 ```
+
+Data expired more than an hour ago, removed every 5 minutes by `setTimeout`.
+
+By default, RateLimiterPostgres creates separate table by `keyPrefix` for every limiter.
+
+All limits are stored in one table if `tableName` option is set.
+
+Note: Carefully test performance, if your application limits more than 500 requests per second.
 
 ### Sequelize and Knex support
 
