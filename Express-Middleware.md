@@ -1,6 +1,7 @@
 # Express Middleware
 
-Create `middleware/rateLimiterRedis.js`
+Create `middleware/rateLimiterRedis.js`.
+You can use any limiter from this package the same way.
 
 ```javascript
 const redis = require('redis');
