@@ -1,6 +1,6 @@
 # RateLimiterQueue
 
-RateLimiterQueue limits number of actions per some period of time and queues others to execute the next period.
+RateLimiterQueue limits number of actions per some period of time and queues other requests to execute the next period.
 
 Limit number of available tokens per interval with FIFO (`first in, first out`) queue on single server or distributed environment. It doesn't limit concurrency and try to consume as much points as possible, if there are waiting requests.
 
