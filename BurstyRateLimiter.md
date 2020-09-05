@@ -2,7 +2,7 @@
 
 Allow traffic bursts with `BurstyRateLimiter` implementation easier than with TokenBucket.
 
-The idea is to rate limit traffic by two limiters: limiter and burst limiter. If there are no points in the first, try to consume from the second limiter. The scond limiter usually configured with wider duration. See example for details.
+The idea is to rate limit traffic by two limiters: limiter and burst limiter. If there are no points in the first, try to consume from the second limiter. The second limiter usually configured with a wider duration. See the example for details.
 
 ```javascript
 const {RateLimiterMemory, BurstyRateLimiter} = require('rate-limiter-flexible');
