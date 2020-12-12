@@ -6,6 +6,7 @@ It expires limited keys by `setTimeout`. Works in browser as well.
 **Note**: maximum duration for memory limiter is 2147483 seconds or about 24 days because of `setTimeout` limitation.
 
 ```javascript
+const { RateLimiterMemory } = require('rate-limiter-flexible');
 const rateLimiter = new RateLimiterMemory({
   points: 6,
   duration: 1,
