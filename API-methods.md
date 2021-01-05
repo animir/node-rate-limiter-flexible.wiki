@@ -23,7 +23,7 @@ Arguments:
 * `points` number of points consumed. `default: 1`
 * `options` is object with additional settings:
 
-    - `customDuration` expire in seconds for this operation only overwrites limiter's `duration`. Applied if there is not such key yet and it is going to be just created with `customDuration` expire.
+    - `customDuration` expire in seconds for **this operation only** overwrites limiter's `duration`. It doesn't work, if key already created.
 
 ## rateLimiter.get(key)
 
