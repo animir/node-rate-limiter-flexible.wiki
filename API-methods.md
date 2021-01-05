@@ -9,6 +9,8 @@
 * [delete](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterdeletekey)
 * [getKey](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimitergetkeykey)
 
+Note, limiter doesn't store any data for key, until you call `consume`, `set`, `penalty`, `reward` or any other method supposed to change amount of points per key.
+
 ## rateLimiter.consume(key, points = 1, options = {})
 
 Returns Promise, which: 
