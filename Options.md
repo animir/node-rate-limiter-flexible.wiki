@@ -35,7 +35,7 @@ Specific:
 * #### points
     `Default: 4`
 
-    Maximum number of points can be consumed over duration.
+    Maximum number of points can be consumed over duration. Limiter compares this number with number of consumed points by key to decide if an operation should be rejected or resolved.
 
 * #### duration
     `Default: 1` 
