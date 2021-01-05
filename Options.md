@@ -35,7 +35,7 @@ Specific:
 * #### points
     `Default: 4`
 
-    Maximum number of points can be consumed over duration
+    Maximum number of points can be consumed over duration.
 
 * #### duration
     `Default: 1` 
