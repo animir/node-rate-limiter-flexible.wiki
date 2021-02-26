@@ -85,7 +85,7 @@ Statistics        Avg      Stdev        Max
 
 5 points per second to consume
 
-Block action for 30 seconds, if 10 or more points consumed in current duration
+When 5 points consumed, a key is blocked in current process memory to avoid further requests to Redis in the current duration window.
 
 ```javascript
 const rateLimiter = new RateLimiterRedis(
