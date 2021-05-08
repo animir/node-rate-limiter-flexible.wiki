@@ -27,7 +27,7 @@ module.exports = class RateLimiterEven {
 
     async consume(key, points = 1, options = {}) {
         await this._intervalLimiter.consume(key, points, options);
-        return await this._mainLimiter.consume(key, points, options);
+        return this._mainLimiter.consume(key, points, options);
     }
 
     penalty(key, points = 1) {
