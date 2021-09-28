@@ -7,6 +7,7 @@
 * [reward](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterrewardkey-points--1)
 * [block](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterblockkey-secduration)
 * [delete](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterdeletekey)
+* [deleteInMemoryBlockedAll](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterdeleteinmemoryblockedall)
 * [getKey](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimitergetkeykey)
 
 Note, limiter doesn't store any data for key, until you call `consume`, `set`, `penalty`, `reward` or any other method supposed to change amount of points.
