@@ -6,7 +6,7 @@ MongoDB >=3.2
 
 RateLimiterMongo creates unique collection for each rate limiter `keyPrefix`.
 
-It supports `mongodb` native and `mongoose` packages
+It supports `mongodb` native and `mongoose` packages.
 
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
@@ -76,7 +76,9 @@ rateLimiterMongo.consume(remoteAddress, 2) // consume 2 points
 
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
-Connection to Mongo takes milliseconds, so any method of rate limiter is rejected with Error, until connection established
+Connection to Mongo takes milliseconds, so any method of rate limiter is rejected with Error, until connection established.
+
+Note: if you use `mongoose` package, be careful with [Operation Buffering](https://mongoosejs.com/docs/connections.html#buffering). If Operation Buffering is enabled, mongoose connection is not established yet and your limiter consumes points before that, it may prevent creation of index by `key` and brake the limiter.
 
 `insuranceLimiter` can be setup to avoid errors, but all changes won't be written from `insuranceLimiter` to `RateLimiterMongo` when connection established
 
