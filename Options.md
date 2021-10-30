@@ -49,8 +49,7 @@ Specific:
 * #### blockDuration
     `Default: 0` 
 
-    If positive number and consumed more than points in current duration, 
-block for `blockDuration` seconds. 
+    By default limiter will reset consumed points once current `duration` is over. If positive number and consumed more than points in current duration, store consumed points for `blockDuration` seconds.
 
 * #### storeClient
     `Required for Redis, Memcached, MongoDB, MySQL, PostgreSQL, etc` 
