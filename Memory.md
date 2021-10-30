@@ -3,7 +3,7 @@
 It manages limits in **current process memory**.
 It expires limited keys by `setTimeout`. Works in browser as well.
 
-**Note**: maximum `duration` and `blockDuration` for memory limiter is 2147483 seconds or about 24 days because of `setTimeout` limitation. You can still set `duration` to 0 to disable keys expiration.
+**Note**: the maximum `duration`, `blockDuration` and `rateLimiter.block(key, secDuration)` for memory limiter is 2147483 seconds or about 24 days because of `setTimeout` limitation. 
 
 ```javascript
 const { RateLimiterMemory } = require('rate-limiter-flexible');
