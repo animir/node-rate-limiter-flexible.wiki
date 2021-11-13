@@ -20,13 +20,14 @@ const rateLimiter = new RateLimiterRedis({
 app.use(async (ctx, next) => {
   try {
     await rateLimiter.consume(ctx.ip)
-    await next()
   } catch (rejRes) {
     ctx.status = 429
     ctx.body = 'Too Many Requests'
     // Or you can throw an exception
     // ctx.throw(429, 'Too Many Requests')
   }
+  
+  await next()
 })
 ```
 
