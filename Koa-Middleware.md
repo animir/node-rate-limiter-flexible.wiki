@@ -25,6 +25,7 @@ app.use(async (ctx, next) => {
     ctx.body = 'Too Many Requests'
     // Or you can throw an exception
     // ctx.throw(429, 'Too Many Requests')
+    return
   }
   
   await next()
