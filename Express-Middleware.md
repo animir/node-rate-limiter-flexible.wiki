@@ -46,3 +46,5 @@ app.use(rateLimiterRedisMiddleware);
 Middleware with different logic and limiters can be applied to exact route or application part as well.
 
 Mongo, Memcache, MySQL or any other limiter from this package can be used with the same approach.
+
+Alternatively, you can try [express-rate-limit](https://www.npmjs.com/package/express-rate-limit) package, which may be more appropriate for your case.
