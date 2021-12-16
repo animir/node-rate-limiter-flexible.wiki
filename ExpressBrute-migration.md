@@ -22,7 +22,7 @@ Note: there is another way to protect login endpoints described [here](https://g
 ### getMiddleware options
 
 - `key` can be a string or alternatively it can be a `function(req, res, next)` that calls `next`, passing a string as the first parameter.
-- `failCallback` Allows you to override the value of `failCallback` for this middleware.
+- `failCallback` Set custom callback on the final fail after all attempts.
 - `ignoreIP` Disregard IP address when matching requests if set to `true`. (default: false)
 - `prefix` Useful when several middlewares should have different counters for the same key. (default: '')
 
