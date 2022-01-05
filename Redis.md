@@ -3,7 +3,7 @@
 Redis >=2.6.12
 
 ## Usage
-It supports both `redis` and `ioredis` clients.
+It supports `ioredis` package and `redis` package version <= 3. It is not adapted for `redis` version 4 yet.
 
 **Note:** it uses Lua script for atomic increments since v2.0.0 of `rate-limiter-flexible`
 
