@@ -121,6 +121,8 @@ to same values as in parent to avoid unexpected behaviour
 
     Rate limiter deletes data expired more than 1 hour ago every 5 minutes.
 
+    Note, call `rateLimiter.clearExpired(Date.now() - 3600000)` manually to remove expired rows in AWS Lambda or GCP function.
+
 * #### execEvenly
     `Default: false` 
 
