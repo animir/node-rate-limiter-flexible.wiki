@@ -12,7 +12,7 @@ All limits are stored in one table if `tableName` option is set.
 
 `RateLimiterMySQL` throws error on limiter creation, if database or table can NOT be created.
 
-Limits data, which expired more than an hour ago, are removed every 5 minutes by `setTimeout`.
+Rows expired more than an hour ago are removed every 5 minutes by `setTimeout`. Note, call rateLimiter.clearExpired(Date.now() - 3600000) manually to remove expired rows in AWS Lambda or GCP function.
 
 Connection to MySQL takes milliseconds, so any method of rate limiter is rejected with Error, until connection is established
 
