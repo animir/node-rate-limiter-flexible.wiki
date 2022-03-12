@@ -9,6 +9,8 @@ It works with `pg`, `knex` and `sequelize`.
 As a table created automatically during limiter creation, it is required to provide `ready` callback as the second option of ` new RateLimiterPostgres(opts, ready)` 
 to handle errors during table creation. Limiter can't work until table is created. See example below. 
 
+Rows in the table expired more than an hour ago are removed every 5 minutes by `setTimeout`. Note, call `rateLimiter.clearExpired(Date.now() - 3600000)` manually to remove expired rows in AWS Lambda or GCP function.
+
 If you want to create a table manually, set [tableCreated](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#tablecreated) option to true. You can find table structure [here](https://github.com/animir/node-rate-limiter-flexible/blob/master/lib/RateLimiterPostgres.js#L148). `ready` callback can be omitted and there is no need to wrap it by async function in this case.
 
 [See detailed options description here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
@@ -86,8 +88,6 @@ createRateLimiter(opts)
     process.exit()
   })
 ```
-
-Data expired more than an hour ago, removed every 5 minutes by `setTimeout`.
 
 By default, RateLimiterPostgres creates separate table by `keyPrefix` for every limiter.
 
