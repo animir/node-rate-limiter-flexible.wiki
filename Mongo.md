@@ -18,13 +18,18 @@ const mongoOpts = {
   reconnectTries: Number.MAX_VALUE, // Never stop trying to reconnect
   reconnectInterval: 100, // Reconnect every 100ms
 };
-
+let mongoConn
 const dbName = 'somedb';
-mongoose.connect(`mongodb://127.0.0.1:27017/${dbName}`)
-  .catch((err) => {});
-const mongoConn = mongoose.connection;
-// Or
-const mongoConn = mongoose.createConnection(`mongodb://127.0.0.1:27017/${dbName}`, mongoOpts);
+
+// For mongoose version <= 5
+mongoConn = mongoose.createConnection(`mongodb://127.0.0.1:27017/${dbName}`, mongoOpts);
+
+// For mongoose version > 5
+try {
+  mongoConn = await mongoose.connect(`mongodb://127.0.0.1:27017/${dbName}`);
+} catch (error) {
+  handleError(error);
+}
 
 const opts = {
   storeClient: mongoConn,
