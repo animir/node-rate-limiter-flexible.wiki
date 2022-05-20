@@ -3,7 +3,7 @@
 Redis >=2.6.12
 
 ## Usage
-It supports `ioredis` package and `redis` package version <= 3. It is not adapted for `redis` version 4 yet.
+It supports `ioredis` package and `redis` package version <= 3. It is not adapted for `redis` version 4 yet, [legacyMode](https://github.com/redis/node-redis/blob/master/docs/v3-to-v4.md#legacy-mode) should be used for it.
 
 **Note:** it uses Lua script for atomic increments since v2.0.0 of `rate-limiter-flexible`
 
