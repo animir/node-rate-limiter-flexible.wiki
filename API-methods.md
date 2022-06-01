@@ -14,6 +14,8 @@ Note, limiter doesn't store any data for key, until you call `consume`, `set`, `
 
 ## rateLimiter.consume(key, points = 1, options = {})
 
+Points can be consumed by IP address, user ID, authorisation token, API route or any other string.
+
 Returns Promise, which: 
 * **resolved** with `RateLimiterRes` when point(s) is consumed, so action can be done
 * **rejected** only for store and database limiters if `insuranceLimiter` isn't setup: when some error happened, where reject reason `rejRes` is Error object
