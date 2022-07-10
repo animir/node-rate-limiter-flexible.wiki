@@ -63,6 +63,27 @@ Redis client should be created with offline queue switched off when:
 * it may queue too much requests on high traffic and then process them all at once, if Redis is down and then up again.
 * it is important to keep an order of requests in distributed environment, while there is no connection to Redis. Every node.js process has isolated offline queue, so there is no way to control order of processing those queues.
 
+## Get all keys example
+
+```javascript
+function scan(prefix, cb) {
+  let objs = []
+  redisScan({
+    redis: redisClient,
+    pattern: prefix + "*",
+    each_callback: function (type, key, subkey, dummy, value, next) {
+      objs.push({ key: key, value: JSON.parse(value) })
+      next()
+    },
+    done_callback: function (err) {
+      if(cb) {
+        cb(err, objs)
+      }
+    },
+  })
+}
+```
+
 ## RateLimiterRedis benchmark
 
 Endpoint is pure NodeJS endpoint launched in `node:10.5.0-jessie` and `redis:4.0.10-alpine` Docker containers by PM2 with 4 workers
