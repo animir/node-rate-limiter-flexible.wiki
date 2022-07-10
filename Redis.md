@@ -70,7 +70,7 @@ function scan(prefix, cb) {
   let objs = []
   redisScan({
     redis: redisClient,
-    pattern: prefix + "*",
+    pattern: keyPrefix + "*",
     each_callback: function (type, key, subkey, dummy, value, next) {
       objs.push({ key: key, value: JSON.parse(value) })
       next()
