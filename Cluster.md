@@ -58,9 +58,6 @@ if (cluster.isMaster) {
   });
 ```
 
-If the second `keyPrefix` is the same `limiter1`, master doesn't create the second limiter.
-This results to unexpected behaviour, because options from the first limiter are used.
-
 **`keyPrefix` must be unique, if different options required**
 
 ## How it works
