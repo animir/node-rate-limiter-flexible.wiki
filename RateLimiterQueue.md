@@ -2,7 +2,7 @@
 
 RateLimiterQueue limits number of actions during period of time and queues other to execute the next period.
 
-It uses FIFO (`first in, first out`) queue on single server or distributed environment. It doesn't limit concurrency and it tries to consume as many points as possible, if there are waiting requests.
+It uses FIFO (`first in, first out`) queue on single server or distributed environment. It doesn't limit concurrency and it tries to consume as many tokens as possible, if there are waiting requests.
 
 It strictly respects queue order with [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory) and [Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster) limiters only. Other limiters respect it too, but do not guarantee: some requests may go out of order because of distributed queue.
 
