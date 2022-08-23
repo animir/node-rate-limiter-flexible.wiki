@@ -18,7 +18,7 @@ const limiterFlexible = new RateLimiterMemory({
   duration: 1, // Per one second
 });
 
-const limiter = new RateLimiterQueue(limiterFlexible, {
+const limiterQueue = new RateLimiterQueue(limiterFlexible, {
   maxQueueSize: 100,
 });
 
