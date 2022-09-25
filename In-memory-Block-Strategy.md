@@ -4,8 +4,8 @@
 
 TL;DR: It makes your limiters at least `7 times` faster.
 
-It can be activated with setup [inmemoryBlockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockonconsumed) and sometimes with [inmemoryBlockDuration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockduration) options.
-If some actions consume `inmemoryBlockOnConsumed` points, a limiter starts using **current process memory** for blocking keys. Note, it works for [consume](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterconsumekey-points--1-options--) method only, all other methods still request store.
+It can be activated with setup [inMemoryBlockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockonconsumed) and sometimes with [inMemoryBlockDuration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockduration) options.
+If some actions consume `inMemoryBlockOnConsumed` points, a limiter starts using **current process memory** for blocking keys. Note, it works for [consume](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterconsumekey-points--1-options--) method only, all other methods still request store.
 
 In-memory Block Strategy can be used against DDoS attacks.
 We don't want latency to become 3, 5 or more seconds.
@@ -93,7 +93,7 @@ const rateLimiter = new RateLimiterRedis(
     redis: redisClient,
     points: 5,
     duration: 1,
-    inmemoryBlockOnConsumed: 5,
+    inMemoryBlockOnConsumed: 5,
   },
 );
 ```
