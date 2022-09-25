@@ -482,7 +482,7 @@ const rateLimiterRedis = new RateLimiterRedis({
   storeClient: redisClient,
   points: 300, // Number of points
   duration: 60, // Per 60 seconds,
-  inmemoryBlockOnConsumed: 300, // If userId or IP consume >=300 points per minute
+  inMemoryBlockOnConsumed: 300, // If userId or IP consume >=300 points per minute
 });
 
 // req.userId should be set by someAuthMiddleware. It is up to you, how to do that
@@ -504,7 +504,7 @@ const rateLimiterMiddleware = (req, res, next) => {
 app.use(rateLimiterMiddleware);
 ```
 
-UserId is blocked in memory with [inmemoryBlockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockonconsumed) option, when 300 or more points are consumed. Block expires when points are reset in store.
+UserId is blocked in memory with [inMemoryBlockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockonconsumed) option, when 300 or more points are consumed. Block expires when points are reset in store.
 
 [More details on in-memory Block Strategy here](https://github.com/animir/node-rate-limiter-flexible/wiki/In-memory-Block-Strategy)
 
@@ -533,8 +533,8 @@ const rateLimiterRedis = new RateLimiterRedis({
   storeClient: redisClient,
   points: 300, // Number of points
   duration: 60, // Per 60 seconds,
-  inmemoryBlockOnConsumed: 301, // If userId or IP consume >=301 points per minute
-  inmemoryBlockDuration: 60, // Block it for a minute in memory, so no requests go to Redis
+  inMemoryBlockOnConsumed: 301, // If userId or IP consume >=301 points per minute
+  inMemoryBlockDuration: 60, // Block it for a minute in memory, so no requests go to Redis
   insuranceLimiter: rateLimiterMemory,
 });
 
