@@ -5,8 +5,8 @@ You can change any option in runtime, e.g. `rateLimiter.points = 50` will change
 * [keyPrefix](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#keyprefix)
 * [blockDuration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#blockduration)
 * [storeClient](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#storeclient)
-* [inmemoryBlockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockonconsumed)
-* [inmemoryBlockDuration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockduration)
+* [inMemoryBlockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockonconsumed)
+* [inMemoryBlockDuration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockduration)
 * [insuranceLimiter](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#insurancelimiter)
 * [storeType](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#storetype)
 * [dbName](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#dbname)
@@ -56,21 +56,21 @@ Specific:
 
     Have to be `redis`, `ioredis`, `memcached`, `mongodb`, `pg`, `mysql2`, `mysql` or any other related pool or connection.
 
-* #### inmemoryBlockOnConsumed
+* #### inMemoryBlockOnConsumed
     `Default: 0`
 
     For Redis, Memcached, MongoDB, MySQL, PostgreSQL, etc.
 
     Can be used against DDoS attacks. In-memory blocking works in **current process memory** and for `consume` method only.
 
-    It blocks a key in memory for [msBeforeNext](https://github.com/animir/node-rate-limiter-flexible#ratelimiterres-object) milliseconds from the last consume result, if `inmemoryBlockDuration` is not set. This helps to avoid extra requests. Sometimes it is not necessary to increment counter on store, if all points are consumed already.
+    It blocks a key in memory for [msBeforeNext](https://github.com/animir/node-rate-limiter-flexible#ratelimiterres-object) milliseconds from the last consume result, if `inMemoryBlockDuration` is not set. This helps to avoid extra requests. Sometimes it is not necessary to increment counter on store, if all points are consumed already.
 
-* #### inmemoryBlockDuration
+* #### inMemoryBlockDuration
     `Default: 0`
 
     For Redis, Memcached, MongoDB, MySQL, PostgreSQL, etc.
 
-    Block key for `inmemoryBlockDuration` seconds, if `inmemoryBlockOnConsumed` or more points are consumed. Set it the same as `blockDuration` option for distributed application to have consistent result on all processes.
+    Block key for `inMemoryBlockDuration` seconds, if `inMemoryBlockOnConsumed` or more points are consumed. Set it the same as `blockDuration` option for distributed application to have consistent result on all processes.
 
 * #### insuranceLimiter
     `Default: undefined` 
