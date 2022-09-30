@@ -29,7 +29,7 @@ It may block or allow some action depending on balancing approach.
 
 ```javascript
 const redis = require('redis');
-const { RateLimiterRedis, RedisLimiterMemory } = require('rate-limiter-flexible');
+const { RateLimiterRedis, RateLimiterMemory } = require('rate-limiter-flexible');
 
 const redisClient = redis.createClient({
   enable_offline_queue: false,
