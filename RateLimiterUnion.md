@@ -1,6 +1,6 @@
 # RateLimiterUnion
 
-Combine 2 or more rate limiters to act as single
+Combine two or more rate limiters to act as single. The minimum number of limiters combined is one.
 
 **Note:** `consume` method is implemented only.
 
