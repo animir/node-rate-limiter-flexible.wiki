@@ -154,3 +154,10 @@ to same values as in parent to avoid unexpected behaviour
 
     Timeout for communication between worker and master over IPC. 
     If master doesn't response in time, promise is rejected with Error
+
+### Redis specific options
+
+* #### rejectIfRedisNotReady
+    `Default: false` 
+
+    If set to `true` RateLimiterRedis rejects requests immediately when Redis client status is not `ready`. Useful for high traffic applications or / and in combination with [insuranceLimiter](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#insurancelimiter).
