@@ -132,6 +132,7 @@ to same values as in parent to avoid unexpected behaviour
     All next allowed actions in current duration are delayed by formula `msBeforeDurationEnd / (remainingPoints + 2)` 
     with minimum delay of `duration * 1000 / points`.
     It allows to cut off load peaks similar way to Leaky Bucket.
+    Read about it more in [this article](https://github.com/animir/node-rate-limiter-flexible/wiki/Smooth-out-traffic-peaks).
 
     Note: it isn't recommended to use it for long duration and few points, 
     as it may delay action for too long with default `execEvenlyMinDelayMs`.
