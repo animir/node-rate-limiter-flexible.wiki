@@ -127,11 +127,11 @@ to same values as in parent to avoid unexpected behaviour
 * #### execEvenly
     `Default: false` 
 
-    Delay action to be executed evenly over duration
+    Delay action to be executed evenly over duration.
     First action in duration is executed without delay.
     All next allowed actions in current duration are delayed by formula `msBeforeDurationEnd / (remainingPoints + 2)` 
-    with minimum delay of `duration * 1000 / points`
-    It allows to cut off load peaks similar way to Leaky Bucket. [Read detailed Leaky Bucket description](https://github.com/animir/node-rate-limiter-flexible/wiki/Leaky-Bucket-Analogy-execute-actions-evenly)
+    with minimum delay of `duration * 1000 / points`.
+    It allows to cut off load peaks similar way to Leaky Bucket.
 
     Note: it isn't recommended to use it for long duration and few points, 
     as it may delay action for too long with default `execEvenlyMinDelayMs`.
