@@ -18,7 +18,7 @@ const mongoOpts = {
   reconnectTries: Number.MAX_VALUE, // Never stop trying to reconnect
   reconnectInterval: 100, // Reconnect every 100ms
 };
-let mongoConn, mongooseInstance
+let mongoConn, mongooseInstance;
 const dbName = 'somedb';
 
 // For mongoose version <= 5
