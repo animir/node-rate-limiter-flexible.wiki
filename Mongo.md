@@ -27,7 +27,7 @@ mongoConn = mongoose.createConnection(`mongodb://127.0.0.1:27017/${dbName}`, mon
 // For mongoose version > 5
 try {
   mongooseInstance = await mongoose.connect(`mongodb://127.0.0.1:27017/${dbName}`);
-  mongoConn = mongooseInstance.connection
+  mongoConn = mongooseInstance.connection;
 } catch (error) {
   handleError(error);
 }
