@@ -18,7 +18,7 @@ const mongoOpts = {
   reconnectTries: Number.MAX_VALUE, // Never stop trying to reconnect
   reconnectInterval: 100, // Reconnect every 100ms
 };
-let mongoConn
+let mongoConn, mongooseInstance
 const dbName = 'somedb';
 
 // For mongoose version <= 5
@@ -26,13 +26,14 @@ mongoConn = mongoose.createConnection(`mongodb://127.0.0.1:27017/${dbName}`, mon
 
 // For mongoose version > 5
 try {
-  mongoConn = await mongoose.connect(`mongodb://127.0.0.1:27017/${dbName}`);
+  mongooseInstance = await mongoose.connect(`mongodb://127.0.0.1:27017/${dbName}`);
+  mongoConn = mongooseInstance.connection
 } catch (error) {
   handleError(error);
 }
 
 const opts = {
-  storeClient: mongoConn,
+  storeClient: mongooseInstance || mongoConn,
   points: 10, // Number of points
   duration: 1, // Per second(s)
 };
