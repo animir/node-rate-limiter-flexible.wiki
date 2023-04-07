@@ -3,6 +3,8 @@
 Create `middleware/rateLimiterRedis.js`.
 You can use any limiter from this package the same way.
 
+Note, be careful with express `trust proxy` set to `true`. You should always expect `x-forwarded-for` headers can be spoofed. You can limit it to specific IPs or number of hops from your server. Read more on [express behind proxies docs](https://expressjs.com/en/guide/behind-proxies.html).
+
 ```javascript
 const redis = require('redis');
 const {RateLimiterRedis} = require('rate-limiter-flexible');
