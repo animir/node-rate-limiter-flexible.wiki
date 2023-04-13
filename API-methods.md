@@ -24,7 +24,7 @@ Returns Promise, which:
 * **rejected** when key is blocked (if block strategy is set up), where reject reason `rejRes` is `RateLimiterRes` object
 
 Arguments:
-* `key` is usually IP address or some unique client id
+* `key` is usually IP address or some unique string
 * `points` number of points consumed. `default: 1`
 * `options` is object with additional settings:
 
@@ -41,7 +41,7 @@ Returns Promise, which:
 * **rejected** only for RateLimiterCluster if `insuranceLimiter` isn't setup: when `timeoutMs` exceeded, where reject reason `rejRes` is Error object
 
 Arguments:
-* `key` is usually IP address or some unique client id
+* `key` is usually IP address or some unique string
 
 ## rateLimiter.set(key, points, secDuration)
 
