@@ -45,7 +45,7 @@ Arguments:
 
 ## rateLimiter.set(key, points, secDuration)
 
-Set `points` to `key` for `secDuration` seconds.
+Set the number of consumed points by `key` for `secDuration` seconds.
 
 Store it forever, if `secDuration` is 0.
 
