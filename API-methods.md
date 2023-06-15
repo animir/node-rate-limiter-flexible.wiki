@@ -82,7 +82,7 @@ Block `key` by setting consumed points to `points + 1` for `secDuration` seconds
 
 It force updates expire, if there is already `key`.
 
-Blocked key never expires, if `secDuration` is 0.
+Blocked key never expires, if `secDuration` is 0. Note, that calling `consume` function for the blocked `key` overwrites duration, so it will expire.
 
 Returns Promise, which: 
 * **resolved** with `RateLimiterRes`
