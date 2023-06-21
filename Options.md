@@ -28,7 +28,7 @@ Specific:
 * #### keyPrefix
     `Default: 'rlflx'` 
 
-    If you need to create several limiters for different purpose.
+    If you need to create several limiters with different options.
     
     Set to empty string `''`, if keys should be stored without prefix. 
 
