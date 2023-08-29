@@ -57,7 +57,8 @@ Redis client should be created with offline queue switched off when:
 
 ## redis package
 
-Set [useRedisPackage](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#useredispackage) flag to true, if your package is the `redis` package of version 4+. If you use `redis` of version 3 or lower, you should set [useRedis3AndLowerPackage](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#useredis3andlowerpackage). We kept it flexible for you.
+Set [useRedisPackage](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#useredispackage) flag to true, if your package is the `redis` package of version 4+.
+Note, there are some bugs in `rate-limiter-flexible` if you use `redis` of version 3 or lower. You can try and set [useRedis3AndLowerPackage](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#useredis3andlowerpackage). Fixes are most welcomed. If you don't want to fix it, use `rate-limiter-flexible` version 2.
 
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
@@ -75,8 +76,7 @@ redisClient.on('error', (err) => {
 const opts = {
   // Basic options
   storeClient: redisClient,
-  // useRedisPackage: true, // use this flag for the latest redis package
-  useRedis3AndLowerPackage: true, // since this is legacy example. `redis` 4+ requires to `connect` to Redis.
+  useRedisPackage: true, // use this flag for the latest redis package
   points: 5, // Number of points
   duration: 5, // Per second(s)
   
