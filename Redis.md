@@ -3,9 +3,9 @@
 Redis >=2.6.12
 
 ## Usage
-It supports `ioredis` package and `redis` package version <= 3. It is not adapted for `redis` version 4 yet, [legacyMode](https://github.com/redis/node-redis/blob/master/docs/v3-to-v4.md#legacy-mode) should be used for it.
+It works with `ioredis` by default.
 
-**Note:** it uses Lua script for atomic increments since v2.0.0 of `rate-limiter-flexible`
+Set [useRedisPackage](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#useredispackage) flag to true, if your package is the `redis` package of version 4+. If you use `redis` of version 3 or lower, you should set [useRedis3AndLowerPackage](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#useredis3andlowerpackage). We kept it flexible for you.
 
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
@@ -26,6 +26,8 @@ redisClient.on('error', (err) => {
 const opts = {
   // Basic options
   storeClient: redisClient,
+  // You don't need the next flag, if you use `ioredis`
+  useRedis3AndLowerPackage: true, // since this is legacy example. `redis` 4+ requires to `connect`
   points: 5, // Number of points
   duration: 5, // Per second(s)
   
