@@ -172,4 +172,5 @@ to same values as in parent to avoid unexpected behaviour
 
 * #### useRedis3AndLowerPackage
     `Default: false`
+    `Danger!` It isn't fully supported. Test it carefully or just upgrade your `redis` package to version 4 or later.
     If set to `true` `storeClient` should be created with `redis` package of version 3 or lower.
