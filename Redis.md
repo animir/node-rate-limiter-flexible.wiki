@@ -5,14 +5,7 @@ Redis >=2.6.12
 ## Usage
 It works with `ioredis` by default.
 
-Set [useRedisPackage](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#useredispackage) flag to true, if your package is the `redis` package of version 4+. If you use `redis` of version 3 or lower, you should set [useRedis3AndLowerPackage](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#useredis3andlowerpackage). We kept it flexible for you.
-
-[See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
-
 ```javascript
-const redis = require('redis');
-const redisClient = redis.createClient({ enable_offline_queue: false });
-
 const Redis = require('ioredis');
 const redisClient = new Redis({ enableOfflineQueue: false });
 
@@ -26,13 +19,10 @@ redisClient.on('error', (err) => {
 const opts = {
   // Basic options
   storeClient: redisClient,
-  // You don't need the next flag, if you use `ioredis`
-  useRedis3AndLowerPackage: true, // since this is legacy example. `redis` 4+ requires to `connect`
   points: 5, // Number of points
   duration: 5, // Per second(s)
   
   // Custom
-  execEvenly: false, // Do not delay actions evenly
   blockDuration: 0, // Do not block if consumed more than points
   keyPrefix: 'rlflx', // must be unique for limiters with different purpose
 };
@@ -64,6 +54,58 @@ Redis client should be created with offline queue switched off when:
 * it should not wait a connection to Redis to process requests, but it should throw an error.
 * it may queue too much requests on high traffic and then process them all at once, if Redis is down and then up again.
 * it is important to keep an order of requests in distributed environment, while there is no connection to Redis. Every node.js process has isolated offline queue, so there is no way to control order of processing those queues.
+
+## redis package
+
+Set [useRedisPackage](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#useredispackage) flag to true, if your package is the `redis` package of version 4+. If you use `redis` of version 3 or lower, you should set [useRedis3AndLowerPackage](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#useredis3andlowerpackage). We kept it flexible for you.
+
+[See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
+
+```javascript
+const redis = require('redis');
+const redisClient = redis.createClient({ enable_offline_queue: false });
+
+const { RateLimiterRedis } = require('rate-limiter-flexible');
+
+// It is recommended to process Redis errors and setup some reconnection strategy
+redisClient.on('error', (err) => {
+  
+});
+
+const opts = {
+  // Basic options
+  storeClient: redisClient,
+  // useRedisPackage: true, // use this flag for the latest redis package
+  useRedis3AndLowerPackage: true, // since this is legacy example. `redis` 4+ requires to `connect` to Redis.
+  points: 5, // Number of points
+  duration: 5, // Per second(s)
+  
+  // Custom
+  blockDuration: 0, // Do not block if consumed more than points
+};
+
+const rateLimiterRedis = new RateLimiterRedis(opts);
+
+rateLimiterRedis.consume(remoteAddress)
+    .then((rateLimiterRes) => {
+      // ... Some app logic here ...
+    })
+    .catch((rejRes) => {
+      if (rejRes instanceof Error) {
+        // Some Redis error
+        // Never happen if `insuranceLimiter` set up
+        // Decide what to do with it in other case
+      } else {
+        // Can't consume
+        // If there is no error, rateLimiterRedis promise rejected with number of ms before next request allowed
+        const secs = Math.round(rejRes.msBeforeNext / 1000) || 1;
+        res.set('Retry-After', String(secs));
+        res.status(429).send('Too Many Requests');
+      }
+    });
+```
+
+[See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 ## Get all keys example
 
