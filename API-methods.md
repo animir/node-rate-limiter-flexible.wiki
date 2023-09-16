@@ -25,7 +25,7 @@ Returns Promise, which:
 
 Arguments:
 * `key` is usually IP address or some unique string
-* `points` number of points consumed. `default: 1`
+* `points` integer number of points consumed. `default: 1`
 * `options` is object with additional settings:
 
     - `customDuration` expire in seconds for **this operation only** overwrites limiter's `duration`. It doesn't work, if key already created.
@@ -45,7 +45,7 @@ Arguments:
 
 ## rateLimiter.set(key, points, secDuration)
 
-Set the number of consumed points by `key` for `secDuration` seconds.
+Set the integer number of consumed points by `key` for `secDuration` seconds.
 
 Store it forever, if `secDuration` is 0.
 
@@ -56,7 +56,7 @@ Returns Promise, which:
 
 ## rateLimiter.penalty(key, points = 1)
 
-Fine `key` by `points` number of points for **one duration**.
+Fine `key` by `points` integer number of points for **one duration**.
 
 Note: Depending on time penalty may go to next durations
 
@@ -67,7 +67,7 @@ Returns Promise, which:
 
 ## rateLimiter.reward(key, points = 1)
 
-Reward `key` by `points` number of points for **one duration**.
+Reward `key` by `points` integer number of points for **one duration**.
 
 Note: Depending on time reward may go to next durations
 
