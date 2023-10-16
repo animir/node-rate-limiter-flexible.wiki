@@ -20,6 +20,9 @@ const rateLimiter = new RateLimiterRedis({
   keyPrefix: 'middleware',
   points: 10, // 10 requests
   duration: 1, // per 1 second by IP
+
+  // Use this flag for the `redis` package
+  // useRedisPackage: true,
 });
 
 const rateLimiterMiddleware = (req, res, next) => {
