@@ -32,7 +32,7 @@ Redis
 * [useRedis3AndLowerPackage](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#useredis3andlowerpackage)
 
 PostgreSQL
-* [shemaName](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#schemaname)
+* [schemaName](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#schemaname)
 
 # Options
 
