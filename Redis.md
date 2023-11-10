@@ -64,7 +64,8 @@ Note, there are some bugs in `rate-limiter-flexible` if you use `redis` of versi
 
 ```javascript
 const redis = require('redis');
-const redisClient = redis.createClient({ enable_offline_queue: false });
+const redisClient = await createClient({ enable_offline_queue: false })
+  .connect();
 
 const { RateLimiterRedis } = require('rate-limiter-flexible');
 
