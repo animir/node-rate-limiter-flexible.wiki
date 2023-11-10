@@ -61,13 +61,11 @@ The idea is simple:
 ```javascript
 const http = require('http');
 const express = require('express');
-const redis = require('redis');
+const redis = require('ioredis');
 const { RateLimiterRedis } = require('rate-limiter-flexible');
 // You may also use Mongo, Memory or any other limiter type
 
-const redisClient = redis.createClient({
-  enable_offline_queue: false,
-});
+const redisClient = new Redis({ enableOfflineQueue: false });
 
 const maxConsecutiveFailsByUsername = 5;
 
@@ -147,11 +145,9 @@ The second blocks IP for a day on 100 failed attempts per day.
 ```javascript
 const http = require('http');
 const express = require('express');
-const redis = require('redis');
+const redis = require('ioredis');
 const { RateLimiterRedis } = require('rate-limiter-flexible');
-const redisClient = redis.createClient({
-  enable_offline_queue: false,
-});
+const redisClient = new Redis({ enableOfflineQueue: false });
 
 const maxWrongAttemptsByIPperDay = 100;
 const maxConsecutiveFailsByUsernameAndIP = 10;
