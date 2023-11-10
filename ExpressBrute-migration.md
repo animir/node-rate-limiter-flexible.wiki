@@ -38,9 +38,10 @@ const redis = require('redis');
 const http = require('http');
 const express = require('express');
 
-const redisClient = redis.createClient({
+const redisClient = await redis.createClient({
   enable_offline_queue: false,
-});
+})
+.connect();
 
 const opts = {
   freeRetries: 10,
