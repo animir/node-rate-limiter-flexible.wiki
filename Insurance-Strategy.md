@@ -54,6 +54,7 @@ const rateLimiterMemory = new RateLimiterMemory({
 
 const rateLimiter = new RateLimiterRedis({
   redis: redisClient,
+  useRedisPackage: true,
   points: 5,
   duration: 1,
   insuranceLimiter: rateLimiterMemory
