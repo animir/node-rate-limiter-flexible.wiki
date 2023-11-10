@@ -6,14 +6,10 @@ You can use any limiter from this package the same way.
 Note, be careful with express `trust proxy` set to `true`. You should always expect `x-forwarded-for` headers can be spoofed. You can limit it to specific IPs or number of hops from your server. Read more on [express behind proxies docs](https://expressjs.com/en/guide/behind-proxies.html).
 
 ```javascript
-const redis = require('redis');
+const Redis = require('ioredis');
 const {RateLimiterRedis} = require('rate-limiter-flexible');
 
-const redisClient = redis.createClient({
-  host: 'redis',
-  port: 6379,
-  enable_offline_queue: false,
-});
+const redisClient = new Redis({ enableOfflineQueue: false });
 
 const rateLimiter = new RateLimiterRedis({
   storeClient: redisClient,
