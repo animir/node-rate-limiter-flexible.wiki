@@ -1,18 +1,17 @@
 # Koa Middleware
 
 ```javascript
-const redis = require('redis');
+const redis = require('ioredis');
 const {RateLimiterRedis} = require('rate-limiter-flexible');
 
-const redisClient = redis.createClient({
+const redisClient = new Redis({
   host: 'redis',
   port: 6379,
-  enable_offline_queue: false,
+  enableOfflineQueue: false,
 });
 
 const rateLimiter = new RateLimiterRedis({
   storeClient: redisClient,
-  useRedisPackage: true,
   keyPrefix: 'middleware',
   points: 10, // 10 requests for ctx.ip
   duration: 1, // per 1 second
