@@ -12,6 +12,7 @@ const redisClient = redis.createClient({
 
 const rateLimiter = new RateLimiterRedis({
   storeClient: redisClient,
+  useRedisPackage: true,
   keyPrefix: 'middleware',
   points: 10, // 10 requests for ctx.ip
   duration: 1, // per 1 second
