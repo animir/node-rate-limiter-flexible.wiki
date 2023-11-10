@@ -73,6 +73,7 @@ const maxConsecutiveFailsByUsername = 5;
 
 const limiterConsecutiveFailsByUsername = new RateLimiterRedis({
   redis: redisClient,
+  useRedisPackage: true,
   keyPrefix: 'login_fail_consecutive_username',
   points: maxConsecutiveFailsByUsername,
   duration: 60 * 60 * 3, // Store number for three hours since first fail
@@ -157,6 +158,7 @@ const maxConsecutiveFailsByUsernameAndIP = 10;
 
 const limiterSlowBruteByIP = new RateLimiterRedis({
   storeClient: redisClient,
+  useRedisPackage: true,
   keyPrefix: 'login_fail_ip_per_day',
   points: maxWrongAttemptsByIPperDay,
   duration: 60 * 60 * 24,
