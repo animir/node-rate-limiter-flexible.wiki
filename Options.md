@@ -34,6 +34,9 @@ Redis
 PostgreSQL
 * [schemaName](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#schemaname)
 
+DynamoDB
+* [dynamoTableOpts](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#dynamotableopts)
+
 # Options
 
 * #### keyPrefix
