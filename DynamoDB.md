@@ -2,6 +2,8 @@
 
 ## Usage
 
+Note, if you want to avoid reaching limits on DynamoDB or paying for extra requests, consider [inMemoryBlockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockonconsumed) option to be set.
+
 ```javascript
 const {DynamoDB} = require('@aws-sdk/client-dynamodb')
 const {RateLimiterDynamo} = require('rate-limiter-flexible')
@@ -51,5 +53,3 @@ createDynamoDbRateLimiter()
   })
 
 ```
-
-If you want to avoid reaching limits on DynamoDB or paying for extra requests, consider [inMemoryBlockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockonconsumed) option to be set.
