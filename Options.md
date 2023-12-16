@@ -126,7 +126,7 @@ to same values as in parent to avoid unexpected behaviour
 
 * #### tableCreated
     `Default: false`
-    For MySQL and PostgreSQL.
+    For MySQL, PostgreSQL and DynamoDB.
 
     Do not create a table for rate limiter, if `tableCreated=true`. `ready` callback in construct can be safely omitted if table already created.
 
