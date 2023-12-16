@@ -188,3 +188,13 @@ to same values as in parent to avoid unexpected behaviour
 * #### schemaName
     By default it connects to `public` or your default schema. Use `schemaName` option to store data in different schema.
 
+### DynamoDB options
+* #### dynamoTableOpts
+    By default it is set to:
+    ```javascript
+    {
+        readCapacityUnits: 25,
+        writeCapacityUnits: 25,
+    }
+    ```
+
