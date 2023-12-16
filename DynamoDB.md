@@ -43,6 +43,12 @@ createDynamoDbRateLimiter()
     rateLimiterDynamo.consume('user-id', 2)
       .then((rateLimiterRes) => {
         console.log(rateLimiterRes)
+        // {
+        // remainingPoints: 2,
+        // msBeforeNext: 987,
+        // consumedPoints: 2,
+        // isFirstInDuration: true
+        // }
       })
       .catch((rateLimiterResOrError) => {
 
