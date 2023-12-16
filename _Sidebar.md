@@ -12,15 +12,16 @@
 * [limiter](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterQueue#migration-from-limiter)
 
 **Limiters:**
-* [BurstyRateLimiter](https://github.com/animir/node-rate-limiter-flexible/wiki/BurstyRateLimiter)
-* [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory)
-* [Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster)
-* [PM2 Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/PM2-cluster)
 * [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis)
-* [Memcached](https://github.com/animir/node-rate-limiter-flexible/wiki/Memcache)
+* [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory)
+* [DynamoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/DynamoDB)
 * [MongoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo) (with [sharding support](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo#mongodb-sharding-options))
 * [PostgreSQL](https://github.com/animir/node-rate-limiter-flexible/wiki/PostgreSQL)
 * [MySQL](https://github.com/animir/node-rate-limiter-flexible/wiki/MySQL)
+* [BurstyRateLimiter](https://github.com/animir/node-rate-limiter-flexible/wiki/BurstyRateLimiter)
+* [Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster)
+* [PM2 Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/PM2-cluster)
+* [Memcached](https://github.com/animir/node-rate-limiter-flexible/wiki/Memcache)
 * [RateLimiterUnion](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterUnion)
 * [RateLimiterQueue](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterQueue)
 
