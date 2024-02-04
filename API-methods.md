@@ -30,6 +30,8 @@ Arguments:
 
     - `customDuration` expire in seconds for **this operation only** overwrites limiter's `duration`. It doesn't work, if key already created.
 
+Alternatively, [penalty](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterpenaltykey-points--1) method can be used to withdraw points. It doesn't throw exceptions when there are not enough points.
+
 ## rateLimiter.get(key)
 
 Get `RateLimiterRes` in current duration. It always returns `RateLimiterRes.isFirstInDuration=false`.
