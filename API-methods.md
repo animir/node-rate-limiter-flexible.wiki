@@ -23,6 +23,8 @@ Returns Promise, which:
 * **rejected** when there is no points to be consumed, where reject reason `rejRes` is `RateLimiterRes` object
 * **rejected** when key is blocked (if block strategy is set up), where reject reason `rejRes` is `RateLimiterRes` object
 
+Alternatively, [penalty](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterpenaltykey-points--1) method can be used to withdraw points. It doesn't throw exceptions when there are not enough points, but resolves with `RateLimiterRes` instead.
+
 Arguments:
 * `key` is usually IP address or some unique string
 * `points` integer number of points consumed. `default: 1`
@@ -30,7 +32,6 @@ Arguments:
 
     - `customDuration` expire in seconds for **this operation only** overwrites limiter's `duration`. It doesn't work, if key already created.
 
-Alternatively, [penalty](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterpenaltykey-points--1) method can be used to withdraw points. It doesn't throw exceptions when there are not enough points.
 
 ## rateLimiter.get(key)
 
