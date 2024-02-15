@@ -15,6 +15,7 @@
 * [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis)
 * [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory)
 * [DynamoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/DynamoDB)
+* [Prisma](https://github.com/animir/node-rate-limiter-flexible/wiki/Prisma)
 * [MongoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo) (with [sharding support](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo#mongodb-sharding-options))
 * [PostgreSQL](https://github.com/animir/node-rate-limiter-flexible/wiki/PostgreSQL)
 * [MySQL](https://github.com/animir/node-rate-limiter-flexible/wiki/MySQL)
