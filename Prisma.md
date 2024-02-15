@@ -72,6 +72,6 @@ model RateLimiterFlexible {
 
     `prisma generate --schema=./schema.prisma`
 
-2. Create table or collections with
+2. Create tables or collections with
 
-    `prisma db push --schema=./src/schema.prisma`
+    `prisma db push --schema=./schema.prisma`
