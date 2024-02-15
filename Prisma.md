@@ -18,7 +18,7 @@ const rateLimiter = new RateLimiterPrisma({
 
 async function rateLimit(userId) {
   try {
-    const rlRes = await rateLimiter.consume('user_id', 1) // consume 1 point
+    const rlRes = await rateLimiter.consume(userId, 1) // consume 1 point
     console.log(rlRes)
         // {
         // remainingPoints: 2,
