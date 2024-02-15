@@ -22,8 +22,8 @@ async function rateLimit(userId) {
     console.log(rlRes)
         // {
         // remainingPoints: 2,
-        // msBeforeNext: 987,
-        // consumedPoints: 2,
+        // msBeforeNext: 4976,
+        // consumedPoints: 1,
         // isFirstInDuration: true
         // }
   } catch (rejRes) {
