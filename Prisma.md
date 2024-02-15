@@ -15,6 +15,8 @@ const rateLimiter = new RateLimiterPrisma({
   points: 3, // Number of points
   duration: 5, // Per second(s)
 })
+
+const rlRes = await rateLimiter.consume('user_id', 1) // consume 1 point
 ```
 
 The full documentation is on [Wiki](https://github.com/animir/node-rate-limiter-flexible/wiki).
