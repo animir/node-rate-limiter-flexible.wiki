@@ -1,4 +1,4 @@
-You can change any option in runtime, e.g. `rateLimiter.points = 50` will change number of allowed points. `rateLimiter.duration = 5` won't change already created keys, but will affect all new keys.
+You can change any option in runtime, e.g. `rateLimiter.points = 50` will change number of allowed points. `rateLimiter.duration = 5` won't change already created keys, but it will affect all new keys.
 
 * [points](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#points)
 * [duration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#duration)
