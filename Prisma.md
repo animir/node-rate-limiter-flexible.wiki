@@ -16,7 +16,32 @@ const rateLimiter = new RateLimiterPrisma({
   duration: 5, // Per second(s)
 })
 
-const rlRes = await rateLimiter.consume('user_id', 1) // consume 1 point
+async function rateLimit(userId) {
+  try {
+    const rlRes = await rateLimiter.consume('user_id', 1) // consume 1 point
+    console.log(rlRes)
+        // {
+        // remainingPoints: 2,
+        // msBeforeNext: 987,
+        // consumedPoints: 2,
+        // isFirstInDuration: true
+        // }
+  } catch (rejRes) {
+    if (rejRes instanceof Error) {
+      // Some error
+      // It never happens if `insuranceLimiter` is configured
+    } else {
+      // If there is no error, rateLimiterPrisma promise is rejected with number of ms before next request allowed
+      // For example, in express.js you could set headers and send 429
+      // const secs = Math.round(rejRes.msBeforeNext / 1000) || 1;
+      // res.set('Retry-After', String(secs));
+      // res.status(429).send('Too Many Requests');
+    }
+
+    throw rejRes
+  }
+}
+
 ```
 
 The full documentation is on [Wiki](https://github.com/animir/node-rate-limiter-flexible/wiki).
