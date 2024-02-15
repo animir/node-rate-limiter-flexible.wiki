@@ -1,7 +1,8 @@
 # RateLimiterPrisma
 
 Tested with Prisma version `^5.8.0`.
-Note, model table should be already created.
+
+Note, model table should be already created before creating `rateLimiter`.
 
 ```typescript
 const http = require('http');
