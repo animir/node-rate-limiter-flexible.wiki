@@ -178,6 +178,10 @@ to same values as in parent to avoid unexpected behaviour
 
     If set to `true` RateLimiterRedis rejects requests immediately when Redis client status is not `ready`. Useful for high traffic applications or / and in combination with [insuranceLimiter](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#insurancelimiter).
 
+* #### customIncrTtlLuaScript
+    Use custom Lua script to make increments.
+    See this [rejected when consume more than maximum points and multiply delay](https://github.com/animir/node-rate-limiter-flexible/blob/master/test/RateLimiterRedis.ioredis.test.js#L62) test for example.
+
 * #### useRedisPackage
     By default it identifies `redis` package correctly, but they changed so much, so you can set `useRedisPackage` option to `true` explicitly if this doesn't work out of the box.
     If set to `true` `storeClient` should be created with `redis` package of version 4+.
