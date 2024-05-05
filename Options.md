@@ -58,14 +58,18 @@ DynamoDB
 * #### duration
     `Default: 1` 
 
-    Number of seconds before consumed points are reset.
+    Number of seconds before consumed points are reset, starting from the time of the first consumed point on a key. Points will be reset every second if the duration is set to 1 second.
 
-    Keys never expire, if `duration` is 0.
+    Points never expire, if `duration` is 0.
 
 * #### blockDuration
     `Default: 0` 
 
-    By default limiter will reset consumed points once current `duration` is over. If `blockDuration` is positive number and consumed more than `points` in current `duration`, store consumed points for `blockDuration` seconds: this will result to any `consume` calls for that key to be rejected.
+
+    If blockDuration is a positive number and more points are consumed than available, the limiter prolongs points lifetime for `blockDuration` seconds. It rejects further consume calls for that key during this blockDuration time.
+
+    This feature can be used to stop malicious activities for an extended period.
+
 
 * #### storeClient
     `Required for Redis, Memcached, MongoDB, MySQL, PostgreSQL, etc` 
