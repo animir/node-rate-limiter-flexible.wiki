@@ -30,7 +30,7 @@ Arguments:
 * `points` integer number of points consumed. `default: 1`
 * `options` is object with additional settings:
 
-    - `customDuration` expire in seconds for **this operation only** overwrites limiter's `duration`. It doesn't work, if key already created.
+    - `customDuration` set custom `duration` for specific `key`. `customDuration` works only for new consume calls in the time window. It can not overwrite already existing keys. If limiter's duration is 5 seconds and key `user1` had a call in the beginning of time window without `customDuration` the second consume call won't overwrite it until key `user1` expires in 5 seconds.
 
 
 ## rateLimiter.get(key)
