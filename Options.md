@@ -37,6 +37,7 @@ PostgreSQL
 
 DynamoDB
 * [dynamoTableOpts](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#dynamotableopts)
+* [ttlSet](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#ttlset)
 
 # Options
 
