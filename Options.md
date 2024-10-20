@@ -210,3 +210,7 @@ to same values as in parent to avoid unexpected behaviour
     }
     ```
 
+* #### ttlSet
+    `Default: false` 
+    
+    Set `ttlSet` option to `true` to skip TTL request during limiter instantiation. This could be useful in serverless environment.
