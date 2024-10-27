@@ -58,7 +58,7 @@ Redis client should be created with offline queue switched off when:
 ## redis package
 
 Set [useRedisPackage](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#useredispackage) flag to true, if your package is the `redis` package of version 4+.
-Note, there are some bugs in `rate-limiter-flexible` if you use `redis` of version 3 or lower. You can try and set [useRedis3AndLowerPackage](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#useredis3andlowerpackage). Fixes are most welcomed. If you don't want to fix it, use `rate-limiter-flexible` version 2.
+Note, `RateLimiterRedis` doesn't work in Cluster mode with the `node-redis` library of v4.7.0. Check [this issue](https://github.com/redis/node-redis/issues/2811) for context.
 
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
