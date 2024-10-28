@@ -5,6 +5,8 @@ Redis >=2.6.12
 ## Usage
 It works with `ioredis` by default.
 
+`RateLimiterRedis` requires the next permissions on Redis: `+@read +@write +EVAL +EVALSHA`.
+
 ```javascript
 const Redis = require('ioredis');
 const redisClient = new Redis({ enableOfflineQueue: false });
