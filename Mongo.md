@@ -8,6 +8,8 @@ RateLimiterMongo creates unique collection for each rate limiter `keyPrefix`.
 
 It supports `mongodb` native and `mongoose` packages.
 
+Important note: RateLimiterMongo requires an established connection to MongoDB. It can not be used before a connection is established. Please, follow the examples below.
+
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
 ```javascript
