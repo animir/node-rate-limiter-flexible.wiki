@@ -85,7 +85,7 @@ rateLimiterMongo.consume(remoteAddress, 2) // consume 2 points
 ## Connection to Mongo and errors
 
 Connection to Mongo takes milliseconds, so any method of rate limiter is rejected with Error, until connection established.
-Your server should start after a connection is established. Alternatively, `insuranceLimiter` can be setup to avoid errors, but all changes won't be written from `insuranceLimiter` to `RateLimiterMongo` when connection established
+Rate limiter can be used only after a connection is established. Alternatively, `insuranceLimiter` can be setup to avoid errors, but all changes won't be written from `insuranceLimiter` to `RateLimiterMongo` when connection established
 
 ### Note about Buffering in mongoose
 
