@@ -3,7 +3,7 @@
 ## Usage
 
 ```javascript
-const { RateLimiterRedis } = require('rate-limiter-flexible')
+const { RateLimiterValkey } = require('rate-limiter-flexible')
 const Valkey = require('iovalkey')
 const valkeyClient = new Valkey({
       port: 8080,
