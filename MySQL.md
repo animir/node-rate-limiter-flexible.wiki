@@ -15,7 +15,7 @@ To change the database name set option `dbName`.
 `RateLimiterMySQL` throws error on limiter creation, if database or table can NOT be created.
 
 MySQL connections typically take milliseconds to establish. During this connection period, any rate limiter method calls will be rejected with an Error until the connection is fully established.
-For proper error handling, we recommend providing a ready callback as the second parameter when creating a new instance: new RateLimiterMySQL(opts, ready). This callback allows you to handle any errors that occur during database or table creation for rate limiters (see example below).
+For proper error handling, we recommend providing a ready callback as the second parameter when creating a new instance: new `RateLimiterMySQL(opts, ready)`. This callback allows you to handle any errors that occur during database or table creation for rate limiters (see example below).
 The ready callback is optional if your process automatically terminates on unhandled errors.
 
 ### Cleaning up expired data
