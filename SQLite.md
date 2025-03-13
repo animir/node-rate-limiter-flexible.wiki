@@ -18,5 +18,5 @@ const rateLimiter = new RateLimiterSQLite(opts)
 
 ### Async SQLite table creation
 
-SQLite connections typically take milliseconds to establish. Any rate limiter method calls will be rejected with an Error during this connection period until the connection is fully established.
+SQLite requires a rate limiter table be created before the limiter instance can be used.
 You can provide a callback as the second constructor parameter when creating a new instance: `new RateLimiterMySQL(opts, ready)`. Once the table is created the `ready` callback will be called. Alternatively, you can create a table for rate limiter before limiter initialization, then set `tableCreated` rate limiter option to `true`.
