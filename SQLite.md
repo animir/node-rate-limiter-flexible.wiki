@@ -23,7 +23,7 @@ rateLimiter.consume(userEmail, 2)
 
 ```
 
-Read more on [rateLimiterRes object description](https://github.com/animir/node-rate-limiter-flexible?tab=readme-ov-file#ratelimiterres-object).
+Check [rateLimiterRes](https://github.com/animir/node-rate-limiter-flexible?tab=readme-ov-file#ratelimiterres-object) object description.
 
 ### Async SQLite table creation
 
