@@ -89,13 +89,10 @@ DynamoDB
 * #### inMemoryBlockDuration
     `Default: 0`
 
-    For Redis, Memcached, MongoDB, MySQL, PostgreSQL, etc.
-
     Block key for `inMemoryBlockDuration` seconds, if `inMemoryBlockOnConsumed` or more points are consumed. Set it the same as `blockDuration` option for distributed application to have consistent result on all processes.
 
 * #### insuranceLimiter
     `Default: undefined` 
-    For Redis, Memcached, MongoDB, MySQL, PostgreSQL.
 
     Instance of RateLimiterAbstract extended object to store limits, 
 when database comes up with any error. 
@@ -125,20 +122,20 @@ to same values as in parent to avoid unexpected behaviour
 * #### tableName
     `Default: equals to 'keyPrefix' option`
     
-    For MongoDB, MySQL, PostgreSQL. 
+    For MongoDB, MySQL, PostgreSQL, SQLite. 
 
     By default, limiter creates a table for each unique `keyPrefix`. 
 `tableName` option sets table/collection name where values should be stored.
 
 * #### tableCreated
     `Default: false`
-    For MySQL, PostgreSQL and DynamoDB.
+    For MySQL, PostgreSQL, SQLite, and DynamoDB.
 
     Do not create a table for rate limiter, if `tableCreated=true`. `ready` callback in construct can be safely omitted if table already created.
 
 * #### clearExpiredByTimeout
     `Default: true`
-    For MySQL and PostgreSQL.
+    For MySQL, SQLite, and PostgreSQL.
 
     Rate limiter deletes data expired more than 1 hour ago every 5 minutes.
 
