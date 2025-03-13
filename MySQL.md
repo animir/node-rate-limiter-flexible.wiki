@@ -57,10 +57,10 @@ const ready = (err) => {
 const rateLimiter = new RateLimiterMySQL(opts, ready);
 rateLimiter.consume(key)
   .then((rateLimiterRes) => {
-    // Allowed
+    // 1 points consumed
   })
   .catch((rej) => {
-    // Blocked
+    // there are no more points
   });
 ```
 
