@@ -2,9 +2,9 @@
 
 It supports `mysql2`, `mysql`, `sequilize` and `knex`.
 
-**Note**: It takes 50-150 ms per request on more than 1000 concurrent requests per second
+**Note**: It takes 50-150 ms per request on more than 1000 concurrent requests per second. Be careful, when using in applications with high traffic.
 
-By default, RateLimiterMySQL creates `rtlmtrflx` database and separate table by `keyPrefix` for every limiter.
+By default, RateLimiterMySQL creates `rtlmtrflx` database and a new table by `keyPrefix` for every limiter.
 
 To change database name set option `dbName`.
 
@@ -14,11 +14,9 @@ All limits are stored in one table if `tableName` option is set.
 
 Rows expired more than an hour ago are removed every 5 minutes by `setTimeout`. Note, call `rateLimiter.clearExpired(Date.now() - 3600000)` manually to remove expired rows in AWS Lambda or GCP function.
 
-Connection to MySQL takes milliseconds, so any method of rate limiter is rejected with Error, until connection is established
-
-It is recommended to provide `ready` callback as the second option of ` new RateLimiterMySQL(opts, ready)` 
-to react on errors during creating database or table(s) for rate limiters. See example below.
-`ready` callback can be omitted, if process is terminated on unhandled errors.
+MySQL connections typically take milliseconds to establish. During this connection period, any rate limiter method calls will be rejected with an Error until the connection is fully established.
+For proper error handling, we recommend providing a ready callback as the second parameter when creating a new instance: new RateLimiterMySQL(opts, ready). This callback allows you to handle any errors that occur during database or table creation for rate limiters (see example below).
+The ready callback is optional if your process automatically terminates on unhandled errors.
 
 ## Usage
 
@@ -45,13 +43,13 @@ const opts = {
 
 const ready = (err) => {
   if (err) {
-   // log or/and process exit 
+    // some error happened during database or table creation 
   } else {
-    // db and table checked/created
+    // db and table checked or created. limiter can be used now
   }
 };
 
-// if second parameter is not a function or not provided, it may throw unhandled error on creation db or table
+// if second parameter is not a function or not provided, it may throw unhandled error on database or table creation
 const rateLimiter = new RateLimiterMySQL(opts, ready);
 rateLimiter.consume(key)
   .then((rateLimiterRes) => {
@@ -65,7 +63,7 @@ rateLimiter.consume(key)
 ### Sequelize and Knex support
 
 It gets internal connection from Sequelize or Knex to make raw queries.
-Connection is released after any query or transaction, so workflow is clean.
+After making query, the connection is released.
 
 ```javascript
 const rateLimiter = new RateLimiterMySQL({
