@@ -13,8 +13,17 @@ const opts = {
 };
 
 const rateLimiter = new RateLimiterSQLite(opts)
+rateLimiter.consume(userEmail, 2)
+  .then((rateLimiterRes) => {
+    // 2 points consumed
+  })
+  .catch((rej) => {
+    // there are no more points to consume
+  });
 
 ```
+
+Read more on [rateLimiterRes object description](https://github.com/animir/node-rate-limiter-flexible?tab=readme-ov-file#ratelimiterres-object).
 
 ### Async SQLite table creation
 
