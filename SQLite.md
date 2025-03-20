@@ -1,7 +1,6 @@
 # RateLimiterSQLite
 
-It supports `sqlite3`, `better-sqlite3` and `knex`.
-set [storeType](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#storetype) option to make it work with `better-sqlite3` or `knex`.
+It supports `sqlite3`, `better-sqlite3` and `knex`. Set [storeType](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#storetype) option to make it work with `better-sqlite3` or `knex`.
 
 ```js
 const sqlite3 = require('sqlite3').verbose();
