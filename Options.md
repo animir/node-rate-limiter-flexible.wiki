@@ -105,11 +105,9 @@ to same values as in parent to avoid unexpected behaviour
 ## Specific options
 
 * #### storeType
-    `Default: storeClient.constructor.name`
+    For MySQL and PostgreSQL it is required only for Knex and have to be set to 'knex'.
+    For SQLite limiter it should be set if you use `better-sqlite3` or `knex` packages, defaulting to `sqlite3`.
 
-    For MySQL and PostgreSQL.
-
-    It is required only for Knex and have to be set to 'knex'
 
 * #### dbName
     `Default for MySQL: 'rtlmtrflx'`
