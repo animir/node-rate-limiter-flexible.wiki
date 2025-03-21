@@ -3,7 +3,7 @@
 ## Usage
 
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
-```
+```js
   const Memcached = require('memcached');
   const memcached = new Memcached('127.0.0.1:11211');
   const {RateLimiterMemcache} = require('rate-limiter-flexible');
