@@ -16,6 +16,7 @@ Promisified rate limiter, brute-force and DDoS protection suitable for distribut
 * [limiter](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterQueue#migration-from-limiter)
 
 **Limiters:**
+* [Valkey Glide](https://github.com/animir/node-rate-limiter-flexible/wiki/Valkey-Glide)
 * [IoValkey](https://github.com/animir/node-rate-limiter-flexible/wiki/IoValkey)
 * [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis)
 * [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory)
