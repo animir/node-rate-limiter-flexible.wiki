@@ -1,5 +1,5 @@
 # RateLimiterValkey
-
+Rate limiting with [iovalkey](https://www.npmjs.com/package/iovalkey)
 ## Usage
 
 ```javascript
