@@ -11,12 +11,12 @@
 * [ExpressBrute](https://github.com/animir/node-rate-limiter-flexible/wiki/ExpressBrute-migration)
 * [limiter](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterQueue#migration-from-limiter)
 
-**Limiters:**
+**Limiters:*** 
+* [IoValkey](https://github.com/animir/node-rate-limiter-flexible/wiki/IoValkey)
 * [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis)
 * [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory)
 * [DynamoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/DynamoDB)
 * [Prisma](https://github.com/animir/node-rate-limiter-flexible/wiki/Prisma)
-* [IoValkey](https://github.com/animir/node-rate-limiter-flexible/wiki/IoValkey)
 * [MongoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo) (with [sharding support](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo#mongodb-sharding-options))
 * [PostgreSQL](https://github.com/animir/node-rate-limiter-flexible/wiki/PostgreSQL)
 * [MySQL](https://github.com/animir/node-rate-limiter-flexible/wiki/MySQL)
