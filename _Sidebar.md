@@ -11,7 +11,7 @@
 * [ExpressBrute](https://github.com/animir/node-rate-limiter-flexible/wiki/ExpressBrute-migration)
 * [limiter](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterQueue#migration-from-limiter)
 
-**Limiters:*** 
+**Limiters:** 
 * [Valkey Glide](https://github.com/animir/node-rate-limiter-flexible/wiki/Valkey-Glide)
 * [IoValkey](https://github.com/animir/node-rate-limiter-flexible/wiki/IoValkey)
 * [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis)
