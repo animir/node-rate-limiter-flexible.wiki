@@ -21,6 +21,7 @@ Promisified rate limiter, brute-force and DDoS protection suitable for distribut
 * [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis)
 * [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory)
 * [DynamoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/DynamoDB)
+* [Etcd](https://github.com/animir/node-rate-limiter-flexible/wiki/Etcd)
 * [Prisma](https://github.com/animir/node-rate-limiter-flexible/wiki/Prisma)
 * [MongoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo) (with [sharding support](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo#mongodb-sharding-options))
 * [Postgres](https://github.com/animir/node-rate-limiter-flexible/wiki/PostgreSQL)
