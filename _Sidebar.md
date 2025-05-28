@@ -36,6 +36,7 @@
 **Knowledge base:**
 * [Block Strategy in memory](https://github.com/animir/node-rate-limiter-flexible/wiki/In-memory-Block-Strategy)
 * [Insurance Strategy](https://github.com/animir/node-rate-limiter-flexible/wiki/Insurance-Strategy)
+* [Periodic sync to reduce number of requests](https://github.com/animir/node-rate-limiter-flexible/wiki/Consume-with-periodic-sync-to-reduce-number-of-requests)
 * [Comparative benchmarks](https://github.com/animir/node-rate-limiter-flexible/wiki/Comparative-benchmarks)
 * [Smooth out traffic peaks](https://github.com/animir/node-rate-limiter-flexible/wiki/Smooth-out-traffic-peaks)
 * [Usage example](https://github.com/animir/node-rate-limiter-flexible/wiki/Overall-example)
