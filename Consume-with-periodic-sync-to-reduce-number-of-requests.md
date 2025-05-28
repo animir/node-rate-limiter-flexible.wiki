@@ -23,7 +23,7 @@ async function consumeWithPeriodicSync(key, syncEveryNRequests = 10) {
   if (memoryRes.consumedPoints % syncEveryNRequests === 0) {
     let redisRes;
     try {
-      redisRes = await rateLimiterRedis.consume(key, sync_threshold);
+      redisRes = await rateLimiterRedis.consume(key, syncEveryNRequests);
     } catch (error) {
       if (!(error instanceof Error)) {
         // If it's not some Redis error (ref: https://github.com/animir/node-rate-limiter-flexible/wiki/Redis#usage)
