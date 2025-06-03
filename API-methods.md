@@ -110,3 +110,16 @@ Delete all in memory blocked keys. A key may be blocked in memory to avoid extra
 ## rateLimiter.getKey(key)
 
 Returns internal key prefixed with `keyPrefix` option as it is saved in store.
+
+## RateLimiterRes object
+Current duration is the time window between 0 and the number of seconds set with [duration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#duration) option.
+Every N seconds points are reset to 0.
+
+```js
+{
+    msBeforeNext: 250, // Number of milliseconds before next action can be done
+    remainingPoints: 0, // Number of remaining points in current duration 
+    consumedPoints: 5, // Number of consumed points in current duration 
+    isFirstInDuration: false, // It is set to true the first time points are consumed after the previous duration reset.
+}
+```
