@@ -86,7 +86,7 @@ Block `key` by setting consumed points to `points + 1` for `secDuration` seconds
 
 It force updates expire, if there is already `key`.
 
-Blocked key never expires, if `secDuration` is 0. Note, that calling `consume` function for the blocked `key` may overwrite the duration.
+Blocked key never expires, if `secDuration` is 0. Note, that calling `consume` function for the blocked `key` may overwrite the duration. It depends on a particular limiter implementation.
 
 If you need to delete a key blocked forever, use [delete](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterdeletekey) function.
 
