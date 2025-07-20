@@ -19,7 +19,7 @@ const limiterFlexible = new RateLimiterMemory({
 });
 
 const limiterQueue = new RateLimiterQueue(limiterFlexible, {
-  maxQueueSize: 100,
+  maxQueueSize: 100, // Default is `4294967295` (2 ^ 32 - 1)
 });
 
 const app = express();
