@@ -55,6 +55,10 @@ In the above example, there is `RateLimiterMemory` instance created with 2 `poin
 
 ```javascript
 const RateLimiterQueueError = require('rate-limiter-flexible/lib/component/RateLimiterQueueError')
+
+// or in ES6 or TS
+
+import RateLimiterQueueError from 'rate-limiter-flexible/lib/component/RateLimiterQueueError'
 ```
 ### getTokensRemaining
 
@@ -83,7 +87,7 @@ Advantages in comparison:
 
 Example of migration:
 
-```
+```js
 var RateLimiter = require('limiter').RateLimiter;
 var limiter = new RateLimiter(150, 'hour');
 limiter.removeTokens(1, function(err, remainingRequests) {
