@@ -13,8 +13,6 @@ You can change any option in runtime, e.g. `rateLimiter.points = 50` will change
 * [tableName](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#tablename)
 * [tableCreated](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#tablecreated)
 * [clearExpiredByTimeout](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#clearexpiredbytimeout)
-
-Cut off load picks:
 * [execEvenly](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#execevenly)
 * [execEvenlyMinDelayMs](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#execevenlymindelayms)
 
@@ -38,6 +36,9 @@ PostgreSQL
 DynamoDB
 * [dynamoTableOpts](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#dynamotableopts)
 * [ttlSet](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#ttlset)
+
+Drizzle
+* [schema](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#schema)
 
 # Options
 
