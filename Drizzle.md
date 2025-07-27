@@ -4,7 +4,7 @@ It was tested with PostgreSQL.
 
 ## Usage
 
-1. Create schema.js
+1. Create schema.js in drizzle directory.
 ```javascript
 // schema.js
 import {pgTable, text, integer, timestamp} from "drizzle-orm/pg-core"
@@ -16,7 +16,7 @@ export const rateLimiterFlexibleSchema = pgTable('RateLimiterFlexible', {
 })
 ```
 
-2. Create drizzle.config.js
+2. Create drizzle.config.js in drizzle directory.
 ```javascript
 // drizzle.config.js
 import { defineConfig } from 'drizzle-kit'
@@ -31,7 +31,7 @@ export default defineConfig({
 })
 ```
 
-3. Run `npx drizzle-kit push`.
+3. Run `npx drizzle-kit push` from drizzle directory.
 
 4. Use this code in your app.
 
