@@ -7,7 +7,7 @@ It was tested with PostgreSQL.
 1. Create schema.js
 ```javascript
 // schema.js
-const {pgTable, text, integer, timestamp} = require("drizzle-orm/pg-core")
+import {pgTable, text, integer, timestamp} from "drizzle-orm/pg-core"
 
 export const rateLimiterFlexibleSchema = pgTable('RateLimiterFlexible', {
   key: text('key').primaryKey(),
