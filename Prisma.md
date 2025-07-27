@@ -32,7 +32,8 @@ async function rateLimit(userId) {
       // Some error
       // It never happens if `insuranceLimiter` is configured
     } else {
-      // If there is no error, rateLimiterPrisma promise is rejected with number of ms before next request allowed
+      // If there is no error, rejRes promise is rejected with number of ms before next request allowed
+      // 
       // For example, in express.js you could set headers and send 429
       // const secs = Math.round(rejRes.msBeforeNext / 1000) || 1;
       // res.set('Retry-After', String(secs));
