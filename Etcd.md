@@ -21,7 +21,7 @@ The `RateLimiterEtcd` class instead implements the `_upsert` method by using a c
 ```Javascript
 const { Etcd3 } = require('etcd3');
 
-const RateLimiterEtcd = require('../lib/RateLimiterEtcd');
+const { RateLimiterEtcd } = require('rate-limiter-flexible');
 
 // First create the store client.
 const etcdClient = new Etcd3({
