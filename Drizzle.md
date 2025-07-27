@@ -38,7 +38,6 @@ export default defineConfig({
 ```javascript
 const { drizzle } = require("drizzle-orm/node-postgres")
 const { RateLimiterDrizzle } = require('rate-limiter-flexible')
-const { pgTable, text, integer, timestamp } = require('drizzle-orm/pg-core')
 const { rateLimiterFlexibleSchema } = require('./drizzle/schema')
 
 const db = drizzle("postgres://root:secret@127.0.0.1:5432")
