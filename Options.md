@@ -213,3 +213,17 @@ to same values as in parent to avoid unexpected behaviour
     `Default: false` 
     
     By default RateLimiterDynamo requests DynamoDB to check TTL settings. You can set `ttlSet` option to `true` to skip TTL requests during limiter instantiation. This could be useful in a serverless environment.
+
+### Drizzle options
+* #### schema
+    Required.
+
+    Example:
+
+```javascript
+const rateLimiterFlexible = pgTable('RateLimiterFlexible', {
+  key: text('key').primaryKey(),
+  points: integer('points').notNull(),
+  expire: timestamp('expire'),
+})
+```    
