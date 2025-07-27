@@ -39,12 +39,7 @@ export default defineConfig({
 const { drizzle } = require("drizzle-orm/node-postgres")
 const { RateLimiterDrizzle } = require('rate-limiter-flexible')
 const { pgTable, text, integer, timestamp } = require('drizzle-orm/pg-core')
-
-const rateLimiterFlexibleSchema = pgTable('RateLimiterFlexible', {
-  key: text('key').primaryKey(),
-  points: integer('points').notNull(),
-  expire: timestamp('expire'),
-})
+const { rateLimiterFlexibleSchema } = require('./drizzle/schema')
 
 const db = drizzle("postgres://root:secret@127.0.0.1:5432")
 
