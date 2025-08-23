@@ -38,6 +38,8 @@ export class CustomRateLimiter implements RateLimiter {
 2. Then when creating the client, you can create a new instance of the AdaptiveRetryStrategy and pass in the rate limiter:
 
 ```js
+import { RateLimiterMemory } from 'rate-limiter-flexible';
+
 const client = new MediaConnectClient({
     retryStrategy: new AdaptiveRetryStrategy(async () => 10, {
         rateLimiter: new CustomRateLimiter(new RateLimiterMemory({
