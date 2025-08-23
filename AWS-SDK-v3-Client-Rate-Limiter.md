@@ -50,4 +50,4 @@ const client = new MediaConnectClient({
 })
 ```
 
-Obviously, a memory based rate limiter is not a good idea for production, using a database rate-limiter, like [RateLimiterDrizzle](https://github.com/animir/node-rate-limiter-flexible/wiki/Drizzle), is a better idea.
+Obviously, a memory based rate limiter is not a good idea for production, using a database rate-limiter, like [RateLimiterDrizzle](https://github.com/animir/node-rate-limiter-flexible/wiki/Drizzle) or [RateLimiterValkey](https://github.com/animir/node-rate-limiter-flexible/wiki/IoValkey), is a better idea.
