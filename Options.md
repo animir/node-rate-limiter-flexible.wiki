@@ -168,6 +168,19 @@ to same values as in parent to avoid unexpected behaviour
 
     Object which is used to create combined index by `{...indexKeyPrefix, key: 1}` attributes.
 
+* #### disableIndexesCreation
+    `Default: false`
+
+    Disable indexes creation that are created by default on limiter creation. Call async `createIndexes` manually.
+
+    ```js
+    const limiter = new RateLimiterMongo({
+        storeClient: mongoClient,
+        disableIndexesCreation: true
+    });
+    await limiter.createIndexes();
+    ```
+
 ### Options specific to Cluster
 
 * #### timeoutMs
