@@ -20,6 +20,7 @@ Specific:
 
 Mongo
 * [indexKeyPrefix](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#indexkeyprefix)
+* [disableIndexesCreation](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#disableindexescreation)
 
 Nodejs Cluster
 * [timeoutMs](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#timeoutms)
