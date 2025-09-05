@@ -172,7 +172,7 @@ to same values as in parent to avoid unexpected behaviour
 * #### disableIndexesCreation
     `Default: false`
 
-    Disable indexes creation that are created by default on limiter creation. Call async `createIndexes` manually.
+    Disable indexes creation that are created by default on limiter creation. Call async `createIndexes` manually. Note, without indexes no limiter would work properly.
 
     ```js
     const limiter = new RateLimiterMongo({
