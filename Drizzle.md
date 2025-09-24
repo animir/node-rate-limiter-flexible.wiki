@@ -79,3 +79,13 @@ async function rateLimit(userId) {
 ```
 
 Instead of userId any identifier like email or IP address can be used.
+
+## Non-atomic
+
+It is ideal for protection from DDoS attacks.
+Replace RateLimiterDrizzle with RateLimiterDrizzleNonAtomic.
+Everything else works the same as in atomic limiter.
+
+```js
+const { RateLimiterDrizzleNonAtomic } = require('rate-limiter-flexible')
+```
