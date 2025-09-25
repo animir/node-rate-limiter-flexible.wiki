@@ -51,15 +51,10 @@ In the above example, there is `RateLimiterMemory` instance created with 2 `poin
 2. `removeTokens` can be also rejected with `RateLimiterQueueError`, if application tries to remove more tokens than allowed per interval.
 3. If you use one of store limiter like [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis), [MongoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo) or any other, it may be rejected with error from store.
 
-`RateLimiterQueueError` can be imported directly from components of `rate-limiter-flexible` like:
-
 ```javascript
-const RateLimiterQueueError = require('rate-limiter-flexible/lib/component/RateLimiterQueueError')
-
-// or in ES6 or TS
-
-import RateLimiterQueueError from 'rate-limiter-flexible/lib/component/RateLimiterQueueError'
+import { RateLimiterQueueError } from 'rate-limiter-flexible'
 ```
+
 ### getTokensRemaining
 
 ```javascript
