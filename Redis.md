@@ -111,6 +111,18 @@ rateLimiterRedis.consume(remoteAddress)
 
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
+## IPv4 vs IPv6
+
+Both addreses types can be used as keys. However, IPv6 parts are separated with colons (`:`).
+
+Redis monitor tools like Redis Insight display IPv6 keys as a tree.
+
+If you're going to manually check IPv6 addresses in Redis the advice is to replace `:` with `_`.
+
+```js
+rateLimiter.consume(ip.replaceAll(":", "_"))
+```
+
 ## Get all keys example
 
 ```javascript
@@ -153,6 +165,3 @@ Statistics        Avg      Stdev        Max
   HTTP codes:
     1xx - 0, 2xx - 53556, 3xx - 0, 4xx - 6417, 5xx - 0
 ```
-## Heap snapshot statistic on high traffic
-
-![Heap snapshot Redis](https://github.com/animir/node-rate-limiter-flexible/blob/master/img/heap-redis.png)
