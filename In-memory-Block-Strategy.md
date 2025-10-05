@@ -8,7 +8,9 @@ It can be activated with setup [inMemoryBlockOnConsumed](https://github.com/anim
 If some actions consume `inMemoryBlockOnConsumed` points, a limiter starts using **current process memory** for blocking keys. Note, it works for [consume](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterconsumekey-points--1-options--) method only, all other methods still request store.
 
 In-memory Block Strategy can be used against DDoS attacks.
-We don't want latency to become 3, 5 or more seconds.
+Note, the most stable protection should be implemented on the infrastructure level.
+
+If you don't have resources for that use Block Strategy.
 Any limiter storage like Redis or Mongo provides in-memory block strategy to avoid too many requests to Storage.
 
 Note, block in memory feature slightly postpones the moment of key is unblocked in memory. It depends on latency between your application and your store and overall Event Loop load. This inaccuracy is insignificant, since it usually takes a couple of milliseconds between result from store and block in memory event.
