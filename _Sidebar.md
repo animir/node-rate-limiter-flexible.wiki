@@ -33,6 +33,7 @@
 **Wrappers:**
 * [AWS SDK v3 Client Rate Limiter](https://github.com/animir/node-rate-limiter-flexible/wiki/AWS-SDK-v3-Client-Rate-Limiter)
 * [RLWrapperBlackAndWhite](https://github.com/animir/node-rate-limiter-flexible/wiki/Black-and-White-lists) Black and White lists
+* [RLWrapperTimeouts](https://github.com/animir/node-rate-limiter-flexible/wiki/RLWrapperTimeouts) Timeouts
 
 **Knowledge base:**
 * [Block Strategy in memory](https://github.com/animir/node-rate-limiter-flexible/wiki/In-memory-Block-Strategy)
