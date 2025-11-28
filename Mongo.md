@@ -1,6 +1,6 @@
 # RateLimiterMongo
 
-MongoDB >=3.2
+MongoDB >=3.6.7
 
 ## Usage
 
