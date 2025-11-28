@@ -127,10 +127,6 @@ Statistics        Avg      Stdev        Max
     1xx - 0, 2xx - 15000, 3xx - 0, 4xx - 45014, 5xx - 0
 ```
 
-## Heap snapshot statistic
-
-![Heap snapshot mongo](https://github.com/animir/node-rate-limiter-flexible/blob/master/img/heap-mongo.png)
-
 # Advanced features
 
 ## MongoDB Sharding options
