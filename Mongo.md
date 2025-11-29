@@ -1,6 +1,10 @@
 # RateLimiterMongo
 
-MongoDB >=4
+MongoDB Server >=4
+
+Native Driver >=4
+
+Mongoose >=5.2.0
 
 ## Usage
 
