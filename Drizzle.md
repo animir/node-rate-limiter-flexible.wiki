@@ -82,7 +82,7 @@ Instead of userId any identifier like email or IP address can be used.
 
 ## Non-atomic
 
-It doesn't guarantee precise events count under race conditions, but much faster than atomic limiter. Ideal for protection against DDoS attacks.
+It doesn't guarantee precise events count under race conditions, but much faster than atomic limiter. Ideal for protection against DoS attacks.
 
 Replace RateLimiterDrizzle with RateLimiterDrizzleNonAtomic.
 Everything else works the same as in atomic limiter.
