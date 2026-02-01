@@ -7,6 +7,8 @@ It works with `ioredis` by default.
 
 `RateLimiterRedis` requires the next permissions on Redis: `+@read +@write +EVAL +EVALSHA`.
 
+`RateLimiterRedisNonAtomic` is non atomic implementation, subject to race conditions, but much faster than atomic upserts.
+
 ```javascript
 const Redis = require('ioredis');
 const redisClient = new Redis({ enableOfflineQueue: false });
@@ -110,6 +112,13 @@ rateLimiterRedis.consume(remoteAddress)
 ```
 
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
+
+## Non-atomic
+
+It doesn't guarantee precise events count under race conditions, but much faster than atomic limiter. Ideal for protection against DoS attacks.
+
+Replace RateLimiterRedis with RateLimiterRedisNonAtomic.
+Everything else works the same as in atomic limiter.
 
 ## IPv4 vs IPv6
 
