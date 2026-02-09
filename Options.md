@@ -86,7 +86,7 @@ Drizzle
 
     For Redis, Memcached, MongoDB, MySQL, PostgreSQL, etc.
 
-    Can be used against DDoS attacks. In-memory blocking works in **current process memory** and for `consume` method only.
+    Enable it against DoS attacks. In-memory blocking works in **current process memory** and for `consume` method only.
 
     It blocks a key in memory for [msBeforeNext](https://github.com/animir/node-rate-limiter-flexible#ratelimiterres-object) milliseconds from the last consume result, if `inMemoryBlockDuration` is not set. This helps to avoid extra requests. `inMemoryBlockOnConsumed` value is supposed to be equal or more than `points` option. Sometimes it is not necessary to increment counter on store, if all points are consumed already.
 
