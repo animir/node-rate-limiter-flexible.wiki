@@ -58,7 +58,7 @@ Drizzle
 
     Maximum number of points can be consumed over duration. Limiter compares this number with number of consumed points by key to reject or resolve an action.
 
-    Negative value is impossible to set. Default `4` will be set instead.
+    Negative value is impossible to be set. Default `4` will be set instead.
     
     `points` value can be updated anytime, e.g. `rateLimiter.points = 3`. Take a look at [this test case](https://github.com/animir/node-rate-limiter-flexible/blob/master/test/RateLimiterRedis.redis.test.js#L61).
 
