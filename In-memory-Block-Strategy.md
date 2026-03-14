@@ -7,7 +7,7 @@ TL;DR: It makes your limiters at least `7 times` faster.
 It can be activated with setup [inMemoryBlockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockonconsumed) and sometimes with [inMemoryBlockDuration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockduration) options.
 If some actions consume `inMemoryBlockOnConsumed` points, a limiter starts using **current process memory** for blocking keys. Note, it works for [consume](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterconsumekey-points--1-options--) method only, all other methods still request store.
 
-In-memory Block Strategy can be used against DDoS attacks.
+In-memory Block Strategy can be used against DoS attacks.
 Note, the most stable protection can be implemented on the infrastructure level.
 
 If you don't have resources for that use Block Strategy. It will not protect your service from millions requests per second, however, it can protect from hundreds of thousands.
