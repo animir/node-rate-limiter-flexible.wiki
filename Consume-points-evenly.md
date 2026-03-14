@@ -12,7 +12,9 @@ const {RateLimiterMemory} = require('rate-limiter-flexible');
 module.exports = class RateLimiterEven {
     constructor(options = {}, callback) {
         const mainLimiter = new RateLimiterMemory(Object.assign({}, options, {
-            keyPrefix: 'main'
+            keyPrefix: 'main',
+            points: 4,
+            duration: 1,
         }), callback);
 
         const intervalLimiter = new RateLimiterMemory(Object.assign({}, options, {
