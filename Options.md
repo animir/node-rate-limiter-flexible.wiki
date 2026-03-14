@@ -179,6 +179,8 @@ to same values as in parent to avoid unexpected behaviour
     ```js
     const limiter = new RateLimiterMongo({
         storeClient: mongoClient,
+        points: 10,
+        duration: 1,
         disableIndexesCreation: true
     });
     await limiter.createIndexes();
