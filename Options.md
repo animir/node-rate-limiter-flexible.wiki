@@ -54,16 +54,14 @@ Drizzle
      as `keyPrefix` may be used as their name.
 
 * #### points
-    `Default: 4`
+    `Required`. Must be number.
 
     Maximum number of points can be consumed over duration. Limiter compares this number with number of consumed points by key to reject or resolve an action.
-
-    Negative value is impossible to be set. Default `4` will be set instead.
     
     `points` value can be updated anytime, e.g. `rateLimiter.points = 3`. Take a look at [this test case](https://github.com/animir/node-rate-limiter-flexible/blob/master/test/RateLimiterRedis.redis.test.js#L61).
 
 * #### duration
-    `Default: 1` 
+    `Required`. Must be non-negative number >= 0.
 
     Number of seconds before consumed points are reset, starting from the time of the first consumed point on a key. Points will be reset every second if the duration is set to 1 second.
 
