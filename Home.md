@@ -1,6 +1,8 @@
 Welcome to the rate-limiter-flexible wiki!
 
-Promisified rate limiter, brute-force and DDoS protection suitable for distributed high traffic node.js applications.
+Promisified rate limiter, brute-force and DoS protection suitable for distributed high traffic node.js applications.
+
+Read about Flexible Fixed Window algorithm [here](https://github.com/animir/node-rate-limiter-flexible/wiki/Fixed-Window-rate-limiting-algorithm-explained).
 
 **Get started**
 * [Options list](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
