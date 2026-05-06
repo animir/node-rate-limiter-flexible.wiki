@@ -29,7 +29,7 @@ rateLimiter.consume(key, 2) // Consume 2 points
 `RateLimiterMemory` keeps state in the current process, so by default it is lost on restart. Two methods, `dump()` and `restore()`, let you snapshot the state and load it back into a fresh instance.
 That is useful for graceful restarts, blue/green deploys, or saving a snapshot to disk during shutdown.
 
-Apply it when rate limiting can lose some request counts without impacting security or financial integrity.
+Use this when losing up to 1% of requests won’t affect security or finances, such as in overload or DoS protection.
 
 This is a best-effort persistence mechanism, not a replacement for a shared store. If you need state shared across multiple processes in real time, use [Drizzle](https://github.com/animir/node-rate-limiter-flexible/wiki/Drizzle), [Valkey](https://github.com/animir/node-rate-limiter-flexible/wiki/IoValkey), or another distributed limiter.
 
