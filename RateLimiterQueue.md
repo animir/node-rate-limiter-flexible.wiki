@@ -2,7 +2,7 @@
 
 RateLimiterQueue limits number of actions during period of time and queues other to execute the next period.
 
-It uses FIFO (`first in, first out`) queue on single server or distributed environment. It doesn't limit concurrency and it tries to consume as many tokens as possible, if there are waiting requests.
+It uses FIFO (`first in, first out`) queue on single server or distributed environment. It doesn't limit concurrency and it consumes as many tokens as possible, if there are waiting requests.
 
 It strictly respects queue order with [Memory](https://github.com/animir/node-rate-limiter-flexible/wiki/Memory) and [Cluster](https://github.com/animir/node-rate-limiter-flexible/wiki/Cluster) limiters only. Other limiters respect it too, but do not guarantee: some requests may go out of order because of distributed queue.
 
@@ -46,10 +46,25 @@ In the above example, there is `RateLimiterMemory` instance created with 2 `poin
 
 `maxQueueSize` option is set to 100. Default value is `4294967295` (2 ^ 32 - 1)
 
+### Expiring requests in the queue
+
+```js
+const queue = new RateLimiterQueue(limiter)
+// reject this request if it hasn't started processing by the given Unix time (seconds)
+await queue.removeTokens(1, 'limiter', nowSeconds + 5)
+```
+
+`expiresUnixAt` sets a deadline as an absolute Unix timestamp in seconds. If the request is still waiting in the queue when that time arrives, it is rejected. If processing starts before the deadline, the request proceeds and may finish either before or after `expiresUnixAt`.
+
+In the example above, the request waits up to 5 seconds for a token. It's rejected only if it's still queued at that point.
+
+Call `removeTokens(tokens, key, expiresUnixAt)` or `removeTokens(tokens, expiresUnixAt)`.
+
 ### When is `removeTokens` method rejected?
 1. If the queue is full and another request tries to remove token(s), `removeTokens` immediately rejected with `RateLimiterQueueError`.
-2. `removeTokens` can be also rejected with `RateLimiterQueueError`, if application tries to remove more tokens than allowed per interval.
-3. If you use one of store limiter like [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis), [MongoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo) or any other, it may be rejected with error from store.
+2. When removeTokens is called with `expiresUnixAt` more than 0 and item was in a queue by that time.
+3. `removeTokens` can be also rejected with `RateLimiterQueueError`, if application tries to remove more tokens than allowed per interval.
+4. If you use one of store limiter like [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis), [MongoDB](https://github.com/animir/node-rate-limiter-flexible/wiki/Mongo) or any other, it may be rejected with error from store.
 
 ```javascript
 import { RateLimiterQueueError } from 'rate-limiter-flexible'
