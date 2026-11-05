@@ -4,6 +4,7 @@ You can change any option in runtime, e.g. `rateLimiter.points = 50` will change
 * [duration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#duration)
 * [keyPrefix](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#keyprefix)
 * [blockDuration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#blockduration)
+* [blockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#blockonconsumed)
 * [storeClient](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#storeclient)
 * [inMemoryBlockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockonconsumed)
 * [inMemoryBlockDuration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#inmemoryblockduration)
@@ -75,6 +76,43 @@ Drizzle
 
     This feature can be used to stop malicious activities for an extended period.
 
+    For store limiters, set [blockOnConsumed](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#blockonconsumed) to start the block later than right after `points` are exceeded.
+
+* #### blockOnConsumed
+    `Default: 0`
+
+    For store limiters like Redis or Valkey. Set number of consumed points at which a key is blocked in storage for `blockDuration` seconds. It works only if `blockDuration` is a positive number. Must be equal to or greater than `points`, otherwise the limiter throws an error.
+
+    By default, a key is blocked as soon as more than `points` are consumed. With `blockOnConsumed`, actions over `points` are rejected, but the counter in storage keeps increasing. The block is set once, when consumed points reach `blockOnConsumed`. Later consume calls don't extend it.
+
+    It is useful when several processes or servers share one store: all of them increment the same counter, and the block in storage applies to all of them. Combine it with `inMemoryBlockOnConsumed` and `inMemoryBlockDuration` to stop sending requests to the store once a key is blocked.
+
+    ```javascript
+    const rateLimiter = new RateLimiterRedis({
+      storeClient: redisClient,
+      points: 10,
+      duration: 10,
+      blockDuration: 60,
+      blockOnConsumed: 15,
+      inMemoryBlockOnConsumed: 15,
+      inMemoryBlockDuration: 30,
+    });
+    ```
+
+    | Consume call | Result |
+    |---|---|
+    | 1-10 | resolved |
+    | 11-14 | rejected, no block, counter keeps increasing in storage |
+    | 15 | rejected, key is blocked in storage for 60 seconds and in current process memory for 30 seconds |
+    | 16+ | rejected, block is not extended |
+
+
+    Notes:
+    * `0` or a value equal to `points` works the same as the default behaviour.
+    * The value is converted to an integer, e.g. `15.9` becomes `15`.
+    * If `inMemoryBlockOnConsumed` is less than `blockOnConsumed`, the in-memory block stops requests before they reach the store. The counter in storage may never reach `blockOnConsumed`, so the block in storage is not set by this process.
+    * If `inMemoryBlockOnConsumed` is set without `inMemoryBlockDuration` and it is less than or equal to `blockOnConsumed`, the block in storage is not set at all.
+    * `insuranceLimiter` doesn't get `blockOnConsumed` by default. While the store is unavailable, the insurance limiter blocks as soon as `points` are exceeded.
 
 * #### storeClient
     `Required for Redis, Memcached, MongoDB, MySQL, PostgreSQL, etc` 
