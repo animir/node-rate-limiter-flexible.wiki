@@ -133,6 +133,8 @@ Drizzle
 
     Block key for `inMemoryBlockDuration` seconds, if `inMemoryBlockOnConsumed` or more points are consumed. Set it the same as `blockDuration` option for distributed application to have consistent result on all processes.
 
+    Note: if `inMemoryBlockDuration` is not set and `inMemoryBlockOnConsumed` is reached before a key is blocked in storage, the block in storage by `blockDuration` is not set. For example, `points: 10`, `blockDuration: 60` and `inMemoryBlockOnConsumed: 10` or `11`.
+
 * #### insuranceLimiter
     `Default: undefined` 
 
