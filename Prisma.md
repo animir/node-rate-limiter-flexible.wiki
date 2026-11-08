@@ -11,6 +11,11 @@ const { PrismaClient } = require('@prisma/client');
 
 const prisma = new PrismaClient();
 
+// for Prisma version `^7.0.0` add
+// const { PrismaPg } = require('@prisma/adapter-pg');
+// const adapter = new PrismaPg({ connectionString: DATABASE_URL });
+// const prisma = new PrismaClient({ adapter });
+
 const rateLimiter = new RateLimiterPrisma({
   storeClient: prisma,
   points: 3, // Number of points
