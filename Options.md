@@ -68,11 +68,16 @@ Drizzle
 
     Points never expire, if `duration` is 0.
 
-* #### blockDuration
-    `Default: 0` 
+    Use whole seconds. Redis, Valkey, Valkey Glide and Memcached round values between 0 and 1 up to 1 second, and round fractional values above 1 down (1.5 works as 1).
 
+    Memory, Cluster, MongoDB, SQL, DynamoDB and Etcd keep fractional values as set. To get the same behaviour on every store, avoid fractions.
+
+* #### blockDuration
+    `Default: 0`
 
     If blockDuration is a positive number and more points are consumed than available, the limiter prolongs points lifetime for `blockDuration` seconds. It rejects further consume calls for that key during this blockDuration time.
+
+    Use whole seconds. Redis, Valkey, Valkey Glide and Memcached round values between 0 and 1 up to 1 second, and round fractional values above 1 down (1.5 works as 1). Memory, Cluster, MongoDB, SQL, DynamoDB and Etcd keep fractional values as set. To get the same behaviour on every store, avoid fractions.
 
     This feature can be used to stop malicious activities for an extended period.
 
