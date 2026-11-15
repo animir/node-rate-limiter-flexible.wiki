@@ -53,6 +53,8 @@ Set the integer number of consumed points by `key` for `secDuration` seconds.
 
 Store it forever, if `secDuration` is 0.
 
+Redis, Valkey, Valkey Glide and Memcached store secDuration in whole seconds, see [duration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#duration). Returned msBeforeNext is the stored duration, e.g. set(key, 1, 0.5) returns msBeforeNext: 1000.
+
 Returns Promise, which: 
 * **resolved** with `RateLimiterRes`
 * **rejected** only for database limiters if `insuranceLimiter` isn't setup: when some error happened, where reject reason `rejRes` is Error object
@@ -87,6 +89,8 @@ Block `key` by setting consumed points to `points + 1` for `secDuration` seconds
 It force updates expire, if there is already `key`.
 
 Blocked key never expires, if `secDuration` is 0. Note, that calling `consume` function for the blocked `key` may overwrite the duration. It depends on a particular limiter implementation.
+
+Redis, Valkey, Valkey Glide and Memcached store secDuration in whole seconds, see [duration](https://github.com/animir/node-rate-limiter-flexible/wiki/Options#duration). Returned msBeforeNext is the stored duration, e.g. block(key, 0.5) and block(key, 1.5) both return msBeforeNext: 1000.
 
 If you need to delete a key blocked forever, use [delete](https://github.com/animir/node-rate-limiter-flexible/wiki/API-methods#ratelimiterdeletekey) function.
 
