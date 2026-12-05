@@ -25,6 +25,7 @@
 * [Prisma](https://github.com/animir/node-rate-limiter-flexible/wiki/Prisma)
 * [Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/Redis)
 * [SQLite](https://github.com/animir/node-rate-limiter-flexible/wiki/SQLite)
+* [Upstash Redis](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterUpstash)
 * Valkey: [iovalkey](https://github.com/animir/node-rate-limiter-flexible/wiki/IoValkey) and [Valkey Glide](https://github.com/animir/node-rate-limiter-flexible/wiki/Valkey-Glide)
 * [BurstyRateLimiter](https://github.com/animir/node-rate-limiter-flexible/wiki/BurstyRateLimiter)
 * [RateLimiterUnion](https://github.com/animir/node-rate-limiter-flexible/wiki/RateLimiterUnion)
