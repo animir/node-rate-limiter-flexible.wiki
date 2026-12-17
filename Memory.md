@@ -26,7 +26,7 @@ rateLimiter.consume(key, 2) // Consume 2 points
 
 ## Memory usage and untrusted keys
 
-Each distinct key stays in memory until its `duration` ends, at roughly 0.5–0.7 KB per key. If keys come from client input (usernames, emails, `X-Forwarded-For`), an attacker can send many distinct values and keep that memory growing.
+Each distinct key stays in memory until its `duration` ends. If keys come from client input (usernames, emails, `X-Forwarded-For`), an attacker can send many distinct values and keep that memory growing.
 
 What to do:
 - Validate maximum length, normalize and hash client-supplied values before using them as keys.
