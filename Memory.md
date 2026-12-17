@@ -42,7 +42,7 @@ function normalizeKey(value) {
 await limiter.consume(normalizeKey(req.body.username));
 ```
 
-normalizeKey notes:
+Notes for normalizeKey function:
 - Lowercasing: it suits usernames and emails. Remove .toLowerCase() for case-sensitive values like API keys.
 - Not for IP keys: don't run IP addresses through normalizeKey function. Pass req.ip to the per-IP limiter as it is.
 
