@@ -24,6 +24,27 @@ rateLimiter.consume(key, 2) // Consume 2 points
 
 [See all options here](https://github.com/animir/node-rate-limiter-flexible/wiki/Options)
 
+## Memory usage and untrusted keys
+
+Each distinct key stays in memory until its `duration` ends, at roughly 0.5–0.7 KB per key. If keys come from client input (usernames, emails, `X-Forwarded-For`), an attacker can send many distinct values and keep that memory growing.
+
+What to do:
+- Validate maximum length, normalize and hash client-supplied values before using them as keys.
+- Check a per-IP limiter first, so one client can create only a few keys. Use the real client IP, not the raw `X-Forwarded-For` header.
+- For long windows on client-influenced keys, use a store-backed limiter (Redis, Postgres, etc.).
+
+```js
+function normalizeKey(value) {
+  const normalized = value.trim().toLowerCase();
+  return crypto.createHash('sha256').update(normalized).digest('base64url');
+}
+
+await limiter.consume(normalizeKey(req.body.username));
+```
+
+- Lowercasing: it suits usernames and emails. Remove .toLowerCase() for case-sensitive values like API keys.
+- Not for IP keys: don't run IP addresses through normalizeKey function. Pass req.ip to the per-IP limiter as it is.
+
 ## Dump and restore
 
 `RateLimiterMemory` keeps state in the current process, so by default it is lost on restart. Two methods, `dump()` and `restore()`, let you snapshot the state and load it back into a fresh instance.
